@@ -11,10 +11,20 @@
 ## What makes the difference
 
 <!-- reasons:start -->
-- **A daily limit matters at 1% risk and hardly at 0.5%.** With costs, three losses in one day take 3.15% at 1% risk, 2.84% at 0.9% and 1.58% at 0.5%. For Swing accounts in some countries, FTMO cut the daily limit from 5% to 3% and raised the second target: the odds go from 59% to 6% at 1% risk, go from 62% to 61% at 0.9% and stay at 79% at 0.5%. Its standard 2-Step keeps the old rules.
+- **A daily limit matters at 1% risk and hardly at 0.5%.** With costs, three losses in one day take 3.15% at 1% risk, 2.84% at 0.9% and 1.58% at 0.5%. For Swing accounts of clients in [Thailand and the Philippines](#which-countries-have-ftmos-new-swing-rules), FTMO cut the daily limit from 5% to 3% and raised the second target: the odds go from 59% to 6% at 1% risk, go from 62% to 61% at 0.9% and stay at 79% at 0.5%. Its standard 2-Step keeps the old rules.
 - **The maximum loss matters at 0.5% too.** Take Profit Trader took &#36;500 off its &#36;25K Classic plan: 48% to 36% at 1% risk, 64% to 47% at 0.5%. HyroTrader went the other way with its One-Step, from 6% to 8%: 57% to 66%, and 73% to 81%.
 - **A deadline costs small risks more.** Earn2Trade's 60 days take 2 points at 1% risk, 4 points at 0.5% and 25 points at 0.3%.
 <!-- reasons:end -->
+
+## Which countries have FTMO's new Swing rules?
+
+<!-- swing:start -->
+**Thailand and the Philippines, FTMO told us on 24 December 2026.** [Its own page](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss) only says “selected countries”.
+
+- **What is different there?** A 2-Step Swing account bought since 17 December 2026 has a 3% daily limit instead of 5%, and so has the FTMO account that follows. The target of the second step, Verification, is 6% instead of 5%.
+- **What does it do to the odds?** For a trader who wins 45% of the trades, makes 1.5 times the risk with each win, trades 3 times a day and pays 5% of the risk in costs, the odds of passing go from 59% to 6% at 1% risk per trade and from 62% to 61% at 0.9%. At 0.5%, they stay at 79%. With costs, three losses in one day take 3.15% at 1% risk and break the new limit. At 0.9% they take 2.84% and fit.
+- **In other countries, Swing accounts keep the old rules.** The standard 2-Step has not changed anywhere. The list can change, so look at the order form before you pay: it shows the rules you get.
+<!-- swing:end -->
 
 ## Every change, before and after
 
@@ -22,7 +32,7 @@
 | Since | What changed | 1% risk | 0.5% risk |
 |---|---|---:|---:|
 | | **Stricter rules** | | |
-| 17&nbsp;Dec&nbsp;2026 | **FTMO 2-Step Swing**: in some countries, daily limit 5% to 3%, second target 5% to 6% ([source](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 59%&nbsp;→&nbsp;6% | 79%&nbsp;→&nbsp;79% |
+| 17&nbsp;Dec&nbsp;2026 | **FTMO 2-Step Swing**: daily limit 5% to 3%, second target 5% to 6%. Only for clients in Thailand and the Philippines, FTMO told us on 24 December 2026. Its page says “selected countries” ([source](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 59%&nbsp;→&nbsp;6% | 79%&nbsp;→&nbsp;79% |
 | 13&nbsp;Dec&nbsp;2026 | **Next Level Funded 2-Step Flex**: maximum loss 8% to 6%, daily limit 4% to 3%\* ([before](https://web.archive.org/web/20261207042358/https://www.nextlevelfunded.com/faqs), [now](https://www.nextlevelfunded.com/faqs)) | 52%&nbsp;→&nbsp;11% | 72%&nbsp;→&nbsp;59% |
 | 13&nbsp;Dec&nbsp;2026 | **Next Level Funded 1-Step Flex &#36;100K**: maximum loss 6% to 5%, daily limit 4% to 2.5%\* ([before](https://web.archive.org/web/20261207042358/https://www.nextlevelfunded.com/faqs), [now](https://www.nextlevelfunded.com/faqs)) | 58%&nbsp;→&nbsp;17% | 73%&nbsp;→&nbsp;68% |
 | 23&nbsp;Nov&nbsp;2026 | **Take Profit Trader &#36;25K Classic**: maximum loss &#36;1,500 to &#36;1,000 ([source](https://takeprofittrader.com/blog/plans)) | 48%&nbsp;→&nbsp;36% | 64%&nbsp;→&nbsp;47% |

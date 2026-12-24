@@ -11,10 +11,20 @@
 ## 差别从哪里来
 
 <!-- reasons:start -->
-- **每日亏损上限：风险 1% 时影响很大，0.5% 时几乎没有影响。** 加上成本，一天三笔全亏，风险 1% 时亏 3.15%，0.9% 时亏 2.84%，0.5% 时亏 1.58%。FTMO 把部分国家 Swing 账户的每日亏损上限从 5% 降到 3%，同时提高了第二阶段目标：通过率在风险 1% 时从 59% 变为 6%，0.9% 时从 62% 变为 61%，0.5% 时仍是 79%。标准版 2-Step 的规则没有变。
+- **每日亏损上限：风险 1% 时影响很大，0.5% 时几乎没有影响。** 加上成本，一天三笔全亏，风险 1% 时亏 3.15%，0.9% 时亏 2.84%，0.5% 时亏 1.58%。FTMO 把[泰国和菲律宾](#ftmo-的-swing-新规适用于哪些国家)客户 Swing 账户的每日亏损上限从 5% 降到 3%，同时提高了第二阶段目标：通过率在风险 1% 时从 59% 变为 6%，0.9% 时从 62% 变为 61%，0.5% 时仍是 79%。标准版 2-Step 的规则没有变。
 - **最大亏损：风险 0.5% 时同样有影响。** Take Profit Trader 把 &#36;25K Classic 的最大亏损减少了 &#36;500：风险 1% 时从 48% 变为 36%，0.5% 时从 64% 变为 47%。HyroTrader One-Step 则从 6% 放宽到 8%：风险 1% 时从 57% 变为 66%，0.5% 时从 73% 变为 81%。
 - **期限：风险越小，影响越大。** Earn2Trade 的 60 天期限让通过率在风险 1% 时下降 2 个百分点，0.5% 时下降 4 个，0.3% 时下降 25 个。
 <!-- reasons:end -->
+
+## FTMO 的 Swing 新规适用于哪些国家？
+
+<!-- swing:start -->
+**泰国和菲律宾。这是 FTMO 在 2026 年 12 月 24 日告诉我们的。** [它的官方页面](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)只写了 “selected countries”（部分国家）。
+
+- **那里的规则有什么不同？** 2026 年 12 月 17 日起购买的 2-Step Swing 账户，每日亏损上限是 3%，不再是 5%，通过考核后拿到的 FTMO 账户也一样。第二阶段（Verification）的目标从 5% 升到 6%。
+- **通过率变了多少？** 以胜率 45%、盈亏比 1.5、每天 3 笔、成本为单笔风险 5% 的交易者为例：单笔风险 1% 时，通过率从 59% 变为 6%；0.9% 时从 62% 变为 61%；0.5% 时仍是 79%。加上成本，一天三笔全亏，风险 1% 时亏 3.15%，超过新上限；0.9% 时亏 2.84%，还在上限之内。
+- **其他国家的 Swing 账户仍是旧规则。** 标准版 2-Step 在所有国家都没有变。名单以后可能会变，付款前请看订单页面，上面会显示你适用的规则。
+<!-- swing:end -->
 
 ## 每一项变化，之前和现在
 
@@ -22,7 +32,7 @@
 | 生效日期 | 变化 | 风险&nbsp;1% | 风险&nbsp;0.5% |
 |---|---|---:|---:|
 | | **规则变严** | | |
-| 2026‑12‑17 | **FTMO 2-Step Swing**：部分国家的每日亏损上限从 5% 降到 3%，第二阶段目标从 5% 升到 6% ([来源](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 59%&nbsp;→&nbsp;6% | 79%&nbsp;→&nbsp;79% |
+| 2026‑12‑17 | **FTMO 2-Step Swing**：每日亏损上限从 5% 降到 3%，第二阶段目标从 5% 升到 6%。只适用于泰国和菲律宾的客户，这是 FTMO 在 2026 年 12 月 24 日告诉我们的，官方页面只写了 “selected countries”（部分国家） ([来源](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 59%&nbsp;→&nbsp;6% | 79%&nbsp;→&nbsp;79% |
 | 2026‑12‑13 | **Next Level Funded 2-Step Flex**：最大亏损从 8% 降到 6%，每日亏损上限从 4% 降到 3%\* ([之前](https://web.archive.org/web/20261207042358/https://www.nextlevelfunded.com/faqs), [现在](https://www.nextlevelfunded.com/faqs)) | 52%&nbsp;→&nbsp;11% | 72%&nbsp;→&nbsp;59% |
 | 2026‑12‑13 | **Next Level Funded 1-Step Flex &#36;100K**：最大亏损从 6% 降到 5%，每日亏损上限从 4% 降到 2.5%\* ([之前](https://web.archive.org/web/20261207042358/https://www.nextlevelfunded.com/faqs), [现在](https://www.nextlevelfunded.com/faqs)) | 58%&nbsp;→&nbsp;17% | 73%&nbsp;→&nbsp;68% |
 | 2026‑11‑23 | **Take Profit Trader &#36;25K Classic**：最大亏损从 &#36;1,500 降到 &#36;1,000 ([来源](https://takeprofittrader.com/blog/plans)) | 48%&nbsp;→&nbsp;36% | 64%&nbsp;→&nbsp;47% |

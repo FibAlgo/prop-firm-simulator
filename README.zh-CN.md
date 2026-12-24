@@ -232,7 +232,9 @@ python coin_contest.py --entered 1000 --days 10 --daily-loss 5
 ## 公司改了规则，通过率会变多少？
 
 <!-- change:start -->
-2026 年 11 月以来，12 家公司修改了 19 个考核的规则：12 个变严，7 个放宽。以示例交易者为例，部分国家的 FTMO 2-Step Swing，单笔风险 1% 时通过率从 59% 变为 6%，0.5% 时仍是 79%。
+2026 年 11 月以来，12 家公司修改了 19 个考核的规则：12 个变严，7 个放宽。
+
+**FTMO 2-Step Swing 的新规只适用于泰国和菲律宾的客户，这是 FTMO 在 2026 年 12 月 24 日告诉我们的。** 它的官方页面只写了 “selected countries”（部分国家）。在这两个国家，每日亏损上限是 3%，不再是 5%。以胜率 45%、盈亏比 1.5 的交易者为例，单笔风险 1% 时，通过率从 59% 变为 6%；0.9% 时从 62% 变为 61%；0.5% 时仍是 79%。[FTMO Swing 新规详细说明](rule-changes.zh-CN.md#ftmo-的-swing-新规适用于哪些国家)
 <!-- change:end -->
 
 **[Prop Firm 考核变难了吗？](rule-changes.zh-CN.md)** 列出了每一项变化前后的通过率，并附官方页面链接。新旧规则都在 [`rule_changes.json`](rule_changes.json) 里。

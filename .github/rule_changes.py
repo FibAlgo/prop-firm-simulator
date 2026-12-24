@@ -114,7 +114,7 @@ def main():
     named = {change['name'][:-5]: odds for change, odds in rows}
     swing, classic, hyro, deadline = (named[name] for name in ('FTMO 2-Step Swing', 'Take Profit Trader $25K Classic', 'HyroTrader One-Step', 'Earn2Trade $50K'))
     late, late_small, late_tiny = (points(before) - points(now) for before, now in (deadline[risk] for risk in (1, 0.5, 0.3)))
-    en, to = ('go from {} to {}', 'stay at {}'), ('{} to {}', 'still {}')
+    en, to, both = ('go from {} to {}', 'stay at {}'), ('{} to {}', 'still {}'), ('{} to {}', '{0} to {0}')
     zh = '从 {} 变为 {}', '仍是 {}'
 
     english = dict(
@@ -131,14 +131,24 @@ def main():
              f'At 1% risk, only {number(still)} do.\n\n'
              f'<img src="rule-changes.svg" width="900" alt="{n} rule changes: how often the same trader passes before and after, at 1% and at 0.5% risk per trade">',
         reasons='- **A daily limit matters at 1% risk and hardly at 0.5%.** With costs, three losses in one day take 3.15% at 1% risk, 2.84% at 0.9% and 1.58% at 0.5%. '
-                'For Swing accounts in some countries, FTMO cut the daily limit from 5% to 3% and raised the second target: '
+                'For Swing accounts of clients in [Thailand and the Philippines](#which-countries-have-ftmos-new-swing-rules), FTMO cut the daily limit from 5% to 3% and raised the second target: '
                 f'the odds {go(swing, 1, *en)} at 1% risk, {go(swing, 0.9, *en)} at 0.9% and {go(swing, 0.5, *en)} at 0.5%. Its standard 2-Step keeps the old rules.\n'
                 f'- **The maximum loss matters at 0.5% too.** Take Profit Trader took $500 off its $25K Classic plan: {go(classic, 1, *to)} at 1% risk, {go(classic, 0.5, *to)} at 0.5%. '
                 f'HyroTrader went the other way with its One-Step, from 6% to 8%: {go(hyro, 1, *to)}, and {go(hyro, 0.5, *to)}.\n'
                 f"- **A deadline costs small risks more.** Earn2Trade's 60 days take {late} points at 1% risk, {late_small} points at 0.5% and {late_tiny} points at 0.3%.",
+        swing='**Thailand and the Philippines, FTMO told us on 24 December 2026.** [Its own page](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss) only says “selected countries”.\n\n'
+              '- **What is different there?** A 2-Step Swing account bought since 17 December 2026 has a 3% daily limit instead of 5%, and so has the FTMO account that follows. '
+              'The target of the second step, Verification, is 6% instead of 5%.\n'
+              '- **What does it do to the odds?** For a trader who wins 45% of the trades, makes 1.5 times the risk with each win, trades 3 times a day and pays 5% of the risk in costs, the odds of passing go '
+              f'from {go(swing, 1, *both)} at 1% risk per trade and from {go(swing, 0.9, *both)} at 0.9%. At 0.5%, they {go(swing, 0.5, *en)}. '
+              'With costs, three losses in one day take 3.15% at 1% risk and break the new limit. At 0.9% they take 2.84% and fit.\n'
+              '- **In other countries, Swing accounts keep the old rules.** The standard 2-Step has not changed anywhere. The list can change, so look at the order form before you pay: it shows the rules you get.',
         others=f'At 0.5% risk, {small[0]} to {small[-1]} of the {n} changes moved their odds by at least one point. At 1% risk, {large[0]} to {large[-1]} did.',
-        summary=f'Since November 2026, {number(firms)} firms have changed the rules of {n} challenges: {number(stricter)} got stricter, {number(looser)} got looser. '
-                f"For our example trader, the odds on FTMO's 2-Step Swing in some countries {go(swing, 1, *en)} at 1% risk per trade and {go(swing, 0.5, *en)} at 0.5%.")
+        summary=f'Since November 2026, {number(firms)} firms have changed the rules of {n} challenges: {number(stricter)} got stricter, {number(looser)} got looser.\n\n'
+                "**FTMO's new 2-Step Swing rules are only for clients in Thailand and the Philippines, FTMO told us on 24 December 2026.** Its own page says “selected countries”. "
+                'The daily limit there is 3% instead of 5%. For a trader who wins 45% of the trades and makes 1.5 times the risk with each win, the odds of passing go '
+                f'from {go(swing, 1, *both)} at 1% risk per trade and from {go(swing, 0.9, *both)} at 0.9%. At 0.5%, they {go(swing, 0.5, *en)}. '
+                "[More about FTMO's Swing rules](rule-changes.md#which-countries-have-ftmos-new-swing-rules)")
 
     chinese = dict(
         page='rule-changes.zh-CN.md', readme='README.zh-CN.md', picture='rule-changes-zh.svg',
@@ -152,20 +162,30 @@ def main():
              f'单笔风险 0.5% 的交易者，{n} 项变化里有 {still_small} 项对通过率的影响不到 1 个百分点。** 风险 1% 时，只有 {still} 项是这样。\n\n'
              f'<img src="rule-changes-zh.svg" width="900" alt="{n} 项规则变化：同一个交易者在单笔风险 1% 和 0.5% 时，变化前后的通过率">',
         reasons='- **每日亏损上限：风险 1% 时影响很大，0.5% 时几乎没有影响。** 加上成本，一天三笔全亏，风险 1% 时亏 3.15%，0.9% 时亏 2.84%，0.5% 时亏 1.58%。'
-                'FTMO 把部分国家 Swing 账户的每日亏损上限从 5% 降到 3%，同时提高了第二阶段目标：'
+                'FTMO 把[泰国和菲律宾](#ftmo-的-swing-新规适用于哪些国家)客户 Swing 账户的每日亏损上限从 5% 降到 3%，同时提高了第二阶段目标：'
                 f'通过率在风险 1% 时{go(swing, 1, *zh)}，0.9% 时{go(swing, 0.9, *zh)}，0.5% 时{go(swing, 0.5, *zh)}。标准版 2-Step 的规则没有变。\n'
                 f'- **最大亏损：风险 0.5% 时同样有影响。** Take Profit Trader 把 $25K Classic 的最大亏损减少了 $500：风险 1% 时{go(classic, 1, *zh)}，0.5% 时{go(classic, 0.5, *zh)}。'
                 f'HyroTrader One-Step 则从 6% 放宽到 8%：风险 1% 时{go(hyro, 1, *zh)}，0.5% 时{go(hyro, 0.5, *zh)}。\n'
                 f'- **期限：风险越小，影响越大。** Earn2Trade 的 60 天期限让通过率在风险 1% 时下降 {late} 个百分点，0.5% 时下降 {late_small} 个，0.3% 时下降 {late_tiny} 个。',
+        swing='**泰国和菲律宾。这是 FTMO 在 2026 年 12 月 24 日告诉我们的。** [它的官方页面](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)只写了 “selected countries”（部分国家）。\n\n'
+              '- **那里的规则有什么不同？** 2026 年 12 月 17 日起购买的 2-Step Swing 账户，每日亏损上限是 3%，不再是 5%，通过考核后拿到的 FTMO 账户也一样。第二阶段（Verification）的目标从 5% 升到 6%。\n'
+              '- **通过率变了多少？** 以胜率 45%、盈亏比 1.5、每天 3 笔、成本为单笔风险 5% 的交易者为例：'
+              f'单笔风险 1% 时，通过率{go(swing, 1, *zh)}；0.9% 时{go(swing, 0.9, *zh)}；0.5% 时{go(swing, 0.5, *zh)}。'
+              '加上成本，一天三笔全亏，风险 1% 时亏 3.15%，超过新上限；0.9% 时亏 2.84%，还在上限之内。\n'
+              '- **其他国家的 Swing 账户仍是旧规则。** 标准版 2-Step 在所有国家都没有变。名单以后可能会变，付款前请看订单页面，上面会显示你适用的规则。',
         others=f'风险 0.5% 时，{n} 项变化里有 {small[0]} 到 {small[-1]} 项让他们的通过率变动了至少 1 个百分点；风险 1% 时有 {large[0]} 到 {large[-1]} 项。',
         summary=f'2026 年 11 月以来，{firms} 家公司修改了 {n} 个考核的规则：{stricter} 个变严，{looser} 个放宽。'
-                f'以示例交易者为例，部分国家的 FTMO 2-Step Swing，单笔风险 1% 时通过率{go(swing, 1, *zh)}，0.5% 时{go(swing, 0.5, *zh)}。')
+                '\n\n'
+                '**FTMO 2-Step Swing 的新规只适用于泰国和菲律宾的客户，这是 FTMO 在 2026 年 12 月 24 日告诉我们的。** 它的官方页面只写了 “selected countries”（部分国家）。'
+                '在这两个国家，每日亏损上限是 3%，不再是 5%。以胜率 45%、盈亏比 1.5 的交易者为例，'
+                f'单笔风险 1% 时，通过率{go(swing, 1, *zh)}；0.9% 时{go(swing, 0.9, *zh)}；0.5% 时{go(swing, 0.5, *zh)}。'
+                '[FTMO Swing 新规详细说明](rule-changes.zh-CN.md#ftmo-的-swing-新规适用于哪些国家)')
 
     for words in (english, chinese):
         (ROOT / words['picture']).write_text(chart(rows, words), encoding='utf-8')
         page, readme = ROOT / words['page'], ROOT / words['readme']
         text = page.read_text(encoding='utf-8')
-        for name, block in (('lead', words['lead']), ('reasons', words['reasons']), ('table', table(rows, words))):
+        for name, block in (('lead', words['lead']), ('reasons', words['reasons']), ('swing', words['swing']), ('table', table(rows, words))):
             text = put(text, name, block.replace('$', '&#36;'))
         text = re.sub('(?<=<!-- others:start -->).*?(?=<!-- others:end -->)', words['others'], text)
         page.write_text(text, encoding='utf-8')

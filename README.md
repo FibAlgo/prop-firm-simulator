@@ -241,7 +241,9 @@ python coin_contest.py --entered 1000 --days 10 --daily-loss 5
 ## When a firm changes a rule
 
 <!-- change:start -->
-Since November 2026, twelve firms have changed the rules of 19 challenges: twelve got stricter, seven got looser. For our example trader, the odds on FTMO's 2-Step Swing in some countries go from 59% to 6% at 1% risk per trade and stay at 79% at 0.5%.
+Since November 2026, twelve firms have changed the rules of 19 challenges: twelve got stricter, seven got looser.
+
+**FTMO's new 2-Step Swing rules are only for clients in Thailand and the Philippines, FTMO told us on 24 December 2026.** Its own page says “selected countries”. The daily limit there is 3% instead of 5%. For a trader who wins 45% of the trades and makes 1.5 times the risk with each win, the odds of passing go from 59% to 6% at 1% risk per trade and from 62% to 61% at 0.9%. At 0.5%, they stay at 79%. [More about FTMO's Swing rules](rule-changes.md#which-countries-have-ftmos-new-swing-rules)
 <!-- change:end -->
 
 **[Did prop firm challenges get harder?](rule-changes.md)** shows every change before and after, with the firms' own pages. The old and the new rules are in [`rule_changes.json`](rule_changes.json).
