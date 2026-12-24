@@ -3,9 +3,9 @@
 [English](rule-changes.md) · **简体中文** · [模拟器](README.zh-CN.md)
 
 <!-- lead:start -->
-**没有全面变难。2026 年 11 月以来，9 家公司修改了 15 个考核的规则：8 个变严，7 个放宽。单笔风险 0.5% 的交易者，15 项变化里有 6 项对通过率的影响不到 1 个百分点。** 风险 1% 时，只有 3 项是这样。
+**没有全面变难。2026 年 11 月以来，11 家公司修改了 17 个考核的规则：10 个变严，7 个放宽。单笔风险 0.5% 的交易者，17 项变化里有 6 项对通过率的影响不到 1 个百分点。** 风险 1% 时，只有 4 项是这样。
 
-<img src="rule-changes-zh.svg" width="900" alt="15 项规则变化：同一个交易者在单笔风险 1% 和 0.5% 时，变化前后的通过率">
+<img src="rule-changes-zh.svg" width="900" alt="17 项规则变化：同一个交易者在单笔风险 1% 和 0.5% 时，变化前后的通过率">
 <!-- lead:end -->
 
 ## 差别从哪里来
@@ -24,10 +24,12 @@
 | | **规则变严** | | |
 | 2026‑12‑17 | **FTMO 2-Step Swing**：部分国家的每日亏损上限从 5% 降到 3%，第二阶段目标从 5% 升到 6% ([来源](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 59%&nbsp;→&nbsp;6% | 79%&nbsp;→&nbsp;79% |
 | 2026‑11‑23 | **Take Profit Trader &#36;25K Classic**：最大亏损从 &#36;1,500 降到 &#36;1,000 ([来源](https://takeprofittrader.com/blog/plans)) | 48%&nbsp;→&nbsp;36% | 64%&nbsp;→&nbsp;47% |
+| 2026‑12‑19 | **Horizon 1-Step Classic**：不设每日亏损上限的版本，最大亏损从 6% 降到 5% ([来源](https://horizon.trade/rules#rule-changes)) | 58%&nbsp;→&nbsp;52% | 73%&nbsp;→&nbsp;68% |
 | 2026‑12 | **Upcomers Phoenix Classic**：两个阶段的目标都从 4% 升到 5% ([之前](https://web.archive.org/web/20261213065302/https://help.upcomers.com/en/articles/12657643-what-are-the-differences-between-upcomers-programs), [现在](https://help.upcomers.com/en/articles/12657643-what-are-the-differences-between-upcomers-programs)) | 50%&nbsp;→&nbsp;45% | 65%&nbsp;→&nbsp;62% |
 | 2026‑12 | **IQ Capital Flex &#36;50K**：新增最佳单日规则：不超过总盈利的 50%，付 &#36;40 可取消 ([之前](https://web.archive.org/web/20261206111050/https://support.iqcapital.io/en/articles/18320032-new-flex-plan-challenge-funded), [现在](https://support.iqcapital.io/en/articles/18320032-new-flex-plan-challenge-funded)) | 47%&nbsp;→&nbsp;43% | 47%&nbsp;→&nbsp;47% |
 | 2026‑11‑05 | **FTMO Futures Growth &#36;100K**：最大亏损从 &#36;3,500 降到 &#36;3,000 ([来源](https://ftmo.com/en/futures/blog/trading-updates/futures-trading-update-5-nov-2026/)) | 31%&nbsp;→&nbsp;27% | 43%&nbsp;→&nbsp;38% |
 | 2026‑12‑22 | **Earn2Trade &#36;50K**：Gauntlet Mini 和 Trader Career Path 增加了 60 个自然日的期限，按月付费改为一次性付费 ([来源](https://www.earn2trade.com/blog/earn2trade-one-time-payment-model/)) | 18%&nbsp;→&nbsp;16% | 44%&nbsp;→&nbsp;40% |
+| 2026‑12‑15 | **PipFarm Perpetuals One-Stage**：固定型账户的最大亏损从 6% 降到 3%，更高的上限（最高 6%）现在需要加价 ([来源](https://help.pipfarm.com/en/articles/6259343-max-loss-on-the-perpetuals-one-stage-challenge)) | 11%&nbsp;→&nbsp;11% | 55%&nbsp;→&nbsp;45% |
 | 2026‑12‑02 | **Atlas Funded 1-Step Pro**：原来没有每日亏损上限，现在是 4%，付费可取消 ([来源](https://help.atlasfunded.com/one-step-pro)) | 61%&nbsp;→&nbsp;61% | 75%&nbsp;→&nbsp;75% |
 | 2026‑12‑02 | **Atlas Funded 2-Step Pro**：原来没有每日亏损上限，现在是 4%，付费可取消 ([来源](https://help.atlasfunded.com/two-step-pro)) | 55%&nbsp;→&nbsp;55% | 73%&nbsp;→&nbsp;73% |
 | | **规则放宽** | | |
@@ -44,14 +46,14 @@
 
 有两家公司没有写明生效日期：12 月 13 日，Upcomers 的页面上还是 Phoenix Classic 和 Odyssey 的旧目标；IQ Capital 在 12 月 6 日到 9 日之间给 Flex 加上了最佳单日规则。
 
-**为什么有几行没有变化？** 单笔风险 1% 时，一天三笔全亏会亏掉 3.15%，碰不到 Atlas Funded 新设的 4% 上限。The Trading Pit 放宽了 1-Phase 的最大亏损，但风险 1% 时，大多数模拟仍然因为触及 3% 的每日亏损上限而失败，这一条没有改。
+**为什么有几行没有变化？** 单笔风险 1% 时，一天三笔全亏会亏掉 3.15%，碰不到 Atlas Funded 新设的 4% 上限。The Trading Pit 1-Phase 和 PipFarm 改的是最大亏损，但风险 1% 时，大多数模拟仍然因为触及 3% 的每日亏损上限而失败，这一条没有改。
 
 ## 怎么算的
 
-- **收录哪些变化？** 2026 年 11 月和 12 月开始生效、涉及盈利目标、亏损上限、期限或最佳单日规则的变化，并且新旧规则都能在公司自己的页面或该页面的存档里查到。同一家公司同时改了几个账户规模的，表中只列一个。
+- **收录哪些变化？** 2026 年 11 月和 12 月开始生效、涉及盈利目标、亏损上限、期限或最佳单日规则的变化，并且新旧规则都能在公司自己的页面或该页面的存档里查到。同一家公司同时改了几个账户规模的，表中只列一个。Horizon 还取消了标准版 1-Step Classic 的每日亏损上限，但没有写明原来是多少，所以表中只有不设每日上限的版本。
 - **这不是行业里的全部变化。** [PropFirmReviews](https://propfirmreviews.net/rule-changes/)（英文）每天都会列出新的变化。
 - **交易者是虚构的：** 胜率 45%，盈亏比 1.5，每天 3 笔，成本为单笔风险的 5%。规则变化前后用的是同样的 10,000 组盈亏，所以差别只来自规则。
-- **换成别的交易者呢？** 我们又试了五个：胜率 40%、盈亏比 2；胜率 55%、盈亏比 1；抛硬币、盈亏比 1；以及上面这位交易者每天只做 1 笔和每天做 5 笔。<!-- others:start -->风险 0.5% 时，15 项变化里有 8 到 10 项让他们的通过率变动了至少 1 个百分点；风险 1% 时有 9 到 14 项。<!-- others:end -->
+- **换成别的交易者呢？** 我们又试了五个：胜率 40%、盈亏比 2；胜率 55%、盈亏比 1；抛硬币、盈亏比 1；以及上面这位交易者每天只做 1 笔和每天做 5 笔。<!-- others:start -->风险 0.5% 时，17 项变化里有 9 到 12 项让他们的通过率变动了至少 1 个百分点；风险 1% 时有 11 到 16 项。<!-- others:end -->
 - **这是模拟出来的通过率，不是真实通过率。** 这里只计算已平仓的交易。公司还会计入浮动亏损，所以实际通过率更低；风险 1% 时，Earn2Trade 的通过率大约只有表中的一半。[Funding Traders](https://fundingtraders.com/help/en/articles/18925190-what-is-changing-on-every-account) 没有列入表中也是这个原因：它的新两阶段考核 1 月 3 日推出，第一阶段目标更低（8%，原来是 10%），但浮动亏损不能超过 2%，这一条只看已平仓的交易算不出来。
 - **考核更容易，不等于公司更好。** 价格、出金和公司本身都不在计算之内，我们不推荐其中任何一家。fibalgo.com 的其他页面有 FundedNext 的返佣（affiliate）链接。
 

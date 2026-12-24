@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 832" font-size="14" font-family="-apple-system,'Segoe UI',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#1f2328">
-<rect x=".5" y=".5" width="899" height="831" rx="10" fill="#fff" stroke="#d0d7de"/>
-<text x="24" y="34" font-size="19" font-weight="600">15 项 Prop Firm 规则变化：同一个交易者，变化前后的通过率</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 912" font-size="14" font-family="-apple-system,'Segoe UI',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#1f2328">
+<rect x=".5" y=".5" width="899" height="911" rx="10" fill="#fff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" font-weight="600">17 项 Prop Firm 规则变化：同一个交易者，变化前后的通过率</text>
 <circle cx="30" cy="57" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="42" y="62">之前</text><circle cx="106" cy="57" r="6" fill="#d4790b"/><text x="118" y="62">现在，更低</text><circle cx="210" cy="57" r="6" fill="#0969da"/><text x="222" y="62">现在，更高</text><circle cx="318" cy="57" r="6" fill="#8c959f"/><text x="330" y="62">相差不到 1 个百分点</text>
 <text x="350" y="92" font-weight="600">单笔风险 1%</text>
-<path d="M350 104V770" stroke="#eaeef2"/><text x="350" y="786" text-anchor="middle" fill="#59636e" font-size="11">0%</text>
-<path d="M410 104V770" stroke="#eaeef2"/><text x="410" y="786" text-anchor="middle" fill="#59636e" font-size="11">25%</text>
-<path d="M470 104V770" stroke="#eaeef2"/><text x="470" y="786" text-anchor="middle" fill="#59636e" font-size="11">50%</text>
-<path d="M530 104V770" stroke="#eaeef2"/><text x="530" y="786" text-anchor="middle" fill="#59636e" font-size="11">75%</text>
-<path d="M590 104V770" stroke="#eaeef2"/><text x="590" y="786" text-anchor="middle" fill="#59636e" font-size="11">100%</text>
+<path d="M350 104V850" stroke="#eaeef2"/><text x="350" y="866" text-anchor="middle" fill="#59636e" font-size="11">0%</text>
+<path d="M410 104V850" stroke="#eaeef2"/><text x="410" y="866" text-anchor="middle" fill="#59636e" font-size="11">25%</text>
+<path d="M470 104V850" stroke="#eaeef2"/><text x="470" y="866" text-anchor="middle" fill="#59636e" font-size="11">50%</text>
+<path d="M530 104V850" stroke="#eaeef2"/><text x="530" y="866" text-anchor="middle" fill="#59636e" font-size="11">75%</text>
+<path d="M590 104V850" stroke="#eaeef2"/><text x="590" y="866" text-anchor="middle" fill="#59636e" font-size="11">100%</text>
 <text x="635" y="92" font-weight="600">单笔风险 0.5%</text>
-<path d="M635 104V770" stroke="#eaeef2"/><text x="635" y="786" text-anchor="middle" fill="#59636e" font-size="11">0%</text>
-<path d="M695 104V770" stroke="#eaeef2"/><text x="695" y="786" text-anchor="middle" fill="#59636e" font-size="11">25%</text>
-<path d="M755 104V770" stroke="#eaeef2"/><text x="755" y="786" text-anchor="middle" fill="#59636e" font-size="11">50%</text>
-<path d="M815 104V770" stroke="#eaeef2"/><text x="815" y="786" text-anchor="middle" fill="#59636e" font-size="11">75%</text>
-<path d="M875 104V770" stroke="#eaeef2"/><text x="875" y="786" text-anchor="middle" fill="#59636e" font-size="11">100%</text>
-<text x="24" y="116" font-size="13" font-weight="600" fill="#59636e">规则变严 (8)</text>
+<path d="M635 104V850" stroke="#eaeef2"/><text x="635" y="866" text-anchor="middle" fill="#59636e" font-size="11">0%</text>
+<path d="M695 104V850" stroke="#eaeef2"/><text x="695" y="866" text-anchor="middle" fill="#59636e" font-size="11">25%</text>
+<path d="M755 104V850" stroke="#eaeef2"/><text x="755" y="866" text-anchor="middle" fill="#59636e" font-size="11">50%</text>
+<path d="M815 104V850" stroke="#eaeef2"/><text x="815" y="866" text-anchor="middle" fill="#59636e" font-size="11">75%</text>
+<path d="M875 104V850" stroke="#eaeef2"/><text x="875" y="866" text-anchor="middle" fill="#59636e" font-size="11">100%</text>
+<text x="24" y="116" font-size="13" font-weight="600" fill="#59636e">规则变严 (10)</text>
 <text x="24" y="144" font-weight="600">FTMO 2-Step Swing</text><text x="24" y="160" font-size="12" fill="#59636e">部分国家：每日上限 5% → 3%，第二目标 5% → 6%</text>
 <path d="M492.5 148H363.8" stroke="#d4790b" stroke-width="3" opacity=".45"/>
 <circle cx="492.5" cy="148" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="503.5" y="153" text-anchor="start" fill="#59636e">59%</text>
@@ -27,81 +27,93 @@
 <path d="M789.3 188H748.7" stroke="#d4790b" stroke-width="3" opacity=".45"/>
 <circle cx="789.3" cy="188" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="800.3" y="193" text-anchor="start" fill="#59636e">64%</text>
 <circle cx="748.7" cy="188" r="6" fill="#d4790b"/><text x="737.7" y="193" text-anchor="end" font-weight="600" fill="#d4790b">47%</text>
-<text x="24" y="224" font-weight="600">Upcomers Phoenix Classic</text><text x="24" y="240" font-size="12" fill="#59636e">两个阶段的目标都从 4% 升到 5%</text>
-<path d="M470.1 228H458.0" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="470.1" cy="228" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="481.1" y="233" text-anchor="start" fill="#59636e">50%</text>
-<circle cx="458.0" cy="228" r="6" fill="#d4790b"/><text x="447.0" y="233" text-anchor="end" font-weight="600" fill="#d4790b">45%</text>
-<path d="M791.0 228H783.8" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="791.0" cy="228" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="802.0" y="233" text-anchor="start" fill="#59636e">65%</text>
-<circle cx="783.8" cy="228" r="6" fill="#d4790b"/><text x="772.8" y="233" text-anchor="end" font-weight="600" fill="#d4790b">62%</text>
-<text x="24" y="264" font-weight="600">IQ Capital Flex $50K</text><text x="24" y="280" font-size="12" fill="#59636e">新规则：最佳单日不超过总盈利的 50%</text>
-<path d="M463.9 268H452.5" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="463.9" cy="268" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="474.9" y="273" text-anchor="start" fill="#59636e">47%</text>
-<circle cx="452.5" cy="268" r="6" fill="#d4790b"/><text x="441.5" y="273" text-anchor="end" font-weight="600" fill="#d4790b">43%</text>
-<circle cx="748.7" cy="268" r="6" fill="#8c959f"/><text x="759.7" y="273" fill="#59636e">47%</text>
-<text x="24" y="304" font-weight="600">FTMO Futures Growth $100K</text><text x="24" y="320" font-size="12" fill="#59636e">最大亏损从 $3,500 降到 $3,000</text>
-<path d="M424.4 308H415.4" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="424.4" cy="308" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="435.4" y="313" text-anchor="start" fill="#59636e">31%</text>
-<circle cx="415.4" cy="308" r="6" fill="#d4790b"/><text x="404.4" y="313" text-anchor="end" font-weight="600" fill="#d4790b">27%</text>
-<path d="M738.3 308H726.0" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="738.3" cy="308" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="749.3" y="313" text-anchor="start" fill="#59636e">43%</text>
-<circle cx="726.0" cy="308" r="6" fill="#d4790b"/><text x="715.0" y="313" text-anchor="end" font-weight="600" fill="#d4790b">38%</text>
-<text x="24" y="344" font-weight="600">Earn2Trade $50K</text><text x="24" y="360" font-size="12" fill="#59636e">新增 60 天期限，按月付费改为一次性付费</text>
-<path d="M393.3 348H389.4" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="393.3" cy="348" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="404.3" y="353" text-anchor="start" fill="#59636e">18%</text>
-<circle cx="389.4" cy="348" r="6" fill="#d4790b"/><text x="378.4" y="353" text-anchor="end" font-weight="600" fill="#d4790b">16%</text>
-<path d="M741.5 348H730.9" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="741.5" cy="348" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="752.5" y="353" text-anchor="start" fill="#59636e">44%</text>
-<circle cx="730.9" cy="348" r="6" fill="#d4790b"/><text x="719.9" y="353" text-anchor="end" font-weight="600" fill="#d4790b">40%</text>
-<text x="24" y="384" font-weight="600">Atlas Funded 1-Step Pro</text><text x="24" y="400" font-size="12" fill="#59636e">原来没有每日亏损上限，现在是 4%，付费可取消</text>
-<circle cx="495.9" cy="388" r="6" fill="#8c959f"/><text x="506.9" y="393" fill="#59636e">61%</text>
-<circle cx="814.6" cy="388" r="6" fill="#8c959f"/><text x="825.6" y="393" fill="#59636e">75%</text>
-<text x="24" y="424" font-weight="600">Atlas Funded 2-Step Pro</text><text x="24" y="440" font-size="12" fill="#59636e">原来没有每日亏损上限，现在是 4%，付费可取消</text>
-<circle cx="482.2" cy="428" r="6" fill="#8c959f"/><text x="493.2" y="433" fill="#59636e">55%</text>
-<circle cx="810.8" cy="428" r="6" fill="#8c959f"/><text x="821.8" y="433" fill="#59636e">73%</text>
-<text x="24" y="470" font-size="13" font-weight="600" fill="#59636e">规则放宽 (7)</text>
-<text x="24" y="498" font-weight="600">Propr 1-Step Max $50K</text><text x="24" y="514" font-size="12" fill="#59636e">3% 的每日亏损上限可取消，多付 $377</text>
-<path d="M408.5 502H475.4" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="408.5" cy="502" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="397.5" y="507" text-anchor="end" fill="#59636e">24%</text>
-<circle cx="475.4" cy="502" r="6" fill="#0969da"/><text x="486.4" y="507" text-anchor="start" font-weight="600" fill="#0969da">52%</text>
-<circle cx="797.1" cy="502" r="6" fill="#8c959f"/><text x="808.1" y="507" fill="#59636e">68%</text>
-<text x="24" y="538" font-weight="600">The Trading Pit 2-Phase $100K</text><text x="24" y="554" font-size="12" fill="#59636e">每日上限 4% → 5%，最大亏损 8% 移动 → 10% 固定</text>
-<path d="M435.5 542H492.5" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="435.5" cy="542" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="424.5" y="547" text-anchor="end" fill="#59636e">36%</text>
-<circle cx="492.5" cy="542" r="6" fill="#0969da"/><text x="503.5" y="547" text-anchor="start" font-weight="600" fill="#0969da">59%</text>
-<path d="M761.5 542H825.0" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="761.5" cy="542" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="750.5" y="547" text-anchor="end" fill="#59636e">53%</text>
-<circle cx="825.0" cy="542" r="6" fill="#0969da"/><text x="836.0" y="547" text-anchor="start" font-weight="600" fill="#0969da">79%</text>
-<text x="24" y="578" font-weight="600">IQ Capital Core-DLL $50K</text><text x="24" y="594" font-size="12" fill="#59636e">第二次触及每日亏损上限，不再判定失败</text>
-<path d="M430.2 582H453.1" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="430.2" cy="582" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="419.2" y="587" text-anchor="end" fill="#59636e">33%</text>
-<circle cx="453.1" cy="582" r="6" fill="#0969da"/><text x="464.1" y="587" text-anchor="start" font-weight="600" fill="#0969da">43%</text>
-<circle cx="748.7" cy="582" r="6" fill="#8c959f"/><text x="759.7" y="587" fill="#59636e">47%</text>
-<text x="24" y="618" font-weight="600">HyroTrader One-Step</text><text x="24" y="634" font-size="12" fill="#59636e">最大亏损从 6% 升到 8%</text>
-<path d="M486.9 622H508.0" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="486.9" cy="622" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="475.9" y="627" text-anchor="end" fill="#59636e">57%</text>
-<circle cx="508.0" cy="622" r="6" fill="#0969da"/><text x="519.0" y="627" text-anchor="start" font-weight="600" fill="#0969da">66%</text>
-<path d="M810.8 622H830.5" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="810.8" cy="622" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="799.8" y="627" text-anchor="end" fill="#59636e">73%</text>
-<circle cx="830.5" cy="622" r="6" fill="#0969da"/><text x="841.5" y="627" text-anchor="start" font-weight="600" fill="#0969da">81%</text>
-<text x="24" y="658" font-weight="600">Upcomers Horizon Classic Futures</text><text x="24" y="674" font-size="12" fill="#59636e">目标从 6% 降到 5%</text>
-<path d="M429.4 662H441.4" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="429.4" cy="662" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="418.4" y="667" text-anchor="end" fill="#59636e">33%</text>
-<circle cx="441.4" cy="662" r="6" fill="#0969da"/><text x="452.4" y="667" text-anchor="start" font-weight="600" fill="#0969da">38%</text>
-<path d="M748.7 662H758.6" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="748.7" cy="662" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="737.7" y="667" text-anchor="end" fill="#59636e">47%</text>
-<circle cx="758.6" cy="662" r="6" fill="#0969da"/><text x="769.6" y="667" text-anchor="start" font-weight="600" fill="#0969da">52%</text>
-<text x="24" y="698" font-weight="600">Upcomers Odyssey</text><text x="24" y="714" font-size="12" fill="#59636e">两个阶段的目标都从 7% 降到 6%</text>
-<path d="M492.6 702H498.2" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="492.6" cy="702" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="481.6" y="707" text-anchor="end" fill="#59636e">59%</text>
-<circle cx="498.2" cy="702" r="6" fill="#0969da"/><text x="509.2" y="707" text-anchor="start" font-weight="600" fill="#0969da">62%</text>
-<path d="M825.6 702H828.3" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="825.6" cy="702" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="814.6" y="707" text-anchor="end" fill="#59636e">79%</text>
-<circle cx="828.3" cy="702" r="6" fill="#0969da"/><text x="839.3" y="707" text-anchor="start" font-weight="600" fill="#0969da">81%</text>
-<text x="24" y="738" font-weight="600">The Trading Pit 1-Phase $100K</text><text x="24" y="754" font-size="12" fill="#59636e">最大亏损从 6% 升到 10%</text>
-<circle cx="390.5" cy="742" r="6" fill="#8c959f"/><text x="401.5" y="747" fill="#59636e">17%</text>
-<path d="M763.4 742H817.1" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="763.4" cy="742" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="752.4" y="747" text-anchor="end" fill="#59636e">53%</text>
-<circle cx="817.1" cy="742" r="6" fill="#0969da"/><text x="828.1" y="747" text-anchor="start" font-weight="600" fill="#0969da">76%</text>
-<text x="24" y="814" font-size="12" fill="#59636e">模拟结果，不是真实通过率：虚构的交易者，胜率 45%，盈亏比 1.5，每天 3 笔，成本为单笔风险的 5%，各模拟 10,000 次，只计算已平仓的交易。</text>
+<text x="24" y="224" font-weight="600">Horizon 1-Step Classic</text><text x="24" y="240" font-size="12" fill="#59636e">不设每日上限的版本：最大亏损 6% → 5%</text>
+<path d="M489.0 228H475.4" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="489.0" cy="228" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="500.0" y="233" text-anchor="start" fill="#59636e">58%</text>
+<circle cx="475.4" cy="228" r="6" fill="#d4790b"/><text x="464.4" y="233" text-anchor="end" font-weight="600" fill="#d4790b">52%</text>
+<path d="M810.8 228H797.1" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="810.8" cy="228" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="821.8" y="233" text-anchor="start" fill="#59636e">73%</text>
+<circle cx="797.1" cy="228" r="6" fill="#d4790b"/><text x="786.1" y="233" text-anchor="end" font-weight="600" fill="#d4790b">68%</text>
+<text x="24" y="264" font-weight="600">Upcomers Phoenix Classic</text><text x="24" y="280" font-size="12" fill="#59636e">两个阶段的目标都从 4% 升到 5%</text>
+<path d="M470.1 268H458.0" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="470.1" cy="268" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="481.1" y="273" text-anchor="start" fill="#59636e">50%</text>
+<circle cx="458.0" cy="268" r="6" fill="#d4790b"/><text x="447.0" y="273" text-anchor="end" font-weight="600" fill="#d4790b">45%</text>
+<path d="M791.0 268H783.8" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="791.0" cy="268" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="802.0" y="273" text-anchor="start" fill="#59636e">65%</text>
+<circle cx="783.8" cy="268" r="6" fill="#d4790b"/><text x="772.8" y="273" text-anchor="end" font-weight="600" fill="#d4790b">62%</text>
+<text x="24" y="304" font-weight="600">IQ Capital Flex $50K</text><text x="24" y="320" font-size="12" fill="#59636e">新规则：最佳单日不超过总盈利的 50%</text>
+<path d="M463.9 308H452.5" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="463.9" cy="308" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="474.9" y="313" text-anchor="start" fill="#59636e">47%</text>
+<circle cx="452.5" cy="308" r="6" fill="#d4790b"/><text x="441.5" y="313" text-anchor="end" font-weight="600" fill="#d4790b">43%</text>
+<circle cx="748.7" cy="308" r="6" fill="#8c959f"/><text x="759.7" y="313" fill="#59636e">47%</text>
+<text x="24" y="344" font-weight="600">FTMO Futures Growth $100K</text><text x="24" y="360" font-size="12" fill="#59636e">最大亏损从 $3,500 降到 $3,000</text>
+<path d="M424.4 348H415.4" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="424.4" cy="348" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="435.4" y="353" text-anchor="start" fill="#59636e">31%</text>
+<circle cx="415.4" cy="348" r="6" fill="#d4790b"/><text x="404.4" y="353" text-anchor="end" font-weight="600" fill="#d4790b">27%</text>
+<path d="M738.3 348H726.0" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="738.3" cy="348" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="749.3" y="353" text-anchor="start" fill="#59636e">43%</text>
+<circle cx="726.0" cy="348" r="6" fill="#d4790b"/><text x="715.0" y="353" text-anchor="end" font-weight="600" fill="#d4790b">38%</text>
+<text x="24" y="384" font-weight="600">Earn2Trade $50K</text><text x="24" y="400" font-size="12" fill="#59636e">新增 60 天期限，按月付费改为一次性付费</text>
+<path d="M393.3 388H389.4" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="393.3" cy="388" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="404.3" y="393" text-anchor="start" fill="#59636e">18%</text>
+<circle cx="389.4" cy="388" r="6" fill="#d4790b"/><text x="378.4" y="393" text-anchor="end" font-weight="600" fill="#d4790b">16%</text>
+<path d="M741.5 388H730.9" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="741.5" cy="388" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="752.5" y="393" text-anchor="start" fill="#59636e">44%</text>
+<circle cx="730.9" cy="388" r="6" fill="#d4790b"/><text x="719.9" y="393" text-anchor="end" font-weight="600" fill="#d4790b">40%</text>
+<text x="24" y="424" font-weight="600">PipFarm Perpetuals One-Stage</text><text x="24" y="440" font-size="12" fill="#59636e">最大亏损从 6% 降到 3%，更高上限需加价</text>
+<circle cx="376.7" cy="428" r="6" fill="#8c959f"/><text x="387.7" y="433" fill="#59636e">11%</text>
+<path d="M766.6 428H742.1" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="766.6" cy="428" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="777.6" y="433" text-anchor="start" fill="#59636e">55%</text>
+<circle cx="742.1" cy="428" r="6" fill="#d4790b"/><text x="731.1" y="433" text-anchor="end" font-weight="600" fill="#d4790b">45%</text>
+<text x="24" y="464" font-weight="600">Atlas Funded 1-Step Pro</text><text x="24" y="480" font-size="12" fill="#59636e">原来没有每日亏损上限，现在是 4%，付费可取消</text>
+<circle cx="495.9" cy="468" r="6" fill="#8c959f"/><text x="506.9" y="473" fill="#59636e">61%</text>
+<circle cx="814.6" cy="468" r="6" fill="#8c959f"/><text x="825.6" y="473" fill="#59636e">75%</text>
+<text x="24" y="504" font-weight="600">Atlas Funded 2-Step Pro</text><text x="24" y="520" font-size="12" fill="#59636e">原来没有每日亏损上限，现在是 4%，付费可取消</text>
+<circle cx="482.2" cy="508" r="6" fill="#8c959f"/><text x="493.2" y="513" fill="#59636e">55%</text>
+<circle cx="810.8" cy="508" r="6" fill="#8c959f"/><text x="821.8" y="513" fill="#59636e">73%</text>
+<text x="24" y="550" font-size="13" font-weight="600" fill="#59636e">规则放宽 (7)</text>
+<text x="24" y="578" font-weight="600">Propr 1-Step Max $50K</text><text x="24" y="594" font-size="12" fill="#59636e">3% 的每日亏损上限可取消，多付 $377</text>
+<path d="M408.5 582H475.4" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="408.5" cy="582" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="397.5" y="587" text-anchor="end" fill="#59636e">24%</text>
+<circle cx="475.4" cy="582" r="6" fill="#0969da"/><text x="486.4" y="587" text-anchor="start" font-weight="600" fill="#0969da">52%</text>
+<circle cx="797.1" cy="582" r="6" fill="#8c959f"/><text x="808.1" y="587" fill="#59636e">68%</text>
+<text x="24" y="618" font-weight="600">The Trading Pit 2-Phase $100K</text><text x="24" y="634" font-size="12" fill="#59636e">每日上限 4% → 5%，最大亏损 8% 移动 → 10% 固定</text>
+<path d="M435.5 622H492.5" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="435.5" cy="622" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="424.5" y="627" text-anchor="end" fill="#59636e">36%</text>
+<circle cx="492.5" cy="622" r="6" fill="#0969da"/><text x="503.5" y="627" text-anchor="start" font-weight="600" fill="#0969da">59%</text>
+<path d="M761.5 622H825.0" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="761.5" cy="622" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="750.5" y="627" text-anchor="end" fill="#59636e">53%</text>
+<circle cx="825.0" cy="622" r="6" fill="#0969da"/><text x="836.0" y="627" text-anchor="start" font-weight="600" fill="#0969da">79%</text>
+<text x="24" y="658" font-weight="600">IQ Capital Core-DLL $50K</text><text x="24" y="674" font-size="12" fill="#59636e">第二次触及每日亏损上限，不再判定失败</text>
+<path d="M430.2 662H453.1" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="430.2" cy="662" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="419.2" y="667" text-anchor="end" fill="#59636e">33%</text>
+<circle cx="453.1" cy="662" r="6" fill="#0969da"/><text x="464.1" y="667" text-anchor="start" font-weight="600" fill="#0969da">43%</text>
+<circle cx="748.7" cy="662" r="6" fill="#8c959f"/><text x="759.7" y="667" fill="#59636e">47%</text>
+<text x="24" y="698" font-weight="600">HyroTrader One-Step</text><text x="24" y="714" font-size="12" fill="#59636e">最大亏损从 6% 升到 8%</text>
+<path d="M486.9 702H508.0" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="486.9" cy="702" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="475.9" y="707" text-anchor="end" fill="#59636e">57%</text>
+<circle cx="508.0" cy="702" r="6" fill="#0969da"/><text x="519.0" y="707" text-anchor="start" font-weight="600" fill="#0969da">66%</text>
+<path d="M810.8 702H830.5" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="810.8" cy="702" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="799.8" y="707" text-anchor="end" fill="#59636e">73%</text>
+<circle cx="830.5" cy="702" r="6" fill="#0969da"/><text x="841.5" y="707" text-anchor="start" font-weight="600" fill="#0969da">81%</text>
+<text x="24" y="738" font-weight="600">Upcomers Horizon Classic Futures</text><text x="24" y="754" font-size="12" fill="#59636e">目标从 6% 降到 5%</text>
+<path d="M429.4 742H441.4" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="429.4" cy="742" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="418.4" y="747" text-anchor="end" fill="#59636e">33%</text>
+<circle cx="441.4" cy="742" r="6" fill="#0969da"/><text x="452.4" y="747" text-anchor="start" font-weight="600" fill="#0969da">38%</text>
+<path d="M748.7 742H758.6" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="748.7" cy="742" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="737.7" y="747" text-anchor="end" fill="#59636e">47%</text>
+<circle cx="758.6" cy="742" r="6" fill="#0969da"/><text x="769.6" y="747" text-anchor="start" font-weight="600" fill="#0969da">52%</text>
+<text x="24" y="778" font-weight="600">Upcomers Odyssey</text><text x="24" y="794" font-size="12" fill="#59636e">两个阶段的目标都从 7% 降到 6%</text>
+<path d="M492.6 782H498.2" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="492.6" cy="782" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="481.6" y="787" text-anchor="end" fill="#59636e">59%</text>
+<circle cx="498.2" cy="782" r="6" fill="#0969da"/><text x="509.2" y="787" text-anchor="start" font-weight="600" fill="#0969da">62%</text>
+<path d="M825.6 782H828.3" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="825.6" cy="782" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="814.6" y="787" text-anchor="end" fill="#59636e">79%</text>
+<circle cx="828.3" cy="782" r="6" fill="#0969da"/><text x="839.3" y="787" text-anchor="start" font-weight="600" fill="#0969da">81%</text>
+<text x="24" y="818" font-weight="600">The Trading Pit 1-Phase $100K</text><text x="24" y="834" font-size="12" fill="#59636e">最大亏损从 6% 升到 10%</text>
+<circle cx="390.5" cy="822" r="6" fill="#8c959f"/><text x="401.5" y="827" fill="#59636e">17%</text>
+<path d="M763.4 822H817.1" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="763.4" cy="822" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="752.4" y="827" text-anchor="end" fill="#59636e">53%</text>
+<circle cx="817.1" cy="822" r="6" fill="#0969da"/><text x="828.1" y="827" text-anchor="start" font-weight="600" fill="#0969da">76%</text>
+<text x="24" y="894" font-size="12" fill="#59636e">模拟结果，不是真实通过率：虚构的交易者，胜率 45%，盈亏比 1.5，每天 3 笔，成本为单笔风险的 5%，各模拟 10,000 次，只计算已平仓的交易。</text>
 </svg>

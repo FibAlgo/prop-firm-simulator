@@ -40,7 +40,7 @@ def english_day(day):
 
 
 def number(n):
-    return 'no one two three four five six seven eight nine'.split()[n] if n < 10 else str(n)
+    return 'no one two three four five six seven eight nine ten eleven twelve'.split()[n] if n < 13 else str(n)
 
 
 def chart(rows, title, one, half):
@@ -105,29 +105,29 @@ def main():
 
     languages = {
         'README.md': dict(
-            picture='odds.svg', texts=('How often the same trader passes', '1% risk per trade', '0.5% risk per trade'),
+            picture='odds.svg', texts=('Odds of passing for a trader with 45% wins, 1.5:1, 3 trades a day', '1% risk per trade', '0.5% risk per trade'),
             alt=f'The same trader at 1% and at 0.5% risk per trade in {len(drawn)} prop firm challenges',
             short=f"- **A coin flip passes FTMO's 2-Step about once in {number(coin)} tries.** Without trading costs, it would be once in {number(free)}.\n"
-                  f"- **The same trader passes the same challenge {flex} of the time at 1% risk per trade, and {flex_half} at 0.5%.** It is FundingPips' 1 Step Flex with the 2% daily limit.\n"
+                  f"- **A trader who makes money on average (45% wins, 1.5:1, 3 trades a day) passes FundingPips' 1 Step Flex {flex} of the time at 1% risk per trade, and {flex_half} at 0.5%.** "
+                  'At 1% risk, two losses at the start of a day already break its 2% daily limit. At 0.5%, not even three do.\n'
                   f"- **FTMO's new rules for Swing accounts in some countries take that trader's odds from {before[0]} to {now[0]} at 1% risk, and from {before[1]} to {now[1]} at 0.9%.** "
                   f'See [all {len(changes) // 2} rule changes](rule-changes.md).\n\n'
                   'Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. '
-                  'The trader is made up and wins 45% of the trades at 1.5:1, the coin 50% at 1:1 with 1% risk.',
-            finding=f'**Why {flex} and {flex_half}?** '
-                    'At 1%, a day that starts with two losses costs 2.1% with fees, and the challenge is over. At 0.5%, not even three losses reach the limit. '
-                    f'Less risk is not always better: with a 30-day deadline it can take too long. At Bulenox’s Option 2 ($50K) the odds go from {option} to {option_half}.',
+                  'The trader is made up. The coin wins 50% at 1:1 and risks 1%.',
+            finding='**Smaller is not always better.** Bulenox’s Option 2 ($50K) ends after 30 days. '
+                    f'At 0.5% risk, this trader often runs out of time and passes in {option_half} of the attempts. At 1% risk, it is {option}.',
             head='| Challenge | 1% risk | 0.5% risk | Rules | Firm’s page, read on |', words=in_words, day=english_day),
         'README.zh-CN.md': dict(
-            picture='odds-zh.svg', texts=('同一个交易者的通过率', '单笔风险 1%', '单笔风险 0.5%'),
+            picture='odds-zh.svg', texts=('胜率 45%、盈亏比 1.5、每天 3 笔的交易者：考核通过率', '单笔风险 1%', '单笔风险 0.5%'),
             alt=f'同一个交易者在 {len(drawn)} 个 Prop Firm 考核中的通过率：单笔风险 1% 与 0.5%',
             short=f'- **每笔交易都靠抛硬币决定，大约每 {coin} 次能通过 1 次 FTMO 2-Step。** 如果没有交易成本，每 {free} 次能通过 1 次。\n'
-                  f'- **同一个交易者，同一个考核：单笔风险 1% 时通过率为 {flex}，0.5% 时为 {flex_half}。** 这个考核是 FundingPips 1 Step Flex（每日亏损上限 2%）。\n'
-                  f'- **FTMO 修改了部分国家 Swing 账户的规则：风险 1% 时，通过率从 {before[0]} 变为 {now[0]}；风险 0.9% 时，从 {before[1]} 变为 {now[1]}。** '
+                  f'- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 {flex}；0.5% 时为 {flex_half}。** '
+                  '风险 1% 时，只要有一天头两笔都亏，就会超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。\n'
+                  f'- **FTMO 修改了部分国家 Swing 账户的规则：风险 1% 时，这个交易者的通过率从 {before[0]} 变为 {now[0]}；风险 0.9% 时，从 {before[1]} 变为 {now[1]}。** '
                   f'查看[全部 {len(changes) // 2} 项规则变化](rule-changes.zh-CN.md)。\n\n'
-                  '以上是模拟结果，不是真实通过率：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。交易者是虚构的，胜率 45%，盈亏比 1.5；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%。',
-            finding=f'**为什么是 {flex} 和 {flex_half}？** '
-                    '风险 1% 时，只要当天头两笔都亏，加上成本就是 2.1%，考核随即结束；风险 0.5% 时，一天三笔全亏也碰不到上限。'
-                    f'但风险并不是越低越好：考核限时 30 天时，可能来不及达到盈利目标。Bulenox Option 2（$50K）的通过率就从 {option} 降到 {option_half}。',
+                  '以上是模拟结果，不是真实通过率：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%。',
+            finding='**风险不是越低越好。** Bulenox 的 Option 2（$50K）限时 30 天。'
+                    f'单笔风险 0.5% 时，这个交易者常常来不及达标，通过率是 {option_half}；单笔风险 1% 时是 {option}。',
             head='| 考核 | 风险 1% | 风险 0.5% | 规则 | 官方页面（查阅日期） |', words=in_chinese, day=str),
     }
     for name, words in languages.items():

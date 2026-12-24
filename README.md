@@ -2,20 +2,20 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Type your win rate and your risk per trade, and see how often you would pass 44 prop firm challenges: FTMO, Topstep, Apex, The5ers, FundingPips and seven more firms. One Python file, nothing to install.
+Type your win rate and your risk per trade, and see how often you would pass 44 prop firm challenges: FTMO, Topstep, Apex, The5ers, FundingPips and seven more firms. One Python file, nothing to install. No Python? [Try one challenge at a time in your browser](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-top).
 
 <!-- short:start -->
 - **A coin flip passes FTMO's 2-Step about once in eight tries.** Without trading costs, it would be once in three.
-- **The same trader passes the same challenge 8% of the time at 1% risk per trade, and 91% at 0.5%.** It is FundingPips' 1 Step Flex with the 2% daily limit.
-- **FTMO's new rules for Swing accounts in some countries take that trader's odds from 59% to 6% at 1% risk, and from 62% to 61% at 0.9%.** See [all 15 rule changes](rule-changes.md).
+- **A trader who makes money on average (45% wins, 1.5:1, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day already break its 2% daily limit. At 0.5%, not even three do.
+- **FTMO's new rules for Swing accounts in some countries take that trader's odds from 59% to 6% at 1% risk, and from 62% to 61% at 0.9%.** See [all 17 rule changes](rule-changes.md).
 
-Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. The trader is made up and wins 45% of the trades at 1.5:1, the coin 50% at 1:1 with 1% risk.
+Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. The trader is made up. The coin wins 50% at 1:1 and risks 1%.
 <!-- short:end -->
 
 <!-- picture:start -->
 <img src='odds.svg' width='860' alt='The same trader at 1% and at 0.5% risk per trade in 13 prop firm challenges'>
 
-**Why 8% and 91%?** At 1%, a day that starts with two losses costs 2.1% with fees, and the challenge is over. At 0.5%, not even three losses reach the limit. Less risk is not always better: with a 30-day deadline it can take too long. At Bulenox’s Option 2 (&#36;50K) the odds go from 48% to 34%.
+**Smaller is not always better.** Bulenox’s Option 2 (&#36;50K) ends after 30 days. At 0.5% risk, this trader often runs out of time and passes in 34% of the attempts. At 1% risk, it is 48%.
 <!-- picture:end -->
 
 ## Run it
@@ -116,7 +116,7 @@ This is not a list of the best firms: prices, payouts and the firms themselves a
 ## When a firm changes a rule
 
 <!-- change:start -->
-Since November 2026, nine firms have changed the rules of 15 challenges: eight got stricter, seven got looser. For our example trader, the odds on FTMO's 2-Step Swing in some countries go from 59% to 6% at 1% risk per trade and stay at 79% at 0.5%.
+Since November 2026, eleven firms have changed the rules of 17 challenges: ten got stricter, seven got looser. For our example trader, the odds on FTMO's 2-Step Swing in some countries go from 59% to 6% at 1% risk per trade and stay at 79% at 0.5%.
 <!-- change:end -->
 
 **[Did prop firm challenges get harder?](rule-changes.md)** shows every change before and after, with the firms' own pages. The old and the new rules are in [`rule_changes.json`](rule_changes.json).
