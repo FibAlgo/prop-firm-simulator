@@ -1,5 +1,11 @@
-"""Plays the trader of the README again and writes its tables and pictures. The workflow update.yml runs it after every change."""
+"""Plays the trader of the README again and writes its tables and pictures. The workflow update.yml runs it after every change.
+
+    python .github/update.py ftmo2step '{"daily_loss": 3, "read": "2027-01-05"}'
+
+changes the rules of one challenge first.
+"""
 import datetime
+import json
 import sys
 from pathlib import Path
 
@@ -61,7 +67,20 @@ def put(text, name, block):
     return f'{head}{start}\n{block}\n{end}{rest.split(end)[1]}'
 
 
+def change_rules(name, change):
+    """change: JSON with the new fields of the challenge, null removes a field"""
+    path = ROOT / 'rules.json'
+    challenges = json.loads(path.read_text(encoding='utf-8'))
+    if name not in [c['id'] for c in challenges]:
+        sys.exit(f'rules.json has no {name}')
+    challenges = [{**c, **json.loads(change)} if c['id'] == name else c for c in challenges]
+    lines = ['  ' + json.dumps({k: v for k, v in c.items() if v is not None}, ensure_ascii=False) for c in challenges]
+    path.write_text('[\n' + ',\n'.join(lines) + '\n]\n', encoding='utf-8')
+
+
 def main():
+    if sys.argv[1:]:
+        change_rules(*sys.argv[1:])
     rules = load(ROOT / 'rules.json')
     swing = load(ROOT / 'examples' / 'ftmo-swing-december-2026.json')
     counts = {c['id']: result for c, result in zip(rules, simulate(rules))}
