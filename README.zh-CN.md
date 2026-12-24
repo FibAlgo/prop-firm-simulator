@@ -117,7 +117,6 @@ python prop_firm_simulator.py --rules examples/ftmo-swing-december-2026.json --r
 - **只计算已平仓的交易。** 公司还会计入浮动亏损，所以实际通过率更低；先大幅浮亏再盈利的交易影响最大。
 - **期限：** 30 个自然日按 21 个交易日计算，60 个自然日按 42 个。没有期限的考核，模拟到 500 个交易日为止。
 - **最少交易日**只会让考核变长，不会导致失败。盈利日按交易日计算。
-- 模拟 10,000 次，结果可能有约 1 个百分点的误差。
 
 ## 添加考核
 
@@ -144,6 +143,7 @@ python prop_firm_simulator.py --rules examples/ftmo-swing-december-2026.json --r
 ## 结果可信吗？
 
 - 不计成本时，抛硬币式的交易先到 +10% 还是先到 −10% 的概率各为一半；先到 +5% 而不是 −10% 的概率是三分之二。脚本算出来的结果与此一致。
+- 随机数是固定的，所以同样的输入每次结果都相同。我们选用的是抛硬币结果正好准确的一组；换一组随机数（脚本里的 `SEED`），通过率可能高或低约 1 个百分点。
 - 同样的规则也在[我们的网页版](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-zh)（英文）上运行，用另一种编程语言写成。两边使用同一组随机数：2026 年 12 月 24 日核对时，44 个考核的通过次数完全相同。
 - 运行测试：`python -m unittest`。每次修改后，GitHub 会自动运行测试并重新生成上面的表格。
 

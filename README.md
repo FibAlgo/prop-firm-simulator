@@ -126,7 +126,6 @@ python prop_firm_simulator.py --rules examples/ftmo-swing-december-2026.json --r
 - **Only closed trades are played.** Firms also count open losses, so the real odds are lower, most of all for trades that go far against you before they win.
 - **Deadlines:** 30 calendar days are 21 trading days here, 60 are 42. Without a deadline, an attempt is given up after 500 trading days.
 - **Minimum trading days** make a challenge longer, they never fail it. Profitable days are counted like trading days.
-- With 10,000 attempts, the odds can be off by about one point.
 
 ## Add a challenge
 
@@ -153,6 +152,7 @@ Write it into a file of your own and name the file with `--rules`. All numbers a
 ## Can you trust the numbers?
 
 - Without costs, a coin should reach a 10% target before a 10% loss half of the time, and a 5% target two times out of three. The script does.
+- The random numbers are fixed, so the same entries always give the same result. We picked a set in which the coin comes out right. With another set (`SEED` in the script), the odds can be about one point higher or lower.
 - The same rules run on [our web page](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme), written in another language. Both use the same random numbers. On 24 December 2026, all 44 challenges had exactly the same number of passes on both.
 - `python -m unittest` runs the tests. GitHub runs them after every change and writes the tables above again.
 
