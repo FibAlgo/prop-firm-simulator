@@ -12,6 +12,7 @@ import json
 import math
 import os
 import sys
+from bisect import bisect_left
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from itertools import islice
@@ -24,6 +25,8 @@ PERCENT = 1_000_000  # one percent of the starting balance. Whole numbers, so th
 START = 100 * PERCENT
 SEED = 10379
 BITS = 0xFFFFFFFF
+STEP = 0x6D2B79F5  # from one random number to the next
+OPEN_PROFIT = 0x5BD1E995  # the open profit of a losing trade has random numbers of its own, so wins and losses stay the same
 PASSED, MAX_LOSS, DAILY_LOSS, ONE_TRADE, NO_TIME = 'passed', 'maximum loss', 'daily loss limit', 'loss of one trade', 'out of time'
 
 
@@ -39,18 +42,58 @@ def rounded(number):
     return math.floor(number + 0.5)
 
 
-def random_trades(attempt, phase, win):
-    """The trades of one phase of one attempt, without end: 1 is a win, 0 is a loss.
+def random_number(state):
+    """From 0 to 2 ** 32 - 1 (mulberry32), the same as on fibalgo.com/tools/prop-firm-simulator, so the page and this script agree"""
+    t = ((state ^ (state >> 15)) * (state | 1)) & BITS
+    t = ((t + (((t ^ (t >> 7)) * (t | 61)) & BITS)) & BITS) ^ t
+    return t ^ (t >> 14)
 
-    The random numbers (mulberry32) are those of fibalgo.com/tools/prop-firm-simulator, so the page and this script agree.
-    """
+
+def random_trades(state, win):
+    """The trades of one phase of one attempt, without end: 1 is a win, 0 is a loss."""
     lucky = rounded(win / 100 * 2 ** 32)
-    state = ((attempt * 4 + phase) * 0x9E3779B1 + SEED) & BITS
     while True:
-        state = (state + 0x6D2B79F5) & BITS
-        t = ((state ^ (state >> 15)) * (state | 1)) & BITS
-        t = ((t + (((t ^ (t >> 7)) * (t | 61)) & BITS)) & BITS) ^ t
-        yield (t ^ (t >> 14)) < lucky
+        state = (state + STEP) & BITS
+        yield random_number(state) < lucky
+
+
+def reach(drift, up, down):
+    """The chance that a random walk makes `up` before it loses `down`, both in multiples of the risk"""
+    if down <= 0:
+        return 0
+    if abs(drift) < 1e-9:
+        return down / (up + down)
+    if drift < 0:
+        return math.exp(drift * up) * math.expm1(drift * down) / math.expm1(drift * (up + down))
+    return math.expm1(-drift * down) / math.expm1(-drift * (up + down))
+
+
+def win_chance(drift, reward, down, trail, until):
+    """The chance that an open trade reaches its target, all distances in multiples of the risk.
+
+    It may fall by `down`, to its stop or to a limit. A limit that follows open profit stays `trail` below the highest point of the
+    trade and stops when the trade is up by `until`. Both are infinite if there is no such limit.
+    """
+    start, end = trail - down, min(reward, until)  # the limit is higher than `down` below the entry from `start` on, and moves until `end`
+    if start >= end:
+        return reach(drift, reward, down)
+    falls = 1 / trail if abs(drift) < 1e-9 else drift / math.expm1(min(drift * trail, 700))  # by `trail`, for each new high of 1
+    return reach(drift, start, down) * math.exp((start - end) * falls) * reach(drift, reward - end, trail)
+
+
+def open_trades(win, reward):
+    """What happens while a trade is open: it walks at random from the entry to the stop or to the target.
+
+    Returns the drift with which `win` percent of the trades reach the target, and how far the losing ones got before: minus the
+    chance of 0, 1, 2 ... 400 parts in 400 of the way to the target.
+    """
+    win = min(win / 100, 1 - 1e-9)
+    low, high = -1000, 1000
+    for _ in range(100):
+        drift = (low + high) / 2
+        low, high = (drift, high) if reach(drift, reward, 1) < win else (low, drift)
+    way = [reward * i / 400 for i in range(401)]
+    return drift, [-reach(drift, m, 1) * (1 - reach(drift, reward - m, 1 + m)) / (1 - win) for m in way]
 
 
 def player(rules, trader, risk):
@@ -63,7 +106,14 @@ def player(rules, trader, risk):
     targets = [rounded(target * PERCENT) for target in rules['targets']]
     limit = rounded(rules['max_loss'] * PERCENT)
     stop = rounded(rules['stops_at'] * PERCENT) if 'stops_at' in rules else math.inf
-    after_trade, after_day = rules.get('trailing') == 'trade', rules.get('trailing') == 'day'
+    after_open, after_day = rules.get('trailing') == 'open', rules.get('trailing') == 'day'
+    after_trade = after_open or rules.get('trailing') == 'trade'
+    inside = after_open or rules.get('open_losses')  # also play what happens while a trade is open
+    if inside:
+        drift, got_so_far = open_trades(trader.win, trader.reward)
+        way = [rounded(stake * trader.reward * i / 400) for i in range(401)]
+        trail = limit / stake if after_open else math.inf
+        follows = trail < 1 + trader.reward  # a trade can raise the limit above its own stop
     daily, of_opening = rules.get('daily_loss', 0), rules.get('daily_from') == 'opening'
     pauses = {True: math.inf, 'once': 1}.get(rules.get('daily_pause'), 0)  # how many times the daily limit only ends the day
     day_counts = rounded(rules['daily_profit'] * PERCENT) if 'daily_profit' in rules else math.inf
@@ -76,8 +126,8 @@ def player(rules, trader, risk):
 
     def play(luck):
         duration = 0
-        for (trades, more), target in zip(luck, targets):
-            balance = highest = best = now = 0  # balance: above or below the start
+        for (state, trades, more), target in zip(luck, targets):
+            balance = highest = best = now = losses = 0  # balance: above or below the start
             hits = not_counted = winning_days = 0  # days stopped at the daily limit, profit above day_counts, profit of the winning days
             floor, end = -limit, NO_TIME
             for day in range(1, max_days + 1):
@@ -88,18 +138,36 @@ def player(rules, trader, risk):
                 ceiling = min(target - 1, highest) if after_trade else target - 1
                 if opening - worst_case > floor and opening - worst_case > day_floor and opening + best_case <= ceiling and not trade_loss and not trader.stop:
                     # Nothing can end today, whatever the order of the trades.
-                    balance += whole_day[trades.count(1, now, now + per_day)]
+                    wins = trades.count(1, now, now + per_day)
+                    balance += whole_day[wins]
+                    losses += per_day - wins
                     now += per_day
                 else:
                     streak = 0  # losses in a row today
                     for won in trades[now:now + per_day]:
                         now += 1
-                        streak = 0 if won else streak + 1
                         before = balance
+                        if inside:
+                            room = balance - max(floor, day_floor)
+                            if room <= cost + 1 and day_floor > floor:
+                                break  # Not even the costs fit into today's limit. The trader waits for tomorrow.
+                            if won and (room < loss or follows):
+                                # The trade ends as soon as it touches the limit, even if it would have won later.
+                                chance = win_chance(drift, trader.reward, min(1, (room - cost) / stake), trail, (stop + limit - balance + cost) / stake)
+                                won = random_number((state + now * STEP) & BITS) < chance * 2 ** 32
+                                if not won and room >= loss:
+                                    floor = balance - loss  # the limit had followed the trade up
+                        streak = 0 if won else streak + 1
                         balance += gain if won else -loss
-                        if after_trade and balance > highest:
-                            highest = balance
-                            floor = min(stop, highest - limit)
+                        top = balance
+                        if after_open and not won:
+                            losses += 1
+                            top = before - cost + way[bisect_left(got_so_far, -random_number((state + OPEN_PROFIT + losses * STEP) & BITS) / 2 ** 32)]
+                        if after_trade and top > highest:
+                            highest = top
+                            floor = max(floor, min(stop, highest - limit))
+                        if inside and hits < pauses and balance < day_floor:
+                            balance = math.floor(day_floor)  # The firm closes the trade at the daily limit.
                         if balance <= floor:
                             end = MAX_LOSS
                         elif balance <= day_floor and hits >= pauses:
@@ -144,7 +212,8 @@ def play_some(job):
     phases = max(len(rules['targets']) for rules in challenges)
     for attempt in range(first, last):
         # Every challenge and every risk meets the same wins and losses, so only the rules make the difference.
-        luck = [(bytearray(), random_trades(attempt, phase, trader.win)) for phase in range(phases)]
+        states = [((attempt * 4 + phase) * 0x9E3779B1 + SEED) & BITS for phase in range(phases)]
+        luck = [(state, bytearray(), random_trades(state, trader.win)) for state in states]
         for play, count in zip(players, counts):
             count[play(luck)] += 1
     return counts
@@ -187,7 +256,8 @@ def percent(attempts, count):
 
 
 def in_words(rules):
-    trailing = {'day': ', trailing at the end of the day', 'trade': ', trailing after every trade'}.get(rules.get('trailing'), '')
+    trailing = {'day': ', trailing at the end of the day', 'trade': ', trailing after every trade',
+                'open': ', trailing with open profit too'}.get(rules.get('trailing'), '')
     if 'stops_at' in rules:
         trailing += f" up to {rules['stops_at']:g}% above the start" if rules['stops_at'] else ' up to the start'
     words = ['target ' + ', then '.join(f'{target:g}%' for target in rules['targets']), f"maximum loss {rules['max_loss']:g}%{trailing}"]
@@ -236,6 +306,7 @@ def main():
     parser.add_argument('--trades', type=between(1, 100, int), default=you.trades, help='trades per day (default %(default)s)')
     parser.add_argument('--costs', type=between(0, 100), default=you.costs, help='commission, spread and slippage of a trade in percent of its risk (default %(default)s)')
     parser.add_argument('--stop-after', type=between(1, 100, int), default=you.stop, metavar='LOSSES', help='stop for the day after this many losses in a row (default: never)')
+    parser.add_argument('--open-losses', action='store_true', help='also count the open loss of every trade, in all challenges')
     parser.add_argument('--attempts', type=between(1, 1_000_000, int), default=ATTEMPTS, help='attempts per challenge (default %(default)s)')
     parser.add_argument('--details', action='store_true', help="also show the rules, the firm's page and how the attempts ended")
     parser.add_argument('--rules', default=Path(__file__).with_name('rules.json'), help='a file with your own challenges')
@@ -247,6 +318,9 @@ def main():
         if not challenges:
             sys.exit('No challenge has that name. There are:\n  ' + '\n  '.join(c['name'] for c in everything))
 
+    if args.open_losses:
+        challenges = [{**c, 'open_losses': True} for c in challenges]
+
     def progress(part):
         print(f'\r{part:4.0%}' if part < 1 else '\r    \r', end='', file=sys.stderr, flush=True)
 
@@ -255,9 +329,11 @@ def main():
     table = sorted(zip(challenges, results), key=lambda row: -ends(row[1][0])[PASSED])
 
     print(f'{trader.win:g}% of the trades win, a win makes {trader.reward:g} times the risk, {trader.trades} trades a day, costs take {trader.costs:g}% of the risk.'
-          + (f' No more trades that day after {trader.stop} loss{"es in a row" * (trader.stop > 1)}.' if trader.stop else ''))
+          + (f' No more trades that day after {trader.stop} loss{"es in a row" * (trader.stop > 1)}.' if trader.stop else '')
+          + (' Open losses count.' if args.open_losses else ''))
     print(f'How many of {args.attempts:,} attempts pass:\n')
-    names = [c['name'] + (' *' if c.get('open_profit') else '') for c, _ in table]
+    marked = [c.get('trailing') == 'open' and not args.open_losses for c, _ in table]
+    names = [c['name'] + ' *' * mark for (c, _), mark in zip(table, marked)]
     width = max(map(len, names))
     print(' ' * width + ''.join(f'{f"{risk:g}% risk":>12}' for risk in args.risk))
     for name, (rules, counts) in zip(names, table):
@@ -274,8 +350,8 @@ def main():
                 print(f"  Read on {rules.get('read', 'an unknown day')}: {rules['source']}")
             print()
     print()
-    if any(c.get('open_profit') for c in challenges):
-        print('* Open profit raises the limit of this challenge too, so the real odds are lower.')
+    if any(marked):
+        print('* Open profit raises this limit, so open profit and open losses are counted here. --open-losses counts open losses everywhere.')
     print('The odds follow from your numbers and the rules. They are not a promise, and prices and payout rules are not in them.')
     days = sorted(c['read'] for c in challenges if 'read' in c)
     if days:

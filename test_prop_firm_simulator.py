@@ -1,5 +1,6 @@
 """python -m unittest"""
 import datetime
+import math
 import unittest
 from pathlib import Path
 
@@ -20,15 +21,24 @@ PAGE = [
     (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2.2, best_day=30, max_days=42), COIN, (1174, 3684, 5096, 0, 46), 14),
     (dict(targets=[6], max_loss=4, trailing='day', stops_at=0.2), COIN, (2965, 7035, 0, 0, 0), 6),
 ]
-# Three kinds of rules that only this script plays, counted by a second program: rules, risk, passed
+INTRADAY = dict(targets=[6], max_loss=5, trailing='open', max_days=21)
+END_OF_DAY = dict(targets=[6], max_loss=5, trailing='day', max_days=21, open_losses=True)
+# More kinds of rules, counted by a second program: rules, risk, passed
 MORE = [
     (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2, daily_pause='once'), 1, 3266),
     (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2, daily_pause=True), 1, 4150),
     (dict(targets=[10], max_loss=6, daily_loss=4, daily_profit=4), 1, 5705),
     (dict(targets=[10], max_loss=6, trailing='day', stops_at=0, daily_loss=3, best_day=50, best_day_of='winning_days'), 0.5, 5348),
+    (INTRADAY, 1, 3549),
+    (INTRADAY, 0.5, 3332),
+    (INTRADAY, 2, 2679),
+    ({**INTRADAY, 'max_loss': 4}, 1, 2520),
+    ({**INTRADAY, 'max_loss': 3}, 1, 1494),
+    (END_OF_DAY, 1, 4449),
+    ({**END_OF_DAY, 'daily_loss': 2.2, 'daily_pause': True}, 1, 4440),
 ]
 RULES = {'name', 'targets', 'max_loss', 'trailing', 'stops_at', 'daily_loss', 'daily_from', 'daily_pause', 'daily_profit', 'trade_loss', 'best_day',
-         'best_day_of', 'min_days', 'profitable_days', 'max_days', 'note', 'source', 'read'}
+         'best_day_of', 'min_days', 'profitable_days', 'max_days', 'open_losses', 'note', 'source', 'read'}
 
 
 class Simulator(unittest.TestCase):
@@ -44,6 +54,18 @@ class Simulator(unittest.TestCase):
         for target, limit in ((10, 10), (5, 10), (6, 4)):
             [[count]] = simulate([dict(targets=[target], max_loss=limit)], Trader(50, 1, 3, 0), [1])
             self.assertAlmostEqual(ends(count)[PASSED] / 10_000, limit / (target + limit), delta=0.015)
+
+    def test_highest_point(self):
+        """Without costs, a coin makes +a before it falls b below its highest point, open profit included, with the odds e ** (-a / b), whatever the risk."""
+        for limit in (3, 4, 5):
+            for count in simulate([dict(targets=[6], max_loss=limit, trailing='open')], Trader(50, 1, 3, 0), [1, 2, 3])[0]:
+                self.assertAlmostEqual(ends(count)[PASSED] / 10_000, math.exp(-6 / limit), delta=0.015)
+
+    def test_any_win_rate(self):
+        for win in (0, 1, 99, 100):
+            for reward in (0.01, 100):
+                [[count]] = simulate([INTRADAY], Trader(win, reward), [1], 20)
+                self.assertEqual(sum(count.values()), 20)
 
     def test_more_rules(self):
         for rules, risk, passed in MORE:
@@ -89,8 +111,8 @@ class Simulator(unittest.TestCase):
         self.assertEqual(len({c['id'] for c in challenges}), len(challenges))
         for c in challenges:
             with self.subTest(challenge=c['id']):
-                self.assertLessEqual(set(c), RULES | {'id', 'open_profit'})
-                self.assertIn(c.get('trailing'), (None, 'day', 'trade'))
+                self.assertLessEqual(set(c), RULES | {'id'})
+                self.assertIn(c.get('trailing'), (None, 'day', 'trade', 'open'))
                 self.assertIn(c.get('daily_from'), (None, 'opening'))
                 self.assertIn(c.get('daily_pause'), (None, True, 'once'))
                 self.assertTrue(c['source'].startswith('https://'))
@@ -112,13 +134,14 @@ class Simulator(unittest.TestCase):
         """The firms' own pass rates next to a coin: both README files say what pass_rates.json gives."""
         challenges = load(Path(__file__).with_name('pass_rates.json'))
         english, chinese = (Path(__file__).with_name(name).read_text(encoding='utf-8') for name in ('README.md', 'README.zh-CN.md'))
-        odds = {5: {}, 10: {}}
-        for costs, firms in odds.items():
-            for c, counts in zip(challenges, simulate(challenges, Trader(50, 1, costs=costs), [1, 0.5])):
-                self.assertLessEqual(set(c), RULES | {'firm', 'period', 'passed', 'passed_source', 'coin_risk', 'more_sources', 'open_profit'})
+        odds = {(5, False): {}, (10, False): {}, (5, True): {}}
+        for (costs, open_losses), firms in odds.items():
+            played = simulate([{**c, 'open_losses': open_losses} for c in challenges], Trader(50, 1, costs=costs), [1, 0.5])
+            for c, counts in zip(challenges, played):
+                self.assertLessEqual(set(c), RULES | {'firm', 'period', 'passed', 'passed_source', 'coin_risk', 'more_sources'})
                 count = counts[[1, 0.5].index(c.get('coin_risk', 1))]
                 firms.setdefault((c['firm'], c['passed']), []).append(100 * ends(count)[PASSED] / sum(count.values()))
-        for (firm, passed), coin in odds[5].items():
+        for (firm, passed), coin in odds[5, False].items():
             low, high = rounded(min(coin)), rounded(max(coin))
             coin = f'{low}%' if low == high else f'{low}–{high}%'
             for text in (english, chinese):

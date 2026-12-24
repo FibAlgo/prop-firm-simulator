@@ -17,10 +17,11 @@ CHART = ['fpflex1b', 'fpstandard3', 'ftmo1step', 'mubitepro1', '5erspro', 'e2t25
          'topstep50k', 'cti1step', 'apex50k', 'bulenox2x50']
 BEFORE, AFTER = '#d4790b', '#0969da'
 SWING = 0.9, 1, 1.25, 1.5  # risks in the table about stopping after two losses
+DRAWDOWN = Trader(), Trader(40, 2)  # in the table about intraday and end-of-day drawdown
 
 
 def in_chinese(rules):
-    trailing = {'day': '，每日收盘后随最高余额上移', 'trade': '，每笔交易后随最高余额上移'}.get(rules.get('trailing'), '')
+    trailing = {'day': '，每日收盘后随最高余额上移', 'trade': '，每笔交易后随最高余额上移', 'open': '，随最高净值上移（浮动盈利也算）'}.get(rules.get('trailing'), '')
     if 'stops_at' in rules:
         trailing += f"，升到初始余额 +{rules['stops_at']:g}% 为止" if rules['stops_at'] else '，升到初始余额为止'
     words = ['目标 ' + ' → '.join(f'{target:g}%' for target in rules['targets']), f"最大亏损 {rules['max_loss']:g}%{trailing}"]
@@ -106,6 +107,10 @@ def main():
     if now[0] != stops[0] or now[3] != stops[3]:
         sys.exit('On FTMO Swing, the stop now changes the odds at 0.9% or 1.5% risk too. Write the sentences about it again')
 
+    options = [{**c, 'open_losses': True} for c in rules if c['id'] in ('bulenox1x50', 'bulenox2x50')]
+    kinds = [[[percent(ends(count)[PASSED], count) for count in counts] for counts in simulate(options, trader)] for trader in DRAWDOWN]
+    (intraday, _), (end_of_day, _) = kinds[0]
+
     # The first result compares pass rates that the firms published with a coin. It belongs to pass_rates.json, and test_pass_rates checks it.
     languages = {
         'README.md': dict(
@@ -115,18 +120,24 @@ def main():
                   "The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip)\n"
                   f"- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex {flex} of the time at 1% risk per trade, and {flex_half} at 0.5%.** "
                   'At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it.\n'
+                  '- **Bulenox sells the same &#36;50K challenge with two kinds of drawdown: same list price, same target, same &#36;2,500 limit. '
+                  f'At 1% risk per trade, that trader passes {intraday} of the time if open profit moves the limit, and {end_of_day} if it only moves at the end of the day.** '
+                  'Open losses count in both. [Intraday or end-of-day?](#intraday-or-end-of-day-drawdown)\n'
                   f"- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from {before[1]} to {now[1]}. "
                   f'With a stop for the day after two losses, they stay at {stops[1]}.** With costs, three losses in one day take 3.15% and end the challenge. '
-                  f"At 0.9% risk, the stop isn't needed: {now[0]} either way. At 1.5%, it comes too late: two losses already break the limit, {now[3]} either way. "
-                  f'[Try it](#stop-after-two-losses) · [All {len(changes) // 2} rule changes](rule-changes.md)\n\n'
-                  "Apart from the firms' own pass rates, all odds here are simulated: 10,000 attempts each, 3 trades a day, costs of 5% of the risk, closed trades only. "
+                  f'[When the stop helps, and when it does not](#stop-after-two-losses) · [All {len(changes) // 2} rule changes](rule-changes.md)\n\n'
+                  "Apart from the firms' own pass rates, all odds here are simulated: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. Only closed trades count, except where it says that open losses do. "
                   'The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1% (0.5% at Earn2Trade).',
             coin=f"The same coin passes both steps of today's FTMO 2-Step about once in {number(coin)} tries. Without trading costs, it would be once in {number(free)}: "
                  'step 1 needs a 10% profit and lasts about 100 trades on average, so costs alone take 5% of the account.',
             finding='**Smaller is not always better.** Bulenox’s Option 2 ($50K) ends after 30 days. '
-                    f'At 0.5% risk, this trader often runs out of time and passes in {option_half} of the attempts. At 1% risk, it is {option}.',
+                    f'At 0.5% risk, this trader often runs out of time and passes in {option_half} of the attempts. At 1% risk, it is {option}.\n\n'
+                    'For Apex, the picture counts open profit and open losses, because open profit raises its limit.',
             head='| Challenge | 1% risk | 0.5% risk | Rules | Firm’s page, read on |', words=in_words, day=english_day,
-            stop='| Risk per trade | All three trades | Stop after two losses |'),
+            stop='| Risk per trade | All three trades | Stop after two losses |',
+            drawdown='| Trader | Risk per trade | Option 1: open profit moves the limit | Option 2: it moves at the end of the day |',
+            traders=('45% wins, each win 1.5 times a loss', '40% wins, each win 2 times a loss'),
+            basis=f'Open losses count in both columns. The table of all challenges shows {option} for Option 2, because it leaves them out there.'),
         'README.zh-CN.md': dict(
             picture='odds-zh.svg', texts=('胜率 45%、盈亏比 1.5、每天 3 笔的交易者：考核通过率', '单笔风险 1%', '单笔风险 0.5%'),
             alt=f'同一个交易者在 {len(drawn)} 个 Prop Firm 考核中的通过率：单笔风险 1% 与 0.5%',
@@ -134,15 +145,22 @@ def main():
                   '前一组数字来自各公司自己的页面。两组数字的范围有重叠，但这不代表交易者在瞎猜。[逐家对比](#真实通过率与抛硬币)\n'
                   f'- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 {flex}；0.5% 时为 {flex_half}。** '
                   '风险 1% 时，只要有一天头两笔都亏，加上成本就是 2.1%，超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。\n'
+                  '- **Bulenox 的同一个 &#36;50K 考核有两种移动回撤可选，原价、目标和 &#36;2,500 的回撤额度都一样。'
+                  f'单笔风险 1% 时，如果浮动盈利也会抬高回撤线，这个交易者的通过率是 {intraday}；如果回撤线只在每日收盘后上移，是 {end_of_day}。** '
+                  '两个数字都计入了浮动亏损。[实时移动回撤还是日终移动回撤？](#实时移动回撤还是日终移动回撤)\n'
                   f'- **FTMO 把部分国家 2-Step Swing 账户的每日亏损上限从 5% 降到 3%。单笔风险 1% 时，这个交易者的通过率从 {before[1]} 变为 {now[1]}；如果当天连亏两笔就停手，还有 {stops[1]}。** '
-                  f'一天三笔全亏，加上成本是 3.15%，会直接出局。风险 0.9% 时不用停手，通过率也有 {now[0]}；1.5% 时亏两笔就已经超过上限，停手也来不及，只有 {now[3]}。'
-                  f'[自己试试](#连亏两笔就停手) · [全部 {len(changes) // 2} 项规则变化](rule-changes.zh-CN.md)\n\n'
-                  '除各公司自己公布的通过率外，这里都是模拟结果：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%，只计算已平仓的交易。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%（Earn2Trade 为 0.5%）。',
+                  f'一天三笔全亏，加上成本是 3.15%，会直接出局。'
+                  f'[什么时候停手有用，什么时候没用](#连亏两笔就停手) · [全部 {len(changes) // 2} 项规则变化](rule-changes.zh-CN.md)\n\n'
+                  '除各公司自己公布的通过率外，这里都是模拟结果：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。除注明计入浮动亏损的地方外，只按已平仓的盈亏计算。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%（Earn2Trade 为 0.5%）。',
             coin=f'同样靠抛硬币，考 {coin} 次现在的 FTMO 2-Step，大约能过 1 次（两个阶段都过）。如果没有交易成本，大约 {free} 次能过 1 次：第一阶段要赚 10%，平均要做约 100 笔，光是成本就占账户的 5%。',
             finding='**风险不是越低越好。** Bulenox 的 Option 2（$50K）限时 30 天。'
-                    f'单笔风险 0.5% 时，这个交易者常常来不及达标，通过率是 {option_half}；单笔风险 1% 时是 {option}。',
+                    f'单笔风险 0.5% 时，这个交易者常常来不及达标，通过率是 {option_half}；单笔风险 1% 时是 {option}。\n\n'
+                    '图中的 Apex 计入了浮动盈利和浮动亏损，因为浮动盈利也会抬高它的回撤线。',
             head='| 考核 | 风险 1% | 风险 0.5% | 规则 | 官方页面（查阅日期） |', words=in_chinese, day=str,
-            stop='| 单笔风险 | 三笔都做 | 连亏两笔就停手 |'),
+            stop='| 单笔风险 | 三笔都做 | 连亏两笔就停手 |',
+            drawdown='| 交易者 | 单笔风险 | Option 1：浮动盈利也抬高回撤线 | Option 2：回撤线只在每日收盘后上移 |',
+            traders=('胜率 45%，盈亏比 1.5', '胜率 40%，盈亏比 2'),
+            basis=f'两列都计入了浮动亏损。在全部考核的表格里，Option 2 是 {option}，因为那里没有计入浮动亏损。'),
     }
     for name, words in languages.items():
         text = (ROOT / name).read_text(encoding='utf-8')
@@ -150,11 +168,13 @@ def main():
             sys.exit(f'{name} does not say that there are {len(rules)} challenges')
         (ROOT / words['picture']).write_text(chart(drawn, *words['texts']), encoding='utf-8')
         table = [words['head'], '|---|---:|---:|---|---|'] + [
-            f"| {c['name'].replace('$', '&#36;')}{' \\*' if c.get('open_profit') else ''}{' †' if c.get('daily_pause') and not c.get('daily_loss') else ''} | {odds[c['id']][0]} | {odds[c['id']][1]} | {words['words'](c)} | [{words['day'](c['read'])}]({c['source']}) |" for c in by_odds]
+            f"| {c['name'].replace('$', '&#36;')}{' \\*' if c.get('trailing') == 'open' else ''}{' †' if c.get('daily_pause') and not c.get('daily_loss') else ''} | {odds[c['id']][0]} | {odds[c['id']][1]} | {words['words'](c)} | [{words['day'](c['read'])}]({c['source']}) |" for c in by_odds]
         text = put(text, 'short', words['short'])
         text = put(text, 'picture', f"<img src='{words['picture']}' width='860' alt='{words['alt']}'>\n\n{words['finding'].replace('$', '&#36;')}")
         text = put(text, 'table', '\n'.join(table))
         text = put(text, 'stop', '\n'.join([words['stop'], '|---:|---:|---:|'] + [f'| {risk:g}% | {all_three} | {two} |' for risk, all_three, two in zip(SWING, now, stops)]))
+        lines = [f'| {who} | {risk:g}% | {one} | {two} |' for who, pair in zip(words['traders'], kinds) for risk, one, two in zip((1, 0.5), *pair)]
+        text = put(text, 'drawdown', '\n'.join([words['drawdown'], '|---|---:|---:|---:|', *lines, '', words['basis']]))
         text = put(text, 'coin', words['coin'])
         (ROOT / name).write_text(text, encoding='utf-8')
 

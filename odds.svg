@@ -41,9 +41,9 @@
 <text x="24" y="407">City Traders Imperium 1-Step</text><path d="M502.7 402H546.5" stroke="#afb8c1" stroke-width="3"/>
 <circle cx="502.7" cy="402" r="6" fill="#d4790b"/><text x="491.7" y="407" text-anchor="end" font-weight="600" fill="#d4790b">35%</text>
 <circle cx="546.5" cy="402" r="6" fill="#0969da"/><text x="557.5" y="407" text-anchor="start" font-weight="600" fill="#0969da">44%</text>
-<text x="24" y="437">Apex $50K Intraday</text><path d="M504.0 432H489.9" stroke="#afb8c1" stroke-width="3"/>
-<circle cx="504.0" cy="432" r="6" fill="#d4790b"/><text x="515.0" y="437" text-anchor="start" font-weight="600" fill="#d4790b">35%</text>
-<circle cx="489.9" cy="432" r="6" fill="#0969da"/><text x="478.9" y="437" text-anchor="end" font-weight="600" fill="#0969da">32%</text>
+<text x="24" y="437">Apex $50K Intraday</text><path d="M459.7 432H478.7" stroke="#afb8c1" stroke-width="3"/>
+<circle cx="459.7" cy="432" r="6" fill="#d4790b"/><text x="448.7" y="437" text-anchor="end" font-weight="600" fill="#d4790b">25%</text>
+<circle cx="478.7" cy="432" r="6" fill="#0969da"/><text x="489.7" y="437" text-anchor="start" font-weight="600" fill="#0969da">29%</text>
 <text x="24" y="467">Bulenox Option 2 $50K</text><path d="M563.4 462H500.6" stroke="#afb8c1" stroke-width="3"/>
 <circle cx="563.4" cy="462" r="6" fill="#d4790b"/><text x="574.4" y="467" text-anchor="start" font-weight="600" fill="#d4790b">48%</text>
 <circle cx="500.6" cy="462" r="6" fill="#0969da"/><text x="489.6" y="467" text-anchor="end" font-weight="600" fill="#0969da">34%</text>

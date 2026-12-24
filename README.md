@@ -7,15 +7,18 @@ Type your win rate and your risk per trade, and see how often you would pass 44 
 <!-- short:start -->
 - **At the six prop firms we could check, 9% to 36% of challenges are passed, depending on the firm. A simulated coin flip under the same rules passes 7% to 29%.** The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip)
 - **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it.
-- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from 59% to 6%. With a stop for the day after two losses, they stay at 58%.** With costs, three losses in one day take 3.15% and end the challenge. At 0.9% risk, the stop isn't needed: 61% either way. At 1.5%, it comes too late: two losses already break the limit, 5% either way. [Try it](#stop-after-two-losses) · [All 17 rule changes](rule-changes.md)
+- **Bulenox sells the same &#36;50K challenge with two kinds of drawdown: same list price, same target, same &#36;2,500 limit. At 1% risk per trade, that trader passes 35% of the time if open profit moves the limit, and 44% if it only moves at the end of the day.** Open losses count in both. [Intraday or end-of-day?](#intraday-or-end-of-day-drawdown)
+- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from 59% to 6%. With a stop for the day after two losses, they stay at 58%.** With costs, three losses in one day take 3.15% and end the challenge. [When the stop helps, and when it does not](#stop-after-two-losses) · [All 19 rule changes](rule-changes.md)
 
-Apart from the firms' own pass rates, all odds here are simulated: 10,000 attempts each, 3 trades a day, costs of 5% of the risk, closed trades only. The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1% (0.5% at Earn2Trade).
+Apart from the firms' own pass rates, all odds here are simulated: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. Only closed trades count, except where it says that open losses do. The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1% (0.5% at Earn2Trade).
 <!-- short:end -->
 
 <!-- picture:start -->
 <img src='odds.svg' width='860' alt='The same trader at 1% and at 0.5% risk per trade in 13 prop firm challenges'>
 
 **Smaller is not always better.** Bulenox’s Option 2 (&#36;50K) ends after 30 days. At 0.5% risk, this trader often runs out of time and passes in 34% of the attempts. At 1% risk, it is 48%.
+
+For Apex, the picture counts open profit and open losses, because open profit raises its limit.
 <!-- picture:end -->
 
 ## Run it
@@ -36,6 +39,7 @@ Python 3.9 or newer. All 44 challenges take about 10 to 20 seconds.
 | `--trades 3` | Trades per day | 3 |
 | `--costs 5` | Commission, spread and slippage of a trade, in percent of its risk | 5 |
 | `--stop-after 2` | Stop for the day after this many losses in a row | never |
+| `--open-losses` | Also count the open loss of every trade, in all challenges | only in those marked \* |
 | `--details` | Also show the rules, the firm's page and how the attempts ended | |
 | `--rules my.json` | [Your own challenges](#add-a-challenge) | `rules.json` |
 
@@ -74,12 +78,11 @@ The trader is made up: 45% of the trades win, a win makes 1.5 times the risk, th
 | Mubite Two-Step Pro | 50% | 70% | target 10%, then 5%; maximum loss 8%; daily loss limit 5% of the day's opening balance; one trade that loses 3% ends it; at least 3 profitable days | [24 Dec 2026](https://mubite.com/en/challengeRules) |
 | The5ers High Stakes New, &#36;50K or &#36;100K | 50% | 70% | target 10%, then 5%; maximum loss 8%; daily loss limit 4% of the day's opening balance; at least 3 profitable days | [24 Dec 2026](https://the5ers.com/high-stakes/) |
 | Bulenox Option 2 &#36;50K † | 48% | 34% | target 6%; maximum loss 5%, trailing at the end of the day; at most 21 trading days | [24 Dec 2026](https://bulenox.com/help-center/qualification) |
-| Bulenox Option 1 &#36;50K \* | 44% | 34% | target 6%; maximum loss 5%, trailing after every trade; at most 21 trading days | [24 Dec 2026](https://bulenox.com/help-center/qualification) |
 | Lucid Trading LucidPro &#36;50K † | 41% | 47% | target 6%; maximum loss 4%, trailing at the end of the day up to 0.2% above the start | [24 Dec 2026](https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account) |
 | Tradeify Growth Gauntlet &#36;25K or &#36;50K † | 40% | 45% | target 6%; maximum loss 4%, trailing at the end of the day | [24 Dec 2026](https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq) |
 | Topstep &#36;50K † | 37% | 47% | target 6%; maximum loss 4%, trailing at the end of the day up to the start; best day at most 55% of the profit; at least 2 trading days | [24 Dec 2026](https://help.topstep.com/en/articles/8284197-trading-combine-parameters) |
 | Tradeify Growth Gauntlet &#36;100K † | 37% | 39% | target 6%; maximum loss 3.5%, trailing at the end of the day | [24 Dec 2026](https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq) |
-| Apex &#36;50K Intraday \* | 35% | 32% | target 6%; maximum loss 4%, trailing after every trade; at most 21 trading days | [24 Dec 2026](https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/) |
+| Bulenox Option 1 &#36;50K \* | 35% | 33% | target 6%; maximum loss 5%, trailing with open profit too; at most 21 trading days | [24 Dec 2026](https://bulenox.com/help-center/qualification) |
 | City Traders Imperium 1-Step | 35% | 44% | target 8%; maximum loss 5%, trailing after every trade; at least 3 profitable days | [24 Dec 2026](https://citytradersimperium.com/helpcenter/articles/12878004-1-step-challenge/) |
 | Lucid Trading LucidPro &#36;100K or &#36;150K † | 34% | 38% | target 6%; maximum loss 3%, trailing at the end of the day up to 0.1% above the start | [24 Dec 2026](https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account) |
 | Lucid Trading LucidFlex &#36;50K † | 32% | 47% | target 6%; maximum loss 4%, trailing at the end of the day up to 0.2% above the start; best day at most 40% of the profit | [24 Dec 2026](https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account) |
@@ -89,10 +92,10 @@ The trader is made up: 45% of the trades win, a win makes 1.5 times the risk, th
 | Mubite One-Step Lite | 28% | 62% | target 8%; maximum loss 4%; daily loss limit 3% of the day's opening balance; one trade that loses 3% ends it; at least 5 profitable days | [24 Dec 2026](https://mubite.com/en/challengeRules) |
 | Lucid Trading LucidFlex &#36;100K or &#36;150K † | 27% | 38% | target 6%; maximum loss 3%, trailing at the end of the day up to 0.1% above the start; best day at most 40% of the profit | [24 Dec 2026](https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account) |
 | Earn2Trade Access &#36;100K or &#36;150K | 27% | 37% | target 6%; maximum loss 3%, trailing at the end of the day up to the start; best day at most 40% of the profit; at most 42 trading days | [24 Dec 2026](https://www.earn2trade.com/access) |
+| Apex &#36;50K Intraday \* | 25% | 29% | target 6%; maximum loss 4%, trailing with open profit too; at most 21 trading days | [24 Dec 2026](https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/) |
 | Tradeify Select &#36;25K or &#36;50K | 25% | 45% | target 6%; maximum loss 4%, trailing at the end of the day; best day at most 40% of the profit | [24 Dec 2026](https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts) |
 | Mubite One-Step Pro | 24% | 73% | target 10%; maximum loss 6%; daily loss limit 3% of the day's opening balance; one trade that loses 3% ends it; at least 3 profitable days | [24 Dec 2026](https://mubite.com/en/challengeRules) |
 | The5ers Pro Growth | 24% | 73% | target 10%; maximum loss 6%; daily loss limit 3% of the day's opening balance; at least 3 profitable days | [24 Dec 2026](https://the5ers.com/faqs/what-is-the-drawdown-rule-for-progrowth/) |
-| Bulenox Option 1 &#36;100K or &#36;150K \* | 24% | 26% | target 6%; maximum loss 3%, trailing after every trade; at most 21 trading days | [24 Dec 2026](https://bulenox.com/help-center/qualification) |
 | FundingPips 1 Step Flex, 3% daily limit | 22% | 91% | target 12%; maximum loss 12%; daily loss limit 3% of the day's opening balance | [24 Dec 2026](https://fundingpips.com/trading-objectives) |
 | The5ers Bootcamp | 21% | 36% | target 6%, then 6%, then 6%; maximum loss 5% | [24 Dec 2026](https://the5ers.com/bootcamp/) |
 | FTMO 1-Step | 17% | 76% | target 10%; maximum loss 10%, trailing at the end of the day; daily loss limit 3%; best day at most 50% of the profit | [24 Dec 2026](https://ftmo.com/en/trading-objectives/#1-step) |
@@ -100,6 +103,7 @@ The trader is made up: 45% of the trades win, a win makes 1.5 times the risk, th
 | Earn2Trade Gauntlet Mini &#36;50K | 16% | 40% | target 6%; maximum loss 4%, trailing at the end of the day up to the start; daily loss limit 2.2%; best day at most 30% of the profit; at most 42 trading days | [24 Dec 2026](https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules) |
 | Earn2Trade Gauntlet Mini &#36;100K | 16% | 37% | target 6%; maximum loss 3.5%, trailing at the end of the day up to the start; daily loss limit 2.2%; best day at most 30% of the profit; at most 42 trading days | [24 Dec 2026](https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules) |
 | Earn2Trade Gauntlet Mini &#36;150K | 16% | 33% | target 6%; maximum loss 3%, trailing at the end of the day up to the start; daily loss limit 2.2%; best day at most 30% of the profit; at most 42 trading days | [24 Dec 2026](https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules) |
+| Bulenox Option 1 &#36;100K or &#36;150K \* | 15% | 20% | target 6%; maximum loss 3%, trailing with open profit too; at most 21 trading days | [24 Dec 2026](https://bulenox.com/help-center/qualification) |
 | Earn2Trade Trader Career Path &#36;25K | 15% | 49% | target 7%; maximum loss 6%, trailing at the end of the day up to the start; daily loss limit 2.2%; best day at most 30% of the profit; at most 42 trading days | [24 Dec 2026](https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules) |
 | FundingPips 2 Step Pro | 12% | 59% | target 6%, then 6%; maximum loss 6%; daily loss limit 3% of the day's opening balance | [24 Dec 2026](https://fundingpips.com/trading-objectives) |
 | FundingPips 2 Step Standard, 3% daily limit | 11% | 80% | target 8%, then 5%; maximum loss 10%; daily loss limit 3% of the day's opening balance | [24 Dec 2026](https://fundingpips.com/trading-objectives) |
@@ -107,7 +111,7 @@ The trader is made up: 45% of the trades win, a win makes 1.5 times the risk, th
 | FundingPips 1 Step Flex, 2% daily limit | 8% | 91% | target 12%; maximum loss 12%; daily loss limit 2% of the day's opening balance | [24 Dec 2026](https://fundingpips.com/trading-objectives) |
 <!-- table:end -->
 
-\* Open profit raises this limit too, so the real odds are lower.<br>
+\* Open profit raises this limit, so open profit and open losses are counted here. In the other rows, only closed trades are.<br>
 † There is also a daily limit, but it only stops trading until the next day. It is not counted here. At Topstep and Lucid Trading it is optional.
 
 Apex's page does not open in our country, so we read it through a search engine.
@@ -134,7 +138,7 @@ The coin has a range where a firm's account sizes or plans have different rules.
 
 - **The overlap doesn't mean that traders are guessing.** The rules set a ceiling for anyone without an edge. With a 9% target and a 3% loss limit, as in Hypernova Tight, it is about one challenge in four, whatever the risk per trade, and that is before costs.
 - **The firms count differently.** Topstep, Tradeify and Earn2Trade divide by the challenges started (Earn2Trade by new subscriptions), so an abandoned one counts as not passed. Hypernova and Propr divide by the finished ones. Take Profit Trader only says “all Trading Tests”.
-- **The coin depends on our assumptions:** 50% wins, a win as large as a loss, 3 trades a day, 1% risk, costs of 5% of the risk, closed trades only. With costs of 10%, it passes 2% to 19%. In a separate calculation that counts open losses too, it passes 7% to 27%.
+- **The coin depends on our assumptions:** 50% wins, a win as large as a loss, 3 trades a day, 1% risk, costs of 5% of the risk, closed trades only. With costs of 10%, it passes 2% to 19%. With `--open-losses`, it passes 6% to 27%.
 - **Earn2Trade's row is at 0.5% risk,** because its daily limit is 2.2%. At 1%, two losses with costs already take 2.1%, so even a small open loss on the third trade ends the challenge. Counting open losses, the coin passes 3–4% at 1% risk and 10–14% at 0.5%.
 - **Where the rules come from:** [`pass_rates.json`](pass_rates.json) has the rules of each period and their sources, mostly archived help pages of the firms. Earn2Trade's site isn't archived, so its 2025 rules come from a table by TradingFinder. [TradingLookup's table](https://huggingface.co/datasets/TradingLookup/prop-firms-pass-and-payout-rates) (CC BY 4.0) and [The Prop Journalist's list](https://thepropjournalist.com/analysis/prop-firm-pass-rates/) helped us find the firms. We don't recommend any of them.
 
@@ -146,10 +150,36 @@ python prop_firm_simulator.py --rules pass_rates.json --win 50 --rr 1 --risk 1 0
 The same coin passes both steps of today's FTMO 2-Step about once in eight tries. Without trading costs, it would be once in three: step 1 needs a 10% profit and lasts about 100 trades on average, so costs alone take 5% of the account.
 <!-- coin:end -->
 
+## Intraday or end-of-day drawdown?
+
+Bulenox sells its Qualification accounts with [two kinds of trailing drawdown](https://bulenox.com/accounts-pricing). The list price, the target and the size of the limit are the same, and you can't switch later. In Option 1, the limit follows your highest account value in real time, open profit included. In Option 2, it only moves at the end of the day. This is how often two made-up traders pass the &#36;50K challenge:
+
+<!-- drawdown:start -->
+| Trader | Risk per trade | Option 1: open profit moves the limit | Option 2: it moves at the end of the day |
+|---|---:|---:|---:|
+| 45% wins, each win 1.5 times a loss | 1% | 35% | 44% |
+| 45% wins, each win 1.5 times a loss | 0.5% | 33% | 34% |
+| 40% wins, each win 2 times a loss | 1% | 39% | 52% |
+| 40% wins, each win 2 times a loss | 0.5% | 50% | 53% |
+
+Open losses count in both columns. The table of all challenges shows 48% for Option 2, because it leaves them out there.
+<!-- drawdown:end -->
+
+- **Why is Option 1 harder?** A trade that is up first and then hits its stop loses the same in both. But if its open profit was a new high for the account, Option 1 has raised the limit as well, and less room is left.
+- **Why does the gap almost close at 0.5% risk?** It takes twice as many losses to reach the limit, and the challenge ends after 30 days. Many attempts run out of time before they get there.
+- **What is not counted?** Option 2 also has a daily limit of 2.2% that stops trading until the next day. It would change these odds by less than one point. And Option 2 allows more contracts only as the account grows.
+
+This is a simulation, not advice on which one to buy.
+
+```text
+python prop_firm_simulator.py bulenox --open-losses
+python prop_firm_simulator.py bulenox --open-losses --win 40 --rr 2
+```
+
 ## When a firm changes a rule
 
 <!-- change:start -->
-Since November 2026, eleven firms have changed the rules of 17 challenges: ten got stricter, seven got looser. For our example trader, the odds on FTMO's 2-Step Swing in some countries go from 59% to 6% at 1% risk per trade and stay at 79% at 0.5%.
+Since November 2026, twelve firms have changed the rules of 19 challenges: twelve got stricter, seven got looser. For our example trader, the odds on FTMO's 2-Step Swing in some countries go from 59% to 6% at 1% risk per trade and stay at 79% at 0.5%.
 <!-- change:end -->
 
 **[Did prop firm challenges get harder?](rule-changes.md)** shows every change before and after, with the firms' own pages. The old and the new rules are in [`rule_changes.json`](rule_changes.json).
@@ -176,7 +206,8 @@ python prop_firm_simulator.py "swing, now" --rules rule_changes.json --risk 0.9 
 ## What is counted, and what is not
 
 - **The odds follow from the numbers you type.** They are not a promise. Your win rate is an estimate, and real wins and losses can come in streaks. Here every trade is a draw of its own, always with the same risk.
-- **Only closed trades are played.** Firms also count open losses, so the real odds are lower, most of all for trades that go far against you before they win. Earn2Trade's 2.2% daily limit shows it best: at 1% risk, two losses already take 2.1%, so a third trade ends the challenge as soon as it goes slightly against you. With open losses, the 1% odds in those four rows are about half as high.
+- **Only closed trades are played, except in the three challenges marked \*.** Firms also count open losses, so the real odds are lower. `--open-losses` counts them everywhere: at 1% risk, most of the odds above then drop by 1 to 4 points. The four rows of Earn2Trade with a 2.2% daily limit drop to about half: two losses already take 2.1%, so a third trade ends the challenge as soon as it goes slightly against you.
+- **When open losses count, each trade is a random walk** from the entry to the stop or to the target, whichever comes first. Real prices don't always move like that, so take the difference as an estimate.
 - **Deadlines:** 30 calendar days are 21 trading days here, 60 are 42. Without a deadline, an attempt is given up after 500 trading days.
 - **Minimum trading days** make a challenge longer, they never fail it. Profitable days are counted like trading days.
 
@@ -192,7 +223,7 @@ Write it into a file of your own and name the file with `--rules`. All numbers a
 |---|---|
 | `targets` | Profit target of each phase, one to four |
 | `max_loss` | The loss that ends the challenge |
-| `trailing` | `"day"`: the limit follows the highest balance at the end of a day. `"trade"`: it follows the highest balance after a trade. Leave it out if the limit stays where it is |
+| `trailing` | `"day"`: the limit follows the highest balance at the end of a day. `"trade"`: it follows the highest balance after a trade. `"open"`: it follows the highest account value, open profit included, and open losses count too. Leave it out if the limit stays where it is |
 | `stops_at` | A trailing limit stops here: `0` is the starting balance, `0.2` is 0.2% above it |
 | `daily_loss` | The loss of one day that ends the challenge. Add `"daily_from": "opening"` if it is a percentage of the balance at the start of the day |
 | `daily_pause` | `true`: at `daily_loss`, trading only stops until the next day. The trade that reaches the limit counts with its full loss. `"once"`: the second time ends the challenge. Without `daily_loss`, `true` only adds the footnote † to the table above |
@@ -200,13 +231,15 @@ Write it into a file of your own and name the file with `--rules`. All numbers a
 | `trade_loss` | The loss of one trade that ends it, in percent of the balance before the trade |
 | `best_day` | The best day may be at most this percentage of the whole profit. Add `"best_day_of": "winning_days"` if it is a percentage of the profit of all winning days, without the losing days |
 | `min_days`, `profitable_days`, `max_days` | Trading days per phase |
-| `open_profit` | `true` adds the footnote * to the table above, the odds stay the same |
+| `open_losses` | `true` also counts open losses, like `--open-losses` |
 
 **Is a rule here out of date?** Please [open an issue](https://github.com/FibAlgo/prop-firm-simulator/issues/new) with a link to the firm's page. Firms change their rules often, so read that page yourself before you pay.
 
 ## Can you trust the numbers?
 
 - Without costs, a coin should reach a 10% target before a 10% loss half of the time, and a 5% target two times out of three. The script does.
+- A limit that follows open profit has an exact answer too: without costs, a coin should make 6% before it falls 5% below its highest point in 30% of the attempts. The script does.
+- **Another simulation agrees.** [TradingLookup](https://tradinglookup.com/prop-firms/pass-probability-study/) (CC BY 4.0) publishes simulated pass rates of four traders in 148 challenges. We played the same traders with the rules in their file, closed trades only: 565 of the 592 pass rates came out within 2 points of theirs, or 545 if we don't guess how their study lowers the risk in tight challenges. This checks the arithmetic, not the rules.
 - The random numbers are fixed, so the same entries always give the same result. We picked a set in which the coin comes out right. With another set (`SEED` in the script), the odds can be about one point higher or lower.
 - The same rules run on [our web page](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme), written in another language. Both use the same random numbers. On 24 December 2026, all 44 challenges had exactly the same number of passes on both.
 - `python -m unittest` runs the tests. GitHub runs them after every change and writes the tables above again.

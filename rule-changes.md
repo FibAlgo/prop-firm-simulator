@@ -3,9 +3,9 @@
 **English** · [简体中文](rule-changes.zh-CN.md) · [The simulator](README.md)
 
 <!-- lead:start -->
-**Not across the board. Since November 2026, eleven prop firms have changed the rules of 17 challenges: ten got stricter, seven got looser. For a trader who risks 0.5% per trade, six of the 17 changes move the odds of passing by less than one point.** At 1% risk, only four do.
+**Not across the board. Since November 2026, twelve prop firms have changed the rules of 19 challenges: twelve got stricter, seven got looser. For a trader who risks 0.5% per trade, six of the 19 changes move the odds of passing by less than one point.** At 1% risk, only four do.
 
-<img src="rule-changes.svg" width="900" alt="17 rule changes: how often the same trader passes before and after, at 1% and at 0.5% risk per trade">
+<img src="rule-changes.svg" width="900" alt="19 rule changes: how often the same trader passes before and after, at 1% and at 0.5% risk per trade">
 <!-- lead:end -->
 
 ## What makes the difference
@@ -23,6 +23,8 @@
 |---|---|---:|---:|
 | | **Stricter rules** | | |
 | 17&nbsp;Dec&nbsp;2026 | **FTMO 2-Step Swing**: in some countries, daily limit 5% to 3%, second target 5% to 6% ([source](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 59%&nbsp;→&nbsp;6% | 79%&nbsp;→&nbsp;79% |
+| 13&nbsp;Dec&nbsp;2026 | **Next Level Funded 2-Step Flex**: maximum loss 8% to 6%, daily limit 4% to 3%\* ([before](https://web.archive.org/web/20261207042358/https://www.nextlevelfunded.com/faqs), [now](https://www.nextlevelfunded.com/faqs)) | 52%&nbsp;→&nbsp;11% | 72%&nbsp;→&nbsp;59% |
+| 13&nbsp;Dec&nbsp;2026 | **Next Level Funded 1-Step Flex &#36;100K**: maximum loss 6% to 5%, daily limit 4% to 2.5%\* ([before](https://web.archive.org/web/20261207042358/https://www.nextlevelfunded.com/faqs), [now](https://www.nextlevelfunded.com/faqs)) | 58%&nbsp;→&nbsp;17% | 73%&nbsp;→&nbsp;68% |
 | 23&nbsp;Nov&nbsp;2026 | **Take Profit Trader &#36;25K Classic**: maximum loss &#36;1,500 to &#36;1,000 ([source](https://takeprofittrader.com/blog/plans)) | 48%&nbsp;→&nbsp;36% | 64%&nbsp;→&nbsp;47% |
 | 19&nbsp;Dec&nbsp;2026 | **Horizon 1-Step Classic**: the version without a daily limit, maximum loss 6% to 5% ([source](https://horizon.trade/rules#rule-changes)) | 58%&nbsp;→&nbsp;52% | 73%&nbsp;→&nbsp;68% |
 | Dec&nbsp;2026 | **IQ Capital Flex &#36;50K**: the best day may be at most 50% of the profit. A &#36;40 add-on removes the rule ([before](https://web.archive.org/web/20261206111050/https://support.iqcapital.io/en/articles/18320032-new-flex-plan-challenge-funded), [now](https://support.iqcapital.io/en/articles/18320032-new-flex-plan-challenge-funded)) | 41%&nbsp;→&nbsp;36% | 47%&nbsp;→&nbsp;47% |
@@ -44,7 +46,9 @@
 Firms' pages read on 24 December 2026.
 <!-- table:end -->
 
-Two firms give no day. Upcomers still had the old targets of Phoenix Classic and Odyssey on its page on 13 December. IQ Capital added the best-day rule of Flex between 6 and 9 December.
+Two firms give no day. Upcomers still had the old targets of Phoenix Classic and Odyssey on its page on 13 December. IQ Capital added the best-day rule of Flex between 6 and 9 December. Next Level Funded's new rules are for accounts bought after 12 December.
+
+\* Next Level Funded counts its daily limit from the highest equity of the day, open profit included. We count it from the opening of the day, so at 1% risk the real odds are lower, before and after. At 0.5% risk and 3 trades a day, the limit is out of reach either way.
 
 **Why do some rows stay the same?** Three losses in one day take 3.15% at 1% risk, so Atlas Funded's new 4% limit is out of reach. The Trading Pit's 1-Phase and PipFarm changed the maximum loss, but at 1% risk their 3% daily limit, which did not change, still ends most attempts.
 
@@ -57,7 +61,7 @@ We found one case. On 13 January 2025, Take Profit Trader [removed its daily los
 - **Which changes?** Changes of a profit target, a loss limit, a deadline or a best-day rule that started in November or December 2026, if we could read both the old and the new rule on the firm's own page or its archived copy. If a firm changed several account sizes, one of them is in the table. Horizon also dropped the daily limit of its standard 1-Step Classic, but doesn't say how large it was, so only the version without one is there.
 - **This is not every change in the industry.** [PropFirmReviews](https://propfirmreviews.net/rule-changes/) lists new ones every day.
 - **The trader is made up:** 45% of the trades win, a win makes 1.5 times the risk, there are 3 trades a day, and costs take 5% of the risk. Before and after, the trader meets the same 10,000 series of wins and losses, so only the rules make the difference.
-- **Other traders?** We tried five more: 40% wins at 2:1, 55% wins at 1:1, a coin flip at 1:1, and the trader above with 1 and with 5 trades a day. <!-- others:start -->At 0.5% risk, 9 to 12 of the 17 changes moved their odds by at least one point. At 1% risk, 11 to 16 did.<!-- others:end -->
+- **Other traders?** We tried five more: 40% wins at 2:1, 55% wins at 1:1, a coin flip at 1:1, and the trader above with 1 and with 5 trades a day. <!-- others:start -->At 0.5% risk, 9 to 14 of the 19 changes moved their odds by at least one point. At 1% risk, 13 to 18 did.<!-- others:end -->
 - **These are simulated odds, not real pass rates.** Only closed trades are played. Firms count open losses too, so the real odds are lower, at Earn2Trade and 1% risk about half as high. That is also why [Funding Traders](https://fundingtraders.com/help/en/articles/18925190-what-is-changing-on-every-account) is not in the table: its new two-step challenges come on 3 January with a lower first target (8% instead of 10%) and a 2% limit on open losses, which closed trades cannot measure.
 - **An easier challenge is not a better firm.** Prices, payouts and the firms themselves are not in the numbers, and we don't recommend any of them. Other pages of fibalgo.com have an affiliate link to FundedNext.
 
