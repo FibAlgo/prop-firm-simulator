@@ -192,7 +192,7 @@ Some prop firms hold free trading contests with loss limits like those of a chal
 
 Open losses count in all three columns. A month is 22 trading days here, two weeks are 10.
 
-- **In the one-month contest, 29% of the attempts reach +20% at 1.5% risk, but only 11% at 2%.** With costs, three losses in one day take 4.7% at 1.5% risk and fit under the 5% daily limit. At 2%, they take 6.3% and end the contest. The drop comes at about 1.6% risk.
+- **In the one-month contest, 29% of the attempts reach +20% at 1.5% risk, but only 11% at 2%.** With costs, three losses in one day take 4.7% at 1.5% risk and fit under the 5% daily limit. At 2%, they take 6.3% and end the contest. The drop comes at about 1.6% risk. In the two-week contest, there is none: 9% and 10%.
 - **In this challenge, less risk is better.** It has no deadline, so the less this trader risks, the more often they pass. In the one-month contest, 71% of the attempts at 1% risk run out of time.
 - **With two trades a day, the drop comes at about 2.4%.** At 2.3% risk, 35% of the attempts then reach +20% within a month, at 2.5% only 8%.
 - **Without a daily limit, there is no such drop.** Within a month, 40% of the attempts reach +20% at 2% risk, and 41% at 3%.
