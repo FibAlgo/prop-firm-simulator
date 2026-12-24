@@ -2,12 +2,12 @@
 
 [English](README.md) · **简体中文**
 
-输入胜率和单笔风险，看看你通过 44 个自营交易公司（Prop Firm）考核的概率有多大：FTMO、Topstep、Apex、The5ers、FundingPips 等 12 家公司。只有一个 Python 文件，无需安装任何库。不会 Python？可以[直接在浏览器里试](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-zh-top)，一次算一个考核。
+输入胜率和单笔风险，看看你通过各家 Prop Firm（自营交易公司）考核的概率有多大：FTMO、Topstep、Apex、The5ers、FundingPips 等 12 家公司，共 44 个考核。只有一个 Python 文件，无需安装任何库。不会 Python？可以[直接在浏览器里试](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-zh-top)，一次算一个考核。
 
 <!-- short:start -->
-- **每笔交易都靠抛硬币决定，大约每 8 次能通过 1 次 FTMO 2-Step。** 如果没有交易成本，每 3 次能通过 1 次。
-- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 8%；0.5% 时为 91%。** 风险 1% 时，只要有一天头两笔都亏，就会超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。
-- **单笔风险 1% 时，FTMO 对部分国家 Swing 账户的新规则，让这个交易者的通过率从 59% 变为 6%。如果连亏两笔当天就停手，则是 58%。** 一天三笔全亏，加上成本是 3.15%，超过新的 3% 每日亏损上限。不停手和停手的通过率：风险 0.9% 时是 61% 和 61%，1.5% 时是 5% 和 5%。[自己试试](#连亏两笔就停手) · [全部 17 项规则变化](rule-changes.zh-CN.md)
+- **模拟结果：每笔输赢都靠抛硬币决定，考 8 次 FTMO 2-Step，大约能过 1 次（两个阶段都过）。** 如果没有交易成本，大约 3 次能过 1 次。第一阶段要赚 10%，平均要做约 100 笔，光是成本就占账户的 5%。
+- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 8%；0.5% 时为 91%。** 风险 1% 时，只要有一天头两笔都亏，加上成本就是 2.1%，超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。
+- **FTMO 把部分国家 2-Step Swing 账户的每日亏损上限从 5% 降到 3%。单笔风险 1% 时，一天三笔全亏就会出局，这个交易者的通过率从 59% 变为 6%。如果连亏两笔当天就停手，则是 58%。** 风险 0.9% 时，三笔全亏也刚好不到 3%：不停手是 61%，停手是 61%。[自己试试](#连亏两笔就停手) · [全部 17 项规则变化](rule-changes.zh-CN.md)
 
 以上是模拟结果，不是真实通过率：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%。
 <!-- short:end -->

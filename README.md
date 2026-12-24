@@ -5,11 +5,11 @@
 Type your win rate and your risk per trade, and see how often you would pass 44 prop firm challenges: FTMO, Topstep, Apex, The5ers, FundingPips and seven more firms. One Python file, nothing to install. No Python? [Try one challenge at a time in your browser](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-top).
 
 <!-- short:start -->
-- **A coin flip passes FTMO's 2-Step about once in eight tries.** Without trading costs, it would be once in three.
-- **A trader who makes money on average (45% wins, 1.5:1, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day already break its 2% daily limit. At 0.5%, not even three do.
-- **At 1% risk, FTMO's new rules for Swing accounts in some countries take that trader's odds from 59% to 6%. With a stop for the day after two losses, it is 58%.** Three losses in a day cost 3.15% with fees and break the new 3% daily limit. Without and with that stop, it is 61% and 61% at 0.9% risk, 5% and 5% at 1.5%. [Try it](#stop-after-two-losses) · [All 17 rule changes](rule-changes.md)
+- **A simulated coin flip passes both steps of FTMO's 2-Step about once in eight tries.** Without trading costs, it would be once in three. Step 1 needs a 10% profit and lasts about 100 trades on average, so costs alone take 5% of the account.
+- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, not even three do.
+- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds go from 59% to 6%, because three losses in one day now end the challenge. With a stop for the day after two losses, it is 58%.** At 0.9% risk, three losses stay just under 3%: 61% without and 61% with that stop. [Try it](#stop-after-two-losses) · [All 17 rule changes](rule-changes.md)
 
-Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. The trader is made up. The coin wins 50% at 1:1 and risks 1%.
+Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1%.
 <!-- short:end -->
 
 <!-- picture:start -->
