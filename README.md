@@ -167,6 +167,7 @@ Open losses count in both columns. The table of all challenges shows 48% for Opt
 
 - **Why is Option 1 harder?** A trade that is up first and then hits its stop loses the same in both. But if its open profit was a new high for the account, Option 1 has raised the limit as well, and less room is left.
 - **Why does the gap almost close at 0.5% risk?** It takes twice as many losses to reach the limit, and the challenge ends after 30 days. Many attempts run out of time before they get there.
+- **Is end-of-day always easier?** No. Some firms add a daily loss limit to it that can end the challenge. At 1% risk, that can be harder than an intraday limit.
 - **What is not counted?** Option 2 also has a daily limit of 2.2% that stops trading until the next day. It would change these odds by less than one point. And Option 2 allows more contracts only as the account grows.
 
 This is a simulation, not advice on which one to buy.
