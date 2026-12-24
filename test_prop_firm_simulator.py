@@ -57,12 +57,24 @@ class Simulator(unittest.TestCase):
         for rules, trader, end, days in (
                 (dict(targets=[10], max_loss=5), wins, PASSED, 2),
                 (dict(targets=[10], max_loss=5, daily_profit=4), wins, PASSED, 3),
+                (dict(targets=[10], max_loss=5), loses, MAX_LOSS, 2),
+                (dict(targets=[10], max_loss=5), loses._replace(stop=2), MAX_LOSS, 3),
+                (dict(targets=[10], max_loss=5), loses._replace(stop=1), MAX_LOSS, 5),
                 (dict(targets=[10], max_loss=5, daily_loss=2), loses, DAILY_LOSS, 1),
                 (dict(targets=[10], max_loss=5, daily_loss=2, daily_pause='once'), loses, DAILY_LOSS, 2),
                 (dict(targets=[10], max_loss=5, daily_loss=2, daily_pause=True), loses, MAX_LOSS, 3)):
             with self.subTest(rules=rules):
                 [[count]] = simulate([rules], trader, [1], 100)
                 self.assertEqual(count, {(end, days): 100})
+
+    def test_stop(self):
+        """No more trades that day after two losses in a row, counted by a second program"""
+        swing = dict(targets=[10, 6], max_loss=10, daily_loss=3, min_days=4)
+        topstep = dict(targets=[6], max_loss=4, trailing='day', stops_at=0, best_day=55, min_days=2)
+        for rules, risk, passed in ((swing, 1, 5795), (swing, 1.25, 5219), (swing, 1.5, 531), (topstep, 1, 3733)):
+            with self.subTest(rules=rules, risk=risk):
+                [[count]] = simulate([rules], Trader(stop=2), [risk])
+                self.assertEqual(ends(count)[PASSED], passed)
 
     def test_rules_file(self):
         challenges = load(Path(__file__).with_name('rules.json'))

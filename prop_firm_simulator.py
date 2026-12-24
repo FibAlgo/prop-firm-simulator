@@ -32,6 +32,7 @@ class Trader(NamedTuple):
     reward: float = 1.5  # what a win brings, in multiples of the risk
     trades: int = 3  # per day
     costs: float = 5  # commission, spread and slippage of one trade, in percent of the risk
+    stop: int = 0  # no more trades that day after so many losses in a row, 0: never
 
 
 def rounded(number):
@@ -69,6 +70,7 @@ def player(rules, trader, risk):
     trade_loss, best_day, of_winning_days = rules.get('trade_loss', 0), rules.get('best_day', 0), rules.get('best_day_of') == 'winning_days'
     if loss * 100 < (START - limit) * trade_loss:
         trade_loss = 0  # no trade can ever lose that much
+    stop_after = trader.stop or math.inf
     min_days = rules.get('min_days') or rules.get('profitable_days') or 1
     max_days = rules.get('max_days', PATIENCE)
 
@@ -84,13 +86,15 @@ def player(rules, trader, risk):
                 opening = balance
                 day_floor = opening - (START + opening if of_opening else START) * daily / 100 if daily else -math.inf
                 ceiling = min(target - 1, highest) if after_trade else target - 1
-                if opening - worst_case > floor and opening - worst_case > day_floor and opening + best_case <= ceiling and not trade_loss:
+                if opening - worst_case > floor and opening - worst_case > day_floor and opening + best_case <= ceiling and not trade_loss and not trader.stop:
                     # Nothing can end today, whatever the order of the trades.
                     balance += whole_day[trades.count(1, now, now + per_day)]
                     now += per_day
                 else:
+                    streak = 0  # losses in a row today
                     for won in trades[now:now + per_day]:
                         now += 1
+                        streak = 0 if won else streak + 1
                         before = balance
                         balance += gain if won else -loss
                         if hits < pauses and balance < day_floor:
@@ -112,6 +116,8 @@ def player(rules, trader, risk):
                             if best_day and max(best, balance - opening) * 100 > profit * best_day:
                                 break  # The best day is still too large a part of the profit. No more trades today.
                             end = PASSED
+                        elif streak >= stop_after:
+                            break  # The trader's own rule: no more trades today.
                         else:
                             continue
                         break
@@ -231,6 +237,7 @@ def main():
     parser.add_argument('--risk', type=between(0.01, 100), nargs='+', default=[1, 0.5], help='percent of the starting balance per trade, one or more (default 1 0.5)')
     parser.add_argument('--trades', type=between(1, 100, int), default=you.trades, help='trades per day (default %(default)s)')
     parser.add_argument('--costs', type=between(0, 100), default=you.costs, help='commission, spread and slippage of a trade in percent of its risk (default %(default)s)')
+    parser.add_argument('--stop-after', type=between(1, 100, int), default=you.stop, metavar='LOSSES', help='stop for the day after this many losses in a row (default: never)')
     parser.add_argument('--attempts', type=between(1, 1_000_000, int), default=ATTEMPTS, help='attempts per challenge (default %(default)s)')
     parser.add_argument('--details', action='store_true', help="also show the rules, the firm's page and how the attempts ended")
     parser.add_argument('--rules', default=Path(__file__).with_name('rules.json'), help='a file with your own challenges')
@@ -245,11 +252,12 @@ def main():
     def progress(part):
         print(f'\r{part:4.0%}' if part < 1 else '\r    \r', end='', file=sys.stderr, flush=True)
 
-    trader = Trader(args.win, args.rr, args.trades, args.costs)
+    trader = Trader(args.win, args.rr, args.trades, args.costs, args.stop_after)
     results = simulate(challenges, trader, args.risk, args.attempts, progress if sys.stderr.isatty() else None)
     table = sorted(zip(challenges, results), key=lambda row: -ends(row[1][0])[PASSED])
 
-    print(f'{trader.win:g}% of the trades win, a win makes {trader.reward:g} times the risk, {trader.trades} trades a day, costs take {trader.costs:g}% of the risk.')
+    print(f'{trader.win:g}% of the trades win, a win makes {trader.reward:g} times the risk, {trader.trades} trades a day, costs take {trader.costs:g}% of the risk.'
+          + (f' No more trades that day after {trader.stop} loss{"es in a row" * (trader.stop > 1)}.' if trader.stop else ''))
     print(f'How many of {args.attempts:,} attempts pass:\n')
     names = [c['name'] + (' *' if c.get('open_profit') else '') for c, _ in table]
     width = max(map(len, names))

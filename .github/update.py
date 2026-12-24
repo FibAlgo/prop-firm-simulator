@@ -16,6 +16,7 @@ from prop_firm_simulator import PASSED, Trader, ends, in_words, load, percent, s
 CHART = ['fpflex1b', 'fpstandard3', 'ftmo1step', 'mubitepro1', '5erspro', 'e2t25k', 'ftmo2step', 'tfselect50', 'lucidflex50',
          'topstep50k', 'cti1step', 'apex50k', 'bulenox2x50']
 BEFORE, AFTER = '#d4790b', '#0969da'
+SWING = 0.9, 1, 1.25, 1.5  # risks in the table about stopping after two losses
 
 
 def in_chinese(rules):
@@ -100,8 +101,8 @@ def main():
     ftmo = [c for c in rules if c['id'] == 'ftmo2step']
     coin, free = (round(10_000 / ends(simulate(ftmo, Trader(50, 1, costs=costs), [1])[0][0])[PASSED]) for costs in (5, 0))
     changes = load(ROOT / 'rule_changes.json')
-    swing = simulate([c for c in changes if c['name'].startswith('FTMO 2-Step Swing,')], risks=(1, 0.9))
-    before, now = ([percent(ends(count)[PASSED], count) for count in result] for result in swing)
+    old, new = (c for c in changes if c['name'].startswith('FTMO 2-Step Swing,'))
+    before, now, stops = ([percent(ends(count)[PASSED], count) for count in simulate([swing], Trader(stop=stop), SWING)[0]] for swing, stop in ((old, 0), (new, 0), (new, 2)))
 
     languages = {
         'README.md': dict(
@@ -110,25 +111,31 @@ def main():
             short=f"- **A coin flip passes FTMO's 2-Step about once in {number(coin)} tries.** Without trading costs, it would be once in {number(free)}.\n"
                   f"- **A trader who makes money on average (45% wins, 1.5:1, 3 trades a day) passes FundingPips' 1 Step Flex {flex} of the time at 1% risk per trade, and {flex_half} at 0.5%.** "
                   'At 1% risk, two losses at the start of a day already break its 2% daily limit. At 0.5%, not even three do.\n'
-                  f"- **FTMO's new rules for Swing accounts in some countries take that trader's odds from {before[0]} to {now[0]} at 1% risk, and from {before[1]} to {now[1]} at 0.9%.** "
-                  f'See [all {len(changes) // 2} rule changes](rule-changes.md).\n\n'
+                  f"- **At 1% risk, FTMO's new rules for Swing accounts in some countries take that trader's odds from {before[1]} to {now[1]}. With a stop for the day after two losses, it is {stops[1]}.** "
+                  'Three losses in a day cost 3.15% with fees and break the new 3% daily limit. '
+                  f'Without and with that stop, it is {now[0]} and {stops[0]} at 0.9% risk, {now[3]} and {stops[3]} at 1.5%. '
+                  f'[Try it](#stop-after-two-losses) · [All {len(changes) // 2} rule changes](rule-changes.md)\n\n'
                   'Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. '
                   'The trader is made up. The coin wins 50% at 1:1 and risks 1%.',
             finding='**Smaller is not always better.** Bulenox’s Option 2 ($50K) ends after 30 days. '
                     f'At 0.5% risk, this trader often runs out of time and passes in {option_half} of the attempts. At 1% risk, it is {option}.',
-            head='| Challenge | 1% risk | 0.5% risk | Rules | Firm’s page, read on |', words=in_words, day=english_day),
+            head='| Challenge | 1% risk | 0.5% risk | Rules | Firm’s page, read on |', words=in_words, day=english_day,
+            stop='| Risk per trade | All three trades | Stop after two losses |'),
         'README.zh-CN.md': dict(
             picture='odds-zh.svg', texts=('胜率 45%、盈亏比 1.5、每天 3 笔的交易者：考核通过率', '单笔风险 1%', '单笔风险 0.5%'),
             alt=f'同一个交易者在 {len(drawn)} 个 Prop Firm 考核中的通过率：单笔风险 1% 与 0.5%',
             short=f'- **每笔交易都靠抛硬币决定，大约每 {coin} 次能通过 1 次 FTMO 2-Step。** 如果没有交易成本，每 {free} 次能通过 1 次。\n'
                   f'- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 {flex}；0.5% 时为 {flex_half}。** '
                   '风险 1% 时，只要有一天头两笔都亏，就会超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。\n'
-                  f'- **FTMO 修改了部分国家 Swing 账户的规则：风险 1% 时，这个交易者的通过率从 {before[0]} 变为 {now[0]}；风险 0.9% 时，从 {before[1]} 变为 {now[1]}。** '
-                  f'查看[全部 {len(changes) // 2} 项规则变化](rule-changes.zh-CN.md)。\n\n'
+                  f'- **单笔风险 1% 时，FTMO 对部分国家 Swing 账户的新规则，让这个交易者的通过率从 {before[1]} 变为 {now[1]}。如果连亏两笔当天就停手，则是 {stops[1]}。** '
+                  '一天三笔全亏，加上成本是 3.15%，超过新的 3% 每日亏损上限。'
+                  f'不停手和停手的通过率：风险 0.9% 时是 {now[0]} 和 {stops[0]}，1.5% 时是 {now[3]} 和 {stops[3]}。'
+                  f'[自己试试](#连亏两笔就停手) · [全部 {len(changes) // 2} 项规则变化](rule-changes.zh-CN.md)\n\n'
                   '以上是模拟结果，不是真实通过率：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%。',
             finding='**风险不是越低越好。** Bulenox 的 Option 2（$50K）限时 30 天。'
                     f'单笔风险 0.5% 时，这个交易者常常来不及达标，通过率是 {option_half}；单笔风险 1% 时是 {option}。',
-            head='| 考核 | 风险 1% | 风险 0.5% | 规则 | 官方页面（查阅日期） |', words=in_chinese, day=str),
+            head='| 考核 | 风险 1% | 风险 0.5% | 规则 | 官方页面（查阅日期） |', words=in_chinese, day=str,
+            stop='| 单笔风险 | 三笔都做 | 连亏两笔就停手 |'),
     }
     for name, words in languages.items():
         text = (ROOT / name).read_text(encoding='utf-8')
@@ -140,6 +147,7 @@ def main():
         text = put(text, 'short', words['short'])
         text = put(text, 'picture', f"<img src='{words['picture']}' width='860' alt='{words['alt']}'>\n\n{words['finding'].replace('$', '&#36;')}")
         text = put(text, 'table', '\n'.join(table))
+        text = put(text, 'stop', '\n'.join([words['stop'], '|---:|---:|---:|'] + [f'| {risk:g}% | {all_three} | {two} |' for risk, all_three, two in zip(SWING, now, stops)]))
         (ROOT / name).write_text(text, encoding='utf-8')
 
 

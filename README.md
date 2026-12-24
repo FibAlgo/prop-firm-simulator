@@ -7,7 +7,7 @@ Type your win rate and your risk per trade, and see how often you would pass 44 
 <!-- short:start -->
 - **A coin flip passes FTMO's 2-Step about once in eight tries.** Without trading costs, it would be once in three.
 - **A trader who makes money on average (45% wins, 1.5:1, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day already break its 2% daily limit. At 0.5%, not even three do.
-- **FTMO's new rules for Swing accounts in some countries take that trader's odds from 59% to 6% at 1% risk, and from 62% to 61% at 0.9%.** See [all 17 rule changes](rule-changes.md).
+- **At 1% risk, FTMO's new rules for Swing accounts in some countries take that trader's odds from 59% to 6%. With a stop for the day after two losses, it is 58%.** Three losses in a day cost 3.15% with fees and break the new 3% daily limit. Without and with that stop, it is 61% and 61% at 0.9% risk, 5% and 5% at 1.5%. [Try it](#stop-after-two-losses) · [All 17 rule changes](rule-changes.md)
 
 Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. The trader is made up. The coin wins 50% at 1:1 and risks 1%.
 <!-- short:end -->
@@ -35,6 +35,7 @@ Python 3.9 or newer. All 44 challenges take about 10 to 20 seconds.
 | `--risk 1 0.5` | Percent of the starting balance you risk per trade, one or more values | 1 and 0.5 |
 | `--trades 3` | Trades per day | 3 |
 | `--costs 5` | Commission, spread and slippage of a trade, in percent of its risk | 5 |
+| `--stop-after 2` | Stop for the day after this many losses in a row | never |
 | `--details` | Also show the rules, the firm's page and how the attempts ended | |
 | `--rules my.json` | [Your own challenges](#add-a-challenge) | `rules.json` |
 
@@ -120,6 +121,25 @@ Since November 2026, eleven firms have changed the rules of 17 challenges: ten g
 <!-- change:end -->
 
 **[Did prop firm challenges get harder?](rule-changes.md)** shows every change before and after, with the firms' own pages. The old and the new rules are in [`rule_changes.json`](rule_changes.json).
+
+### Stop after two losses
+
+How often the trader above passes FTMO's 2-Step Swing with the new rules, taking all three trades of a day or stopping after two losses in a row:
+
+<!-- stop:start -->
+| Risk per trade | All three trades | Stop after two losses |
+|---:|---:|---:|
+| 0.9% | 61% | 61% |
+| 1% | 6% | 58% |
+| 1.25% | 10% | 52% |
+| 1.5% | 5% | 5% |
+<!-- stop:end -->
+
+With fees, three losses cost 2.84% at 0.9% risk, still inside the 3% daily limit, and 3.15% at 1%. At 1.5% risk, two losses are already too many.
+
+```text
+python prop_firm_simulator.py "swing, now" --rules rule_changes.json --risk 0.9 1 1.25 1.5 --stop-after 2
+```
 
 ## What is counted, and what is not
 
