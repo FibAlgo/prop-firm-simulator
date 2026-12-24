@@ -3,7 +3,7 @@ import datetime
 import unittest
 from pathlib import Path
 
-from prop_firm_simulator import DAILY_LOSS, MAX_LOSS, NO_TIME, ONE_TRADE, PASSED, Trader, ends, half_within, load, simulate
+from prop_firm_simulator import DAILY_LOSS, MAX_LOSS, NO_TIME, ONE_TRADE, PASSED, Trader, ends, half_within, load, rounded, simulate
 
 TREND, COIN, BIG = (Trader(45, 1.5, 3, 5), 1), (Trader(50, 1, 3, 0), 1), (Trader(38, 2.2, 2, 4), 3)
 # How 10,000 attempts end in the code of fibalgo.com/tools/prop-firm-simulator, for every kind of rule:
@@ -99,6 +99,27 @@ class Simulator(unittest.TestCase):
                 self.assertLessEqual({'since', 'what', 'what_zh', 'source', 'read'}, set(now))
                 self.assertLessEqual(set(before), RULES)
                 self.assertLessEqual(set(now), RULES | {'firm', 'change', 'since', 'what', 'what_zh', 'short', 'short_zh', 'source_before'})
+
+    def test_pass_rates(self):
+        """The firms' own pass rates next to a coin: both README files say what pass_rates.json gives."""
+        challenges = load(Path(__file__).with_name('pass_rates.json'))
+        english, chinese = (Path(__file__).with_name(name).read_text(encoding='utf-8') for name in ('README.md', 'README.zh-CN.md'))
+        odds = {5: {}, 10: {}}
+        for costs, firms in odds.items():
+            for c, counts in zip(challenges, simulate(challenges, Trader(50, 1, costs=costs), [1, 0.5])):
+                self.assertLessEqual(set(c), RULES | {'firm', 'period', 'passed', 'passed_source', 'coin_risk', 'more_sources', 'open_profit'})
+                count = counts[[1, 0.5].index(c.get('coin_risk', 1))]
+                firms.setdefault((c['firm'], c['passed']), []).append(100 * ends(count)[PASSED] / sum(count.values()))
+        for (firm, passed), coin in odds[5].items():
+            low, high = rounded(min(coin)), rounded(max(coin))
+            coin = f'{low}%' if low == high else f'{low}–{high}%'
+            for text in (english, chinese):
+                with self.subTest(firm=firm):
+                    self.assertRegex(text, rf'\| {firm}[,，].*\[{passed:.1f}%\].* \| {coin}[^|]*\|')
+        for shares in ([c['passed'] for c in challenges], *([share for coin in firms.values() for share in coin] for firms in odds.values())):
+            low, high = rounded(min(shares)), rounded(max(shares))
+            self.assertIn(f'{low}% to {high}%', english)
+            self.assertIn(f'{low}% 到 {high}%', chinese)
 
 
 if __name__ == '__main__':

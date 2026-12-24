@@ -5,11 +5,11 @@
 Type your win rate and your risk per trade, and see how often you would pass 44 prop firm challenges: FTMO, Topstep, Apex, The5ers, FundingPips and seven more firms. One Python file, nothing to install. No Python? [Try one challenge at a time in your browser](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-top).
 
 <!-- short:start -->
-- **A simulated coin flip passes both steps of FTMO's 2-Step about once in eight tries.** Without trading costs, it would be once in three. Step 1 needs a 10% profit and lasts about 100 trades on average, so costs alone take 5% of the account.
-- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, not even three do.
+- **At the six prop firms we could check, 9% to 36% of challenges are passed, depending on the firm. A simulated coin flip under the same rules passes 7% to 29%.** The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip)
+- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it.
 - **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from 59% to 6%. With a stop for the day after two losses, they stay at 58%.** With costs, three losses in one day take 3.15% and end the challenge. At 0.9% risk, the stop isn't needed: 61% either way. At 1.5%, it comes too late: two losses already break the limit, 5% either way. [Try it](#stop-after-two-losses) · [All 17 rule changes](rule-changes.md)
 
-Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1%.
+Apart from the firms' own pass rates, all odds here are simulated: 10,000 attempts each, 3 trades a day, costs of 5% of the risk, closed trades only. The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1% (0.5% at Earn2Trade).
 <!-- short:end -->
 
 <!-- picture:start -->
@@ -113,6 +113,38 @@ The trader is made up: 45% of the trades win, a win makes 1.5 times the risk, th
 Apex's page does not open in our country, so we read it through a search engine.
 
 This is not a list of the best firms: prices, payouts and the firms themselves are not in the numbers. Other pages of fibalgo.com have an affiliate link to FundedNext. There are no affiliate links here.
+
+## Traders and a coin flip
+
+We found six prop firms that publish how many of their challenges are passed and whose rules of that time we could still find. We played a coin under those rules. As of 24 December 2026:
+
+| Firm and period | Passed, by the firm's own count | Coin flip, same rules |
+|---|---:|---:|
+| Topstep, 2025 | [16.8%](https://www.topstep.com/topstep-prop) | 17–21% |
+| Tradeify, August 2025 to July 2026 | [17.2%](https://tradeify.co/select-plan) | 11–21% |
+| Take Profit Trader, 2025 | [36.2%](https://takeprofittrader.com/) | 17–29% |
+| Earn2Trade, 2025 | [8.9%](https://www.earn2trade.com/non-us) | 11–14% at 0.5% risk |
+| Hypernova Tight, last 90 days | [19.6%](https://hypernova.xyz/stats) | 11% |
+| Hypernova Low, last 90 days | [22.1%](https://hypernova.xyz/stats) | 10% |
+| Hypernova Medium, last 90 days | [30.6%](https://hypernova.xyz/stats) | 23% |
+| Propr 1-Step, since February 2026 | [17.4%](https://www.propr.xyz/transparency) | 7–11% |
+| Propr 2-Step, since February 2026 | [15.7%](https://www.propr.xyz/transparency) | 7% |
+
+The coin has a range where a firm's account sizes or plans have different rules.
+
+- **The overlap doesn't mean that traders are guessing.** The rules set a ceiling for anyone without an edge. With a 9% target and a 3% loss limit, as in Hypernova Tight, it is about one challenge in four, whatever the risk per trade, and that is before costs.
+- **The firms count differently.** Topstep, Tradeify and Earn2Trade divide by the challenges started (Earn2Trade by new subscriptions), so an abandoned one counts as not passed. Hypernova and Propr divide by the finished ones. Take Profit Trader only says “all Trading Tests”.
+- **The coin depends on our assumptions:** 50% wins, a win as large as a loss, 3 trades a day, 1% risk, costs of 5% of the risk, closed trades only. With costs of 10%, it passes 2% to 19%. In a separate calculation that counts open losses too, it passes 7% to 27%.
+- **Earn2Trade's row is at 0.5% risk,** because its daily limit is 2.2%. At 1%, two losses with costs already take 2.1%, so even a small open loss on the third trade ends the challenge. Counting open losses, the coin passes 3–4% at 1% risk and 10–14% at 0.5%.
+- **Where the rules come from:** [`pass_rates.json`](pass_rates.json) has the rules of each period and their sources, mostly archived help pages of the firms. Earn2Trade's site isn't archived, so its 2025 rules come from a table by TradingFinder. [TradingLookup's table](https://huggingface.co/datasets/TradingLookup/prop-firms-pass-and-payout-rates) (CC BY 4.0) and [The Prop Journalist's list](https://thepropjournalist.com/analysis/prop-firm-pass-rates/) helped us find the firms. We don't recommend any of them.
+
+```text
+python prop_firm_simulator.py --rules pass_rates.json --win 50 --rr 1 --risk 1 0.5 --details
+```
+
+<!-- coin:start -->
+The same coin passes both steps of today's FTMO 2-Step about once in eight tries. Without trading costs, it would be once in three: step 1 needs a 10% profit and lasts about 100 trades on average, so costs alone take 5% of the account.
+<!-- coin:end -->
 
 ## When a firm changes a rule
 

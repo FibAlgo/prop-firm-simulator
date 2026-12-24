@@ -106,20 +106,23 @@ def main():
     if now[0] != stops[0] or now[3] != stops[3]:
         sys.exit('On FTMO Swing, the stop now changes the odds at 0.9% or 1.5% risk too. Write the sentences about it again')
 
+    # The first result compares pass rates that the firms published with a coin. It belongs to pass_rates.json, and test_pass_rates checks it.
     languages = {
         'README.md': dict(
             picture='odds.svg', texts=('Odds of passing: 45% wins, each win 1.5 times a loss, 3 trades a day', '1% risk per trade', '0.5% risk per trade'),
             alt=f'The same trader at 1% and at 0.5% risk per trade in {len(drawn)} prop firm challenges',
-            short=f"- **A simulated coin flip passes both steps of FTMO's 2-Step about once in {number(coin)} tries.** Without trading costs, it would be once in {number(free)}. "
-                  'Step 1 needs a 10% profit and lasts about 100 trades on average, so costs alone take 5% of the account.\n'
+            short='- **At the six prop firms we could check, 9% to 36% of challenges are passed, depending on the firm. A simulated coin flip under the same rules passes 7% to 29%.** '
+                  "The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip)\n"
                   f"- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex {flex} of the time at 1% risk per trade, and {flex_half} at 0.5%.** "
-                  'At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, not even three do.\n'
+                  'At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it.\n'
                   f"- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from {before[1]} to {now[1]}. "
                   f'With a stop for the day after two losses, they stay at {stops[1]}.** With costs, three losses in one day take 3.15% and end the challenge. '
                   f"At 0.9% risk, the stop isn't needed: {now[0]} either way. At 1.5%, it comes too late: two losses already break the limit, {now[3]} either way. "
                   f'[Try it](#stop-after-two-losses) · [All {len(changes) // 2} rule changes](rule-changes.md)\n\n'
-                  'Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. '
-                  'The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1%.',
+                  "Apart from the firms' own pass rates, all odds here are simulated: 10,000 attempts each, 3 trades a day, costs of 5% of the risk, closed trades only. "
+                  'The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1% (0.5% at Earn2Trade).',
+            coin=f"The same coin passes both steps of today's FTMO 2-Step about once in {number(coin)} tries. Without trading costs, it would be once in {number(free)}: "
+                 'step 1 needs a 10% profit and lasts about 100 trades on average, so costs alone take 5% of the account.',
             finding='**Smaller is not always better.** Bulenox’s Option 2 ($50K) ends after 30 days. '
                     f'At 0.5% risk, this trader often runs out of time and passes in {option_half} of the attempts. At 1% risk, it is {option}.',
             head='| Challenge | 1% risk | 0.5% risk | Rules | Firm’s page, read on |', words=in_words, day=english_day,
@@ -127,13 +130,15 @@ def main():
         'README.zh-CN.md': dict(
             picture='odds-zh.svg', texts=('胜率 45%、盈亏比 1.5、每天 3 笔的交易者：考核通过率', '单笔风险 1%', '单笔风险 0.5%'),
             alt=f'同一个交易者在 {len(drawn)} 个 Prop Firm 考核中的通过率：单笔风险 1% 与 0.5%',
-            short=f'- **模拟结果：每笔输赢都靠抛硬币决定，考 {coin} 次 FTMO 2-Step，大约能过 1 次（两个阶段都过）。** 如果没有交易成本，大约 {free} 次能过 1 次。第一阶段要赚 10%，平均要做约 100 笔，光是成本就占账户的 5%。\n'
+            short='- **我们找到六家公布了考核通过率、当时规则也查得到的 Prop Firm，通过率从 9% 到 36% 不等。规则相同，但每笔输赢都靠抛硬币决定，模拟通过率是 7% 到 29%。** '
+                  '前一组数字来自各公司自己的页面。两组数字的范围有重叠，但这不代表交易者在瞎猜。[逐家对比](#真实通过率与抛硬币)\n'
                   f'- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 {flex}；0.5% 时为 {flex_half}。** '
                   '风险 1% 时，只要有一天头两笔都亏，加上成本就是 2.1%，超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。\n'
                   f'- **FTMO 把部分国家 2-Step Swing 账户的每日亏损上限从 5% 降到 3%。单笔风险 1% 时，这个交易者的通过率从 {before[1]} 变为 {now[1]}；如果当天连亏两笔就停手，还有 {stops[1]}。** '
                   f'一天三笔全亏，加上成本是 3.15%，会直接出局。风险 0.9% 时不用停手，通过率也有 {now[0]}；1.5% 时亏两笔就已经超过上限，停手也来不及，只有 {now[3]}。'
                   f'[自己试试](#连亏两笔就停手) · [全部 {len(changes) // 2} 项规则变化](rule-changes.zh-CN.md)\n\n'
-                  '以上是模拟结果，不是真实通过率：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%。',
+                  '除各公司自己公布的通过率外，这里都是模拟结果：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%，只计算已平仓的交易。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%（Earn2Trade 为 0.5%）。',
+            coin=f'同样靠抛硬币，考 {coin} 次现在的 FTMO 2-Step，大约能过 1 次（两个阶段都过）。如果没有交易成本，大约 {free} 次能过 1 次：第一阶段要赚 10%，平均要做约 100 笔，光是成本就占账户的 5%。',
             finding='**风险不是越低越好。** Bulenox 的 Option 2（$50K）限时 30 天。'
                     f'单笔风险 0.5% 时，这个交易者常常来不及达标，通过率是 {option_half}；单笔风险 1% 时是 {option}。',
             head='| 考核 | 风险 1% | 风险 0.5% | 规则 | 官方页面（查阅日期） |', words=in_chinese, day=str,
@@ -150,6 +155,7 @@ def main():
         text = put(text, 'picture', f"<img src='{words['picture']}' width='860' alt='{words['alt']}'>\n\n{words['finding'].replace('$', '&#36;')}")
         text = put(text, 'table', '\n'.join(table))
         text = put(text, 'stop', '\n'.join([words['stop'], '|---:|---:|---:|'] + [f'| {risk:g}% | {all_three} | {two} |' for risk, all_three, two in zip(SWING, now, stops)]))
+        text = put(text, 'coin', words['coin'])
         (ROOT / name).write_text(text, encoding='utf-8')
 
 

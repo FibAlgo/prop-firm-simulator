@@ -5,11 +5,11 @@
 输入胜率和单笔风险，看看你通过各家 Prop Firm（自营交易公司）考核的概率有多大：FTMO、Topstep、Apex、The5ers、FundingPips 等 12 家公司，共 44 个考核。只有一个 Python 文件，无需安装任何库。不会 Python？可以[直接在浏览器里试](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-zh-top)，一次算一个考核。
 
 <!-- short:start -->
-- **模拟结果：每笔输赢都靠抛硬币决定，考 8 次 FTMO 2-Step，大约能过 1 次（两个阶段都过）。** 如果没有交易成本，大约 3 次能过 1 次。第一阶段要赚 10%，平均要做约 100 笔，光是成本就占账户的 5%。
+- **我们找到六家公布了考核通过率、当时规则也查得到的 Prop Firm，通过率从 9% 到 36% 不等。规则相同，但每笔输赢都靠抛硬币决定，模拟通过率是 7% 到 29%。** 前一组数字来自各公司自己的页面。两组数字的范围有重叠，但这不代表交易者在瞎猜。[逐家对比](#真实通过率与抛硬币)
 - **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 8%；0.5% 时为 91%。** 风险 1% 时，只要有一天头两笔都亏，加上成本就是 2.1%，超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。
 - **FTMO 把部分国家 2-Step Swing 账户的每日亏损上限从 5% 降到 3%。单笔风险 1% 时，这个交易者的通过率从 59% 变为 6%；如果当天连亏两笔就停手，还有 58%。** 一天三笔全亏，加上成本是 3.15%，会直接出局。风险 0.9% 时不用停手，通过率也有 61%；1.5% 时亏两笔就已经超过上限，停手也来不及，只有 5%。[自己试试](#连亏两笔就停手) · [全部 17 项规则变化](rule-changes.zh-CN.md)
 
-以上是模拟结果，不是真实通过率：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%。
+除各公司自己公布的通过率外，这里都是模拟结果：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%，只计算已平仓的交易。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%（Earn2Trade 为 0.5%）。
 <!-- short:end -->
 
 <!-- picture:start -->
@@ -104,6 +104,38 @@ python prop_firm_simulator.py ftmo topstep --details
 Apex 的页面在我们所在的国家打不开，我们是通过搜索引擎查阅的。
 
 这不是“最佳公司”排名：价格、出金规则和公司本身都不在计算之内。fibalgo.com 的其他页面有 FundedNext 的返佣（affiliate）链接，本页没有任何返佣链接。
+
+## 真实通过率与抛硬币
+
+我们找到六家公布了考核通过率、当时规则也查得到的 Prop Firm，并按同一时期的规则模拟了抛硬币。截至 2026 年 12 月 24 日：
+
+| 公司与时期 | 公司自己公布的通过率 | 抛硬币，规则相同 |
+|---|---:|---:|
+| Topstep，2025 年 | [16.8%](https://www.topstep.com/topstep-prop) | 17–21% |
+| Tradeify，2025 年 8 月至 2026 年 7 月 | [17.2%](https://tradeify.co/select-plan) | 11–21% |
+| Take Profit Trader，2025 年 | [36.2%](https://takeprofittrader.com/) | 17–29% |
+| Earn2Trade，2025 年 | [8.9%](https://www.earn2trade.com/non-us) | 11–14%（单笔风险 0.5%） |
+| Hypernova Tight，最近 90 天 | [19.6%](https://hypernova.xyz/stats) | 11% |
+| Hypernova Low，最近 90 天 | [22.1%](https://hypernova.xyz/stats) | 10% |
+| Hypernova Medium，最近 90 天 | [30.6%](https://hypernova.xyz/stats) | 23% |
+| Propr 1-Step，2026 年 2 月以来 | [17.4%](https://www.propr.xyz/transparency) | 7–11% |
+| Propr 2-Step，2026 年 2 月以来 | [15.7%](https://www.propr.xyz/transparency) | 7% |
+
+如果一家公司不同规模或方案的账户规则不同，抛硬币的结果就是一个范围。
+
+- **两组数字的范围有重叠，但这不代表交易者在瞎猜。** 没有交易优势的人最多能过多少，规则已经决定了。以 Hypernova Tight 为例，目标 9%，亏损上限 3%：不管单笔风险多大，大约四次里最多过一次，这还没算交易成本。
+- **各家的统计口径不同。** Topstep、Tradeify 和 Earn2Trade 除以已开始的考核（Earn2Trade 按新订阅计），中途放弃的也算没通过。Hypernova 和 Propr 只除以已结束的考核。Take Profit Trader 只写了“所有考核”。
+- **抛硬币的结果取决于我们的假设：** 胜率 50%，盈亏比 1，每天 3 笔，单笔风险 1%，成本为单笔风险的 5%，只计算已平仓的交易。成本为 10% 时，通过率是 2% 到 19%。如果把浮动亏损也算上，通过率是 7% 到 27%（另行计算，本脚本不支持）。
+- **Earn2Trade 这一行用的是单笔风险 0.5%，** 因为它的每日亏损上限是 2.2%。风险 1% 时，两笔亏损加上成本已经是 2.1%，第三笔只要稍有浮亏，考核就会结束。算上浮动亏损，单笔风险 1% 时抛硬币的通过率为 3–4%，0.5% 时为 10–14%。
+- **规则来源：** 各时期的规则和出处都在 [`pass_rates.json`](pass_rates.json) 里，大多是公司帮助页面的存档。Earn2Trade 的网站没有存档，2025 年的规则取自 TradingFinder 的表格。我们借助 [TradingLookup 的表格](https://huggingface.co/datasets/TradingLookup/prop-firms-pass-and-payout-rates)（CC BY 4.0）和 [The Prop Journalist 的名单](https://thepropjournalist.com/analysis/prop-firm-pass-rates/)找到了这些公司。我们不推荐其中任何一家。
+
+```text
+python prop_firm_simulator.py --rules pass_rates.json --win 50 --rr 1 --risk 1 0.5 --details
+```
+
+<!-- coin:start -->
+同样靠抛硬币，考 8 次现在的 FTMO 2-Step，大约能过 1 次（两个阶段都过）。如果没有交易成本，大约 3 次能过 1 次：第一阶段要赚 10%，平均要做约 100 笔，光是成本就占账户的 5%。
+<!-- coin:end -->
 
 ## 公司改了规则，通过率会变多少？
 
