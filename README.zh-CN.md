@@ -98,30 +98,11 @@ Apex 的页面在我们所在的国家打不开，我们是通过搜索引擎查
 
 ## 公司改了规则，通过率会变多少？
 
-同一个交易者，规则变化前后的通过率，变化最大的排在最前面：
-
 <!-- change:start -->
-| 生效日期 | 变化 | 单笔风险 | 之前 | 现在 |
-|---|---|---:|---:|---:|
-| 2026-12-17 | **FTMO 2-Step Swing**：部分国家的每日亏损上限从 5% 降到 3%，第二阶段目标从 5% 升到 6% ([来源](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 1% | 59% | 6% |
-|  |  | 0.9% | 62% | 61% |
-| 2026-12-11 | **Propr 1-Step Max**：3% 的每日亏损上限改为可选，不带上限的账户价格更高 ([来源](https://www.propr.xyz/rules)) | 1% | 24% | 52% |
-|  |  | 0.9% | 54% | 54% |
-| 2026-12-22 | **Earn2Trade &#36;50K**：Gauntlet Mini 和 Trader Career Path 增加了 60 个自然日的期限 ([来源](https://www.earn2trade.com/blog/earn2trade-one-time-payment-model/)) | 0.3% | 58% | 33% |
-|  |  | 1% | 18% | 16% |
-| 2026-12-02 | **Atlas Funded 1-Step Pro**：原来没有每日亏损上限，现在是 4%，付费可取消 ([来源](https://help.atlasfunded.com/one-step-pro)) | 1.5% | 55% | 36% |
-|  |  | 1% | 61% | 61% |
-| 2026-11-23 | **Take Profit Trader &#36;25K Classic**：最大亏损从 &#36;1,500 降到 &#36;1,000，盈利目标仍是 &#36;1,500 ([来源](https://takeprofittrader.com/blog/plans)) | 1% | 48% | 36% |
-|  |  | 0.5% | 64% | 47% |
+2026 年 11 月以来，9 家公司修改了 15 个考核的规则：8 个变严，7 个放宽。以示例交易者为例，部分国家的 FTMO 2-Step Swing，单笔风险 1% 时通过率从 59% 变为 6%，0.5% 时仍是 79%。
 <!-- change:end -->
 
-风险 1% 时，一天三笔全亏，加上成本是 3.15%，超过了 FTMO 的新上限；风险 0.9% 时是 2.84%，仍在上限之内。FTMO 标准版 2-Step 账户的规则没有变。
-
-这些规则在 [`rule_changes.json`](rule_changes.json) 里。用自己的数字来算：
-
-```text
-python prop_firm_simulator.py --rules rule_changes.json --win 45 --rr 1.5 --risk 1 0.9 0.5
-```
+**[Prop Firm 考核变难了吗？](rule-changes.zh-CN.md)** 列出了每一项变化前后的通过率，并附官方页面链接。新旧规则都在 [`rule_changes.json`](rule_changes.json) 里。
 
 ## 哪些算进去了，哪些没有
 
@@ -145,10 +126,12 @@ python prop_firm_simulator.py --rules rule_changes.json --win 45 --rr 1.5 --risk
 | `trailing` | `"day"`：亏损线跟随每日收盘后的最高余额；`"trade"`：跟随每笔交易后的最高余额。亏损线固定不动时不写 |
 | `stops_at` | 移动的亏损线升到这里为止：`0` 是初始余额，`0.2` 是初始余额以上 0.2% |
 | `daily_loss` | 单日亏损达到这个数，考核结束。如果按当日开盘余额计算，加上 `"daily_from": "opening"` |
+| `daily_pause` | `true`：触及 `daily_loss` 后只暂停当天交易；`"once"`：第二次触及时考核结束。没有写 `daily_loss` 时，`true` 只会在上面的表格里加上 † 标记 |
+| `daily_profit` | 单日盈利最多有这么多计入盈利目标 |
 | `trade_loss` | 单笔亏损达到这个数，考核结束（占该笔交易前余额的百分比） |
-| `best_day` | 最佳单日盈利最多占总盈利的百分比（一致性规则） |
+| `best_day` | 最佳单日盈利最多占总盈利的百分比（一致性规则）。如果按全部盈利日的盈利总和计算，不扣除亏损日，加上 `"best_day_of": "winning_days"` |
 | `min_days`、`profitable_days`、`max_days` | 每个阶段的最少交易日、最少盈利日、最多交易日 |
-| `open_profit`、`daily_pause` | 写 `true` 只会在上面的表格里加上 * 和 † 标记，不影响通过率 |
+| `open_profit` | 写 `true` 只会在上面的表格里加上 * 标记，不影响通过率 |
 
 **发现规则过期了？** 请[提交 issue](https://github.com/FibAlgo/prop-firm-simulator/issues/new)，附上官方页面链接，中文也可以。公司经常改规则，付款前请自己再看一遍官方页面。
 

@@ -64,7 +64,9 @@ def player(rules, trader, risk):
     stop = rounded(rules['stops_at'] * PERCENT) if 'stops_at' in rules else math.inf
     after_trade, after_day = rules.get('trailing') == 'trade', rules.get('trailing') == 'day'
     daily, of_opening = rules.get('daily_loss', 0), rules.get('daily_from') == 'opening'
-    trade_loss, best_day = rules.get('trade_loss', 0), rules.get('best_day', 0)
+    pauses = {True: math.inf, 'once': 1}.get(rules.get('daily_pause'), 0)  # how many times the daily limit only ends the day
+    day_counts = rounded(rules['daily_profit'] * PERCENT) if 'daily_profit' in rules else math.inf
+    trade_loss, best_day, of_winning_days = rules.get('trade_loss', 0), rules.get('best_day', 0), rules.get('best_day_of') == 'winning_days'
     if loss * 100 < (START - limit) * trade_loss:
         trade_loss = 0  # no trade can ever lose that much
     min_days = rules.get('min_days') or rules.get('profitable_days') or 1
@@ -74,6 +76,7 @@ def player(rules, trader, risk):
         duration = 0
         for (trades, more), target in zip(luck, targets):
             balance = highest = best = now = 0  # balance: above or below the start
+            hits = not_counted = winning_days = 0  # days stopped at the daily limit, profit above day_counts, profit of the winning days
             floor, end = -limit, NO_TIME
             for day in range(1, max_days + 1):
                 if len(trades) < now + per_day:
@@ -90,17 +93,23 @@ def player(rules, trader, risk):
                         now += 1
                         before = balance
                         balance += gain if won else -loss
+                        if hits < pauses and balance < day_floor:
+                            balance = math.floor(day_floor)  # The firm closes the trade at the limit.
                         if after_trade and balance > highest:
                             highest = balance
                             floor = min(stop, highest - limit)
                         if balance <= floor:
                             end = MAX_LOSS
-                        elif balance <= day_floor:
+                        elif balance <= day_floor and hits >= pauses:
                             end = DAILY_LOSS
                         elif trade_loss and before - balance >= (START + before) * trade_loss / 100:
                             end = ONE_TRADE
-                        elif balance >= target:
-                            if best_day and max(best, balance - opening) * 100 > balance * best_day:
+                        elif balance <= day_floor:
+                            hits += 1
+                            break  # No more trades today.
+                        elif balance >= target and balance - not_counted - max(0, balance - opening - day_counts) >= target:
+                            profit = winning_days + max(0, balance - opening) if of_winning_days else balance
+                            if best_day and max(best, balance - opening) * 100 > profit * best_day:
                                 break  # The best day is still too large a part of the profit. No more trades today.
                             end = PASSED
                         else:
@@ -108,7 +117,11 @@ def player(rules, trader, risk):
                         break
                     if end != NO_TIME:
                         break
-                best = max(best, balance - opening)
+                today = balance - opening
+                best = max(best, today)
+                if today > 0:
+                    winning_days += today
+                    not_counted += max(0, today - day_counts)
                 if after_day and balance > highest:
                     highest = balance
                     floor = min(stop, highest - limit)
@@ -175,8 +188,11 @@ def in_words(rules):
         trailing += f" up to {rules['stops_at']:g}% above the start" if rules['stops_at'] else ' up to the start'
     words = ['target ' + ', then '.join(f'{target:g}%' for target in rules['targets']), f"maximum loss {rules['max_loss']:g}%{trailing}"]
     if rules.get('daily_loss'):
-        words.append(f"daily loss limit {rules['daily_loss']:g}%" + (" of the day's opening balance" if rules.get('daily_from') == 'opening' else ''))
-    for field, text in (('trade_loss', 'one trade that loses {:g}% ends it'), ('best_day', 'best day at most {:g}% of the profit'),
+        words.append(f"daily loss limit {rules['daily_loss']:g}%" + (" of the day's opening balance" if rules.get('daily_from') == 'opening' else '')
+                     + {True: ', which only ends the day', 'once': ', which ends the challenge the second time'}.get(rules.get('daily_pause'), ''))
+    whole = ' of all winning days' if rules.get('best_day_of') == 'winning_days' else ''
+    for field, text in (('daily_profit', 'at most {:g}% profit of one day counts'), ('trade_loss', 'one trade that loses {:g}% ends it'),
+                        ('best_day', 'best day at most {:g}% of the profit' + whole),
                         ('min_days', 'at least {} trading days'), ('profitable_days', 'at least {} profitable days'), ('max_days', 'at most {} trading days')):
         if field in rules:
             words.append(text.format(rules[field]))

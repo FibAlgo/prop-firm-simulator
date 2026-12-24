@@ -107,30 +107,11 @@ This is not a list of the best firms: prices, payouts and the firms themselves a
 
 ## When a firm changes a rule
 
-What does a new rule do to the odds? The same trader before and after, largest change first:
-
 <!-- change:start -->
-| Since | What changed | Risk | Before | Now |
-|---|---|---:|---:|---:|
-| 17 Dec 2026 | **FTMO 2-Step Swing**: in some countries, the daily limit went from 5% to 3% and the second target from 5% to 6% ([source](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 1% | 59% | 6% |
-|  |  | 0.9% | 62% | 61% |
-| 11 Dec 2026 | **Propr 1-Step Max**: the daily limit of 3% became optional. The account without it costs more ([source](https://www.propr.xyz/rules)) | 1% | 24% | 52% |
-|  |  | 0.9% | 54% | 54% |
-| 22 Dec 2026 | **Earn2Trade &#36;50K**: the Gauntlet Mini and the Trader Career Path got a deadline of 60 calendar days ([source](https://www.earn2trade.com/blog/earn2trade-one-time-payment-model/)) | 0.3% | 58% | 33% |
-|  |  | 1% | 18% | 16% |
-| 2 Dec 2026 | **Atlas Funded 1-Step Pro**: there was no daily limit, now it is 4%. A paid add-on removes it ([source](https://help.atlasfunded.com/one-step-pro)) | 1.5% | 55% | 36% |
-|  |  | 1% | 61% | 61% |
-| 23 Nov 2026 | **Take Profit Trader &#36;25K Classic**: the maximum loss went from &#36;1,500 to &#36;1,000, the target is still &#36;1,500 ([source](https://takeprofittrader.com/blog/plans)) | 1% | 48% | 36% |
-|  |  | 0.5% | 64% | 47% |
+Since November 2026, nine firms have changed the rules of 15 challenges: eight got stricter, seven got looser. For our example trader, the odds on FTMO's 2-Step Swing in some countries go from 59% to 6% at 1% risk per trade and stay at 79% at 0.5%.
 <!-- change:end -->
 
-At 1% risk, three losses in one day are 3.15% with costs, over FTMO's new limit. At 0.9% they are 2.84%, still inside it. FTMO's standard 2-Step account keeps the old rules.
-
-The rules are in [`rule_changes.json`](rule_changes.json). To play them with your own numbers:
-
-```text
-python prop_firm_simulator.py --rules rule_changes.json --win 45 --rr 1.5 --risk 1 0.9 0.5
-```
+**[Did prop firm challenges get harder?](rule-changes.md)** shows every change before and after, with the firms' own pages. The old and the new rules are in [`rule_changes.json`](rule_changes.json).
 
 ## What is counted, and what is not
 
@@ -154,10 +135,12 @@ Write it into a file of your own and name the file with `--rules`. All numbers a
 | `trailing` | `"day"`: the limit follows the highest balance at the end of a day. `"trade"`: it follows the highest balance after a trade. Leave it out if the limit stays where it is |
 | `stops_at` | A trailing limit stops here: `0` is the starting balance, `0.2` is 0.2% above it |
 | `daily_loss` | The loss of one day that ends the challenge. Add `"daily_from": "opening"` if it is a percentage of the balance at the start of the day |
+| `daily_pause` | `true`: at `daily_loss`, trading only stops until the next day. `"once"`: the second time ends the challenge. Without `daily_loss`, `true` only adds the footnote † to the table above |
+| `daily_profit` | At most this much profit of one day counts toward the target |
 | `trade_loss` | The loss of one trade that ends it, in percent of the balance before the trade |
-| `best_day` | The best day may be at most this percentage of the whole profit |
+| `best_day` | The best day may be at most this percentage of the whole profit. Add `"best_day_of": "winning_days"` if it is a percentage of the profit of all winning days, without the losing days |
 | `min_days`, `profitable_days`, `max_days` | Trading days per phase |
-| `open_profit`, `daily_pause` | `true` adds the footnotes * and † to the table above, the odds stay the same |
+| `open_profit` | `true` adds the footnote * to the table above, the odds stay the same |
 
 **Is a rule here out of date?** Please [open an issue](https://github.com/FibAlgo/prop-firm-simulator/issues/new) with a link to the firm's page. Firms change their rules often, so read that page yourself before you pay.
 

@@ -20,6 +20,15 @@ PAGE = [
     (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2.2, best_day=30, max_days=42), COIN, (1174, 3684, 5096, 0, 46), 14),
     (dict(targets=[6], max_loss=4, trailing='day', stops_at=0.2), COIN, (2965, 7035, 0, 0, 0), 6),
 ]
+# Three kinds of rules that only this script plays, counted by a second program: rules, risk, passed
+MORE = [
+    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2, daily_pause='once'), 1, 3341),
+    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2, daily_pause=True), 1, 4294),
+    (dict(targets=[10], max_loss=6, daily_loss=4, daily_profit=4), 1, 5705),
+    (dict(targets=[10], max_loss=6, trailing='day', stops_at=0, daily_loss=3, best_day=50, best_day_of='winning_days'), 0.5, 5348),
+]
+RULES = {'name', 'targets', 'max_loss', 'trailing', 'stops_at', 'daily_loss', 'daily_from', 'daily_pause', 'daily_profit', 'trade_loss', 'best_day',
+         'best_day_of', 'min_days', 'profitable_days', 'max_days', 'note', 'source', 'read'}
 
 
 class Simulator(unittest.TestCase):
@@ -36,16 +45,34 @@ class Simulator(unittest.TestCase):
             [[count]] = simulate([dict(targets=[target], max_loss=limit)], Trader(50, 1, 3, 0), [1])
             self.assertAlmostEqual(ends(count)[PASSED] / 10_000, limit / (target + limit), delta=0.015)
 
+    def test_more_rules(self):
+        for rules, risk, passed in MORE:
+            with self.subTest(rules=rules, risk=risk):
+                [[count]] = simulate([rules], TREND[0], [risk])
+                self.assertEqual(ends(count)[PASSED], passed)
+
+    def test_by_hand(self):
+        """Three trades a day. Every trade wins 2%, or every trade loses 1%."""
+        wins, loses = Trader(100, 2, 3, 0), Trader(0, 2, 3, 0)
+        for rules, trader, end, days in (
+                (dict(targets=[10], max_loss=5), wins, PASSED, 2),
+                (dict(targets=[10], max_loss=5, daily_profit=4), wins, PASSED, 3),
+                (dict(targets=[10], max_loss=5, daily_loss=2), loses, DAILY_LOSS, 1),
+                (dict(targets=[10], max_loss=5, daily_loss=2, daily_pause='once'), loses, DAILY_LOSS, 2),
+                (dict(targets=[10], max_loss=5, daily_loss=2, daily_pause=True), loses, MAX_LOSS, 3)):
+            with self.subTest(rules=rules):
+                [[count]] = simulate([rules], trader, [1], 100)
+                self.assertEqual(count, {(end, days): 100})
+
     def test_rules_file(self):
-        known = {'id', 'name', 'targets', 'max_loss', 'trailing', 'stops_at', 'open_profit', 'daily_pause', 'daily_loss', 'daily_from', 'trade_loss',
-                 'best_day', 'min_days', 'profitable_days', 'max_days', 'note', 'source', 'read'}
         challenges = load(Path(__file__).with_name('rules.json'))
         self.assertEqual(len({c['id'] for c in challenges}), len(challenges))
         for c in challenges:
             with self.subTest(challenge=c['id']):
-                self.assertLessEqual(set(c), known)
+                self.assertLessEqual(set(c), RULES | {'id', 'open_profit'})
                 self.assertIn(c.get('trailing'), (None, 'day', 'trade'))
                 self.assertIn(c.get('daily_from'), (None, 'opening'))
+                self.assertIn(c.get('daily_pause'), (None, True, 'once'))
                 self.assertTrue(c['source'].startswith('https://'))
                 self.assertLessEqual(datetime.date.fromisoformat(c['read']), datetime.date.today() + datetime.timedelta(days=1))
 
@@ -55,7 +82,11 @@ class Simulator(unittest.TestCase):
         for before, now in zip(changes[::2], changes[1::2]):
             with self.subTest(change=now['name']):
                 self.assertEqual(before['name'].replace(', before', ', now'), now['name'])
-                self.assertLessEqual({'since', 'risks', 'what', 'what_zh', 'source', 'read'}, set(now))
+                self.assertTrue(now['name'].startswith(now['firm'] + ' '))
+                self.assertIn(now['change'], ('stricter', 'looser'))
+                self.assertLessEqual({'since', 'what', 'what_zh', 'source', 'read'}, set(now))
+                self.assertLessEqual(set(before), RULES)
+                self.assertLessEqual(set(now), RULES | {'firm', 'change', 'since', 'what', 'what_zh', 'short', 'short_zh', 'source_before'})
 
 
 if __name__ == '__main__':
