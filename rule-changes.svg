@@ -34,18 +34,18 @@
 <path d="M810.8 228H797.1" stroke="#d4790b" stroke-width="3" opacity=".45"/>
 <circle cx="810.8" cy="228" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="821.8" y="233" text-anchor="start" fill="#59636e">73%</text>
 <circle cx="797.1" cy="228" r="6" fill="#d4790b"/><text x="786.1" y="233" text-anchor="end" font-weight="600" fill="#d4790b">68%</text>
-<text x="24" y="264" font-weight="600">Upcomers Phoenix Classic</text><text x="24" y="280" font-size="12" fill="#59636e">both targets 4% → 5%</text>
-<path d="M470.1 268H458.0" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="470.1" cy="268" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="481.1" y="273" text-anchor="start" fill="#59636e">50%</text>
-<circle cx="458.0" cy="268" r="6" fill="#d4790b"/><text x="447.0" y="273" text-anchor="end" font-weight="600" fill="#d4790b">45%</text>
-<path d="M791.0 268H783.8" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="791.0" cy="268" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="802.0" y="273" text-anchor="start" fill="#59636e">65%</text>
-<circle cx="783.8" cy="268" r="6" fill="#d4790b"/><text x="772.8" y="273" text-anchor="end" font-weight="600" fill="#d4790b">62%</text>
-<text x="24" y="304" font-weight="600">IQ Capital Flex $50K</text><text x="24" y="320" font-size="12" fill="#59636e">new rule: best day at most 50% of the profit</text>
-<path d="M463.9 308H452.5" stroke="#d4790b" stroke-width="3" opacity=".45"/>
-<circle cx="463.9" cy="308" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="474.9" y="313" text-anchor="start" fill="#59636e">47%</text>
-<circle cx="452.5" cy="308" r="6" fill="#d4790b"/><text x="441.5" y="313" text-anchor="end" font-weight="600" fill="#d4790b">43%</text>
-<circle cx="748.7" cy="308" r="6" fill="#8c959f"/><text x="759.7" y="313" fill="#59636e">47%</text>
+<text x="24" y="264" font-weight="600">IQ Capital Flex $50K</text><text x="24" y="280" font-size="12" fill="#59636e">new rule: best day at most 50% of the profit</text>
+<path d="M449.6 268H437.0" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="449.6" cy="268" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="460.6" y="273" text-anchor="start" fill="#59636e">41%</text>
+<circle cx="437.0" cy="268" r="6" fill="#d4790b"/><text x="426.0" y="273" text-anchor="end" font-weight="600" fill="#d4790b">36%</text>
+<circle cx="748.7" cy="268" r="6" fill="#8c959f"/><text x="759.7" y="273" fill="#59636e">47%</text>
+<text x="24" y="304" font-weight="600">Upcomers Phoenix Classic</text><text x="24" y="320" font-size="12" fill="#59636e">both targets 4% → 5%</text>
+<path d="M470.1 308H458.0" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="470.1" cy="308" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="481.1" y="313" text-anchor="start" fill="#59636e">50%</text>
+<circle cx="458.0" cy="308" r="6" fill="#d4790b"/><text x="447.0" y="313" text-anchor="end" font-weight="600" fill="#d4790b">45%</text>
+<path d="M791.0 308H783.8" stroke="#d4790b" stroke-width="3" opacity=".45"/>
+<circle cx="791.0" cy="308" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="802.0" y="313" text-anchor="start" fill="#59636e">65%</text>
+<circle cx="783.8" cy="308" r="6" fill="#d4790b"/><text x="772.8" y="313" text-anchor="end" font-weight="600" fill="#d4790b">62%</text>
 <text x="24" y="344" font-weight="600">FTMO Futures Growth $100K</text><text x="24" y="360" font-size="12" fill="#59636e">maximum loss $3,500 → $3,000</text>
 <path d="M424.4 348H415.4" stroke="#d4790b" stroke-width="3" opacity=".45"/>
 <circle cx="424.4" cy="348" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="435.4" y="353" text-anchor="start" fill="#59636e">31%</text>
@@ -85,9 +85,9 @@
 <circle cx="761.5" cy="622" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="750.5" y="627" text-anchor="end" fill="#59636e">53%</text>
 <circle cx="825.0" cy="622" r="6" fill="#0969da"/><text x="836.0" y="627" text-anchor="start" font-weight="600" fill="#0969da">79%</text>
 <text x="24" y="658" font-weight="600">IQ Capital Core-DLL $50K</text><text x="24" y="674" font-size="12" fill="#59636e">a second hit of the daily limit no longer ends it</text>
-<path d="M430.2 662H453.1" stroke="#0969da" stroke-width="3" opacity=".45"/>
-<circle cx="430.2" cy="662" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="419.2" y="667" text-anchor="end" fill="#59636e">33%</text>
-<circle cx="453.1" cy="662" r="6" fill="#0969da"/><text x="464.1" y="667" text-anchor="start" font-weight="600" fill="#0969da">43%</text>
+<path d="M428.4 662H449.6" stroke="#0969da" stroke-width="3" opacity=".45"/>
+<circle cx="428.4" cy="662" r="5" fill="#fff" stroke="#59636e" stroke-width="2"/><text x="417.4" y="667" text-anchor="end" fill="#59636e">33%</text>
+<circle cx="449.6" cy="662" r="6" fill="#0969da"/><text x="460.6" y="667" text-anchor="start" font-weight="600" fill="#0969da">42%</text>
 <circle cx="748.7" cy="662" r="6" fill="#8c959f"/><text x="759.7" y="667" fill="#59636e">47%</text>
 <text x="24" y="698" font-weight="600">HyroTrader One-Step</text><text x="24" y="714" font-size="12" fill="#59636e">maximum loss 6% → 8%</text>
 <path d="M486.9 702H508.0" stroke="#0969da" stroke-width="3" opacity=".45"/>

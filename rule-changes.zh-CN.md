@@ -25,8 +25,8 @@
 | 2026‑12‑17 | **FTMO 2-Step Swing**：部分国家的每日亏损上限从 5% 降到 3%，第二阶段目标从 5% 升到 6% ([来源](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 59%&nbsp;→&nbsp;6% | 79%&nbsp;→&nbsp;79% |
 | 2026‑11‑23 | **Take Profit Trader &#36;25K Classic**：最大亏损从 &#36;1,500 降到 &#36;1,000 ([来源](https://takeprofittrader.com/blog/plans)) | 48%&nbsp;→&nbsp;36% | 64%&nbsp;→&nbsp;47% |
 | 2026‑12‑19 | **Horizon 1-Step Classic**：不设每日亏损上限的版本，最大亏损从 6% 降到 5% ([来源](https://horizon.trade/rules#rule-changes)) | 58%&nbsp;→&nbsp;52% | 73%&nbsp;→&nbsp;68% |
+| 2026‑12 | **IQ Capital Flex &#36;50K**：新增最佳单日规则：不超过总盈利的 50%，付 &#36;40 可取消 ([之前](https://web.archive.org/web/20261206111050/https://support.iqcapital.io/en/articles/18320032-new-flex-plan-challenge-funded), [现在](https://support.iqcapital.io/en/articles/18320032-new-flex-plan-challenge-funded)) | 41%&nbsp;→&nbsp;36% | 47%&nbsp;→&nbsp;47% |
 | 2026‑12 | **Upcomers Phoenix Classic**：两个阶段的目标都从 4% 升到 5% ([之前](https://web.archive.org/web/20261213065302/https://help.upcomers.com/en/articles/12657643-what-are-the-differences-between-upcomers-programs), [现在](https://help.upcomers.com/en/articles/12657643-what-are-the-differences-between-upcomers-programs)) | 50%&nbsp;→&nbsp;45% | 65%&nbsp;→&nbsp;62% |
-| 2026‑12 | **IQ Capital Flex &#36;50K**：新增最佳单日规则：不超过总盈利的 50%，付 &#36;40 可取消 ([之前](https://web.archive.org/web/20261206111050/https://support.iqcapital.io/en/articles/18320032-new-flex-plan-challenge-funded), [现在](https://support.iqcapital.io/en/articles/18320032-new-flex-plan-challenge-funded)) | 47%&nbsp;→&nbsp;43% | 47%&nbsp;→&nbsp;47% |
 | 2026‑11‑05 | **FTMO Futures Growth &#36;100K**：最大亏损从 &#36;3,500 降到 &#36;3,000 ([来源](https://ftmo.com/en/futures/blog/trading-updates/futures-trading-update-5-nov-2026/)) | 31%&nbsp;→&nbsp;27% | 43%&nbsp;→&nbsp;38% |
 | 2026‑12‑22 | **Earn2Trade &#36;50K**：Gauntlet Mini 和 Trader Career Path 增加了 60 个自然日的期限，按月付费改为一次性付费 ([来源](https://www.earn2trade.com/blog/earn2trade-one-time-payment-model/)) | 18%&nbsp;→&nbsp;16% | 44%&nbsp;→&nbsp;40% |
 | 2026‑12‑15 | **PipFarm Perpetuals One-Stage**：固定型账户的最大亏损从 6% 降到 3%，更高的上限（最高 6%）现在需要加价 ([来源](https://help.pipfarm.com/en/articles/6259343-max-loss-on-the-perpetuals-one-stage-challenge)) | 11%&nbsp;→&nbsp;11% | 55%&nbsp;→&nbsp;45% |
@@ -35,7 +35,7 @@
 | | **规则放宽** | | |
 | 2026‑12‑11 | **Propr 1-Step Max &#36;50K**：3% 的每日亏损上限改为可选，不带上限的账户 &#36;872，带上限的 &#36;495 ([来源](https://www.propr.xyz/rules)) | 24%&nbsp;→&nbsp;52% | 68%&nbsp;→&nbsp;68% |
 | 2026‑11‑16 | **The Trading Pit 2-Phase &#36;100K**：每日亏损上限从 4% 升到 5%，最大亏损从 8%（随最高余额上移）改为 10%（固定） ([之前](https://web.archive.org/web/20261110043218/https://www.thetradingpit.com/cfds-prop-trading), [现在](https://www.thetradingpit.com/cfds-prop-trading)) | 36%&nbsp;→&nbsp;59% | 53%&nbsp;→&nbsp;79% |
-| 2026‑11‑09 | **IQ Capital Core-DLL &#36;50K**：第二次触及每日亏损上限，不再判定失败 ([来源](https://support.iqcapital.io/en/articles/16087436-core-dll-futures-challenge)) | 33%&nbsp;→&nbsp;43% | 47%&nbsp;→&nbsp;47% |
+| 2026‑11‑09 | **IQ Capital Core-DLL &#36;50K**：第二次触及每日亏损上限，不再判定失败 ([来源](https://support.iqcapital.io/en/articles/16087436-core-dll-futures-challenge)) | 33%&nbsp;→&nbsp;42% | 47%&nbsp;→&nbsp;47% |
 | 2026‑11‑05 | **HyroTrader One-Step**：最大亏损从 6% 升到 8% ([之前](https://www.hyrotrader.com/faq/evaluation-process/minimum-trading-days/), [现在](https://www.hyrotrader.com/trading-rules/)) | 57%&nbsp;→&nbsp;66% | 73%&nbsp;→&nbsp;81% |
 | 2026‑12‑17 | **Upcomers Horizon Classic Futures**：目标从 6% 降到 5% ([之前](https://web.archive.org/web/20261205092326/https://help.upcomers.com/en/articles/17337472-futures-1-step-horizon-complete-rules-overview), [现在](https://help.upcomers.com/en/articles/17337472-futures-1-step-horizon-complete-rules-overview)) | 33%&nbsp;→&nbsp;38% | 47%&nbsp;→&nbsp;52% |
 | 2026‑12 | **Upcomers Odyssey**：两个阶段的目标都从 7% 降到 6% ([之前](https://web.archive.org/web/20261213065302/https://help.upcomers.com/en/articles/12657643-what-are-the-differences-between-upcomers-programs), [现在](https://help.upcomers.com/en/articles/12657643-what-are-the-differences-between-upcomers-programs)) | 59%&nbsp;→&nbsp;62% | 79%&nbsp;→&nbsp;81% |
@@ -47,6 +47,10 @@
 有两家公司没有写明生效日期：12 月 13 日，Upcomers 的页面上还是 Phoenix Classic 和 Odyssey 的旧目标；IQ Capital 在 12 月 6 日到 9 日之间给 Flex 加上了最佳单日规则。
 
 **为什么有几行没有变化？** 单笔风险 1% 时，一天三笔全亏会亏掉 3.15%，碰不到 Atlas Funded 新设的 4% 上限。The Trading Pit 1-Phase 和 PipFarm 改的是最大亏损，但风险 1% 时，大多数模拟仍然因为触及 3% 的每日亏损上限而失败，这一条没有改。
+
+## 真实通过率里看得出来吗？
+
+我们找到一个例子。2025 年 1 月 13 日，Take Profit Trader [取消了每日亏损上限](https://web.archive.org/web/20250209213441/https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/24326350243613-NEWYEAR50-PROMO-FAQS)，盈利目标和最大亏损没有变。按它自己的统计，2024 年有 [16.86%](https://web.archive.org/web/20250114184404/https://takeprofittrader.com/) 的考核通过，2025 年是 [36.22%](https://web.archive.org/web/20261201101920/https://takeprofittrader.com/)。这不能证明原因就是取消了每日上限：同一天它还推出了终身五折优惠，而且我们不知道各种账户规模各卖出了多少。
 
 ## 怎么算的
 

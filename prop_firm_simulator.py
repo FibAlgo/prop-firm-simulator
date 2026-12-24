@@ -97,8 +97,6 @@ def player(rules, trader, risk):
                         streak = 0 if won else streak + 1
                         before = balance
                         balance += gain if won else -loss
-                        if hits < pauses and balance < day_floor:
-                            balance = math.floor(day_floor)  # The firm closes the trade at the limit.
                         if after_trade and balance > highest:
                             highest = balance
                             floor = min(stop, highest - limit)

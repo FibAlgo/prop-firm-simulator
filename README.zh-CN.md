@@ -186,7 +186,7 @@ python prop_firm_simulator.py "swing, now" --rules rule_changes.json --risk 0.9 
 | `trailing` | `"day"`：亏损线跟随每日收盘后的最高余额；`"trade"`：跟随每笔交易后的最高余额。亏损线固定不动时不写 |
 | `stops_at` | 移动的亏损线升到这里为止：`0` 是初始余额，`0.2` 是初始余额以上 0.2% |
 | `daily_loss` | 单日亏损达到这个数，考核结束。如果按当日开盘余额计算，加上 `"daily_from": "opening"` |
-| `daily_pause` | `true`：触及 `daily_loss` 后只暂停当天交易；`"once"`：第二次触及时考核结束。没有写 `daily_loss` 时，`true` 只会在上面的表格里加上 † 标记 |
+| `daily_pause` | `true`：触及 `daily_loss` 后只暂停当天交易，触及上限的那一笔按全部亏损计算；`"once"`：第二次触及时考核结束。没有写 `daily_loss` 时，`true` 只会在上面的表格里加上 † 标记 |
 | `daily_profit` | 单日盈利最多有这么多计入盈利目标 |
 | `trade_loss` | 单笔亏损达到这个数，考核结束（占该笔交易前余额的百分比） |
 | `best_day` | 最佳单日盈利最多占总盈利的百分比（一致性规则）。如果按全部盈利日的盈利总和计算，不扣除亏损日，加上 `"best_day_of": "winning_days"` |

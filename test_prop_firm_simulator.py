@@ -22,8 +22,8 @@ PAGE = [
 ]
 # Three kinds of rules that only this script plays, counted by a second program: rules, risk, passed
 MORE = [
-    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2, daily_pause='once'), 1, 3341),
-    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2, daily_pause=True), 1, 4294),
+    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2, daily_pause='once'), 1, 3266),
+    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2, daily_pause=True), 1, 4150),
     (dict(targets=[10], max_loss=6, daily_loss=4, daily_profit=4), 1, 5705),
     (dict(targets=[10], max_loss=6, trailing='day', stops_at=0, daily_loss=3, best_day=50, best_day_of='winning_days'), 0.5, 5348),
 ]
@@ -66,6 +66,14 @@ class Simulator(unittest.TestCase):
             with self.subTest(rules=rules):
                 [[count]] = simulate([rules], trader, [1], 100)
                 self.assertEqual(count, {(end, days): 100})
+
+    def test_pause_is_no_help(self):
+        """A daily limit that only ends the day gives no advantage over no daily limit, give or take chance."""
+        rules = dict(targets=[6], max_loss=4, trailing='day', stops_at=0)
+        free, *paused = simulate([rules, *({**rules, 'daily_loss': limit, 'daily_pause': True} for limit in (2, 2.6))], TREND[0], (0.5, 1, 1.5, 2))
+        for counts in paused:
+            for count, without in zip(counts, free):
+                self.assertLessEqual(ends(count)[PASSED], ends(without)[PASSED] + 150)
 
     def test_stop(self):
         """No more trades that day after two losses in a row, counted by a second program"""

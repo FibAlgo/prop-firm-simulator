@@ -195,7 +195,7 @@ Write it into a file of your own and name the file with `--rules`. All numbers a
 | `trailing` | `"day"`: the limit follows the highest balance at the end of a day. `"trade"`: it follows the highest balance after a trade. Leave it out if the limit stays where it is |
 | `stops_at` | A trailing limit stops here: `0` is the starting balance, `0.2` is 0.2% above it |
 | `daily_loss` | The loss of one day that ends the challenge. Add `"daily_from": "opening"` if it is a percentage of the balance at the start of the day |
-| `daily_pause` | `true`: at `daily_loss`, trading only stops until the next day. `"once"`: the second time ends the challenge. Without `daily_loss`, `true` only adds the footnote † to the table above |
+| `daily_pause` | `true`: at `daily_loss`, trading only stops until the next day. The trade that reaches the limit counts with its full loss. `"once"`: the second time ends the challenge. Without `daily_loss`, `true` only adds the footnote † to the table above |
 | `daily_profit` | At most this much profit of one day counts toward the target |
 | `trade_loss` | The loss of one trade that ends it, in percent of the balance before the trade |
 | `best_day` | The best day may be at most this percentage of the whole profit. Add `"best_day_of": "winning_days"` if it is a percentage of the profit of all winning days, without the losing days |
