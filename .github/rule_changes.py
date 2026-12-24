@@ -8,7 +8,7 @@ sentences about FTMO, Take Profit Trader, HyroTrader and Earn2Trade again when o
 import datetime
 import re
 
-from update import ROOT, english_day, put  # first, because it tells Python where the simulator is
+from update import ROOT, english_day, number, put  # first, because it tells Python where the simulator is
 from prop_firm_simulator import PASSED, Trader, ends, load, simulate
 
 RISKS = 1, 0.5
@@ -39,10 +39,6 @@ def share(passes):
 def go(odds, risk, change, same):
     before, now = map(share, odds[risk])
     return same.format(now) if before == now else change.format(before, now)
-
-
-def number(n):
-    return 'no one two three four five six seven eight nine'.split()[n] if n < 10 else str(n)
 
 
 def chart(rows, words):

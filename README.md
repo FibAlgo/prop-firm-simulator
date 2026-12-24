@@ -2,12 +2,20 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-How often would your trading pass a prop firm challenge? Type your win rate and your risk per trade, and this Python script plays 44 challenges from 12 firms, 10,000 times each: FTMO, Topstep, Apex, The5ers, FundingPips, Earn2Trade and six more. One file, nothing to install.
+Type your win rate and your risk per trade, and see how often you would pass 44 prop firm challenges: FTMO, Topstep, Apex, The5ers, FundingPips and seven more firms. One Python file, nothing to install.
+
+<!-- short:start -->
+- **A coin flip passes FTMO's 2-Step about once in eight tries.** Without trading costs, it would be once in three.
+- **The same trader passes the same challenge 8% of the time at 1% risk per trade, and 91% at 0.5%.** It is FundingPips' 1 Step Flex with the 2% daily limit.
+- **FTMO's new rules for Swing accounts in some countries take that trader's odds from 59% to 6% at 1% risk, and from 62% to 61% at 0.9%.** See [all 15 rule changes](rule-changes.md).
+
+Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. The trader is made up and wins 45% of the trades at 1.5:1, the coin 50% at 1:1 with 1% risk.
+<!-- short:end -->
 
 <!-- picture:start -->
 <img src='odds.svg' width='860' alt='The same trader at 1% and at 0.5% risk per trade in 13 prop firm challenges'>
 
-**The same trader passes FundingPips’ 1 Step Flex with the 2% daily limit in 8% of the attempts at 1% risk per trade, and in 91% at 0.5%.** At 1%, a day that starts with two losses costs 2.1% with fees, and the challenge is over. At 0.5%, not even three losses reach the limit. Less risk is not always better: with a 30-day deadline it can take too long. At Bulenox’s Option 2 (&#36;50K) the odds go from 48% to 34%.
+**Why 8% and 91%?** At 1%, a day that starts with two losses costs 2.1% with fees, and the challenge is over. At 0.5%, not even three losses reach the limit. Less risk is not always better: with a 30-day deadline it can take too long. At Bulenox’s Option 2 (&#36;50K) the odds go from 48% to 34%.
 <!-- picture:end -->
 
 ## Run it
@@ -116,7 +124,7 @@ Since November 2026, nine firms have changed the rules of 15 challenges: eight g
 ## What is counted, and what is not
 
 - **The odds follow from the numbers you type.** They are not a promise. Your win rate is an estimate, and real wins and losses can come in streaks. Here every trade is a draw of its own, always with the same risk.
-- **Only closed trades are played.** Firms also count open losses, so the real odds are lower, most of all for trades that go far against you before they win.
+- **Only closed trades are played.** Firms also count open losses, so the real odds are lower, most of all for trades that go far against you before they win. Earn2Trade's 2.2% daily limit shows it best: at 1% risk, two losses already take 2.1%, so a third trade ends the challenge as soon as it goes slightly against you. With open losses, the 1% odds in those four rows are about half as high.
 - **Deadlines:** 30 calendar days are 21 trading days here, 60 are 42. Without a deadline, an attempt is given up after 500 trading days.
 - **Minimum trading days** make a challenge longer, they never fail it. Profitable days are counted like trading days.
 
