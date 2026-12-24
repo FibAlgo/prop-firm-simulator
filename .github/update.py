@@ -103,6 +103,8 @@ def main():
     changes = load(ROOT / 'rule_changes.json')
     old, new = (c for c in changes if c['name'].startswith('FTMO 2-Step Swing,'))
     before, now, stops = ([percent(ends(count)[PASSED], count) for count in simulate([swing], Trader(stop=stop), SWING)[0]] for swing, stop in ((old, 0), (new, 0), (new, 2)))
+    if now[0] != stops[0] or now[3] != stops[3]:
+        sys.exit('On FTMO Swing, the stop now changes the odds at 0.9% or 1.5% risk too. Write the sentences about it again')
 
     languages = {
         'README.md': dict(
@@ -112,9 +114,9 @@ def main():
                   'Step 1 needs a 10% profit and lasts about 100 trades on average, so costs alone take 5% of the account.\n'
                   f"- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex {flex} of the time at 1% risk per trade, and {flex_half} at 0.5%.** "
                   'At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, not even three do.\n'
-                  f"- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds go from {before[1]} to {now[1]}, "
-                  f'because three losses in one day now end the challenge. With a stop for the day after two losses, it is {stops[1]}.** '
-                  f'At 0.9% risk, three losses stay just under 3%: {now[0]} without and {stops[0]} with that stop. '
+                  f"- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from {before[1]} to {now[1]}. "
+                  f'With a stop for the day after two losses, they stay at {stops[1]}.** With costs, three losses in one day take 3.15% and end the challenge. '
+                  f"At 0.9% risk, the stop isn't needed: {now[0]} either way. At 1.5%, it comes too late: two losses already break the limit, {now[3]} either way. "
                   f'[Try it](#stop-after-two-losses) · [All {len(changes) // 2} rule changes](rule-changes.md)\n\n'
                   'Simulated odds, not real pass rates: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. '
                   'The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1%.',
@@ -128,8 +130,8 @@ def main():
             short=f'- **模拟结果：每笔输赢都靠抛硬币决定，考 {coin} 次 FTMO 2-Step，大约能过 1 次（两个阶段都过）。** 如果没有交易成本，大约 {free} 次能过 1 次。第一阶段要赚 10%，平均要做约 100 笔，光是成本就占账户的 5%。\n'
                   f'- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 {flex}；0.5% 时为 {flex_half}。** '
                   '风险 1% 时，只要有一天头两笔都亏，加上成本就是 2.1%，超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。\n'
-                  f'- **FTMO 把部分国家 2-Step Swing 账户的每日亏损上限从 5% 降到 3%。单笔风险 1% 时，一天三笔全亏就会出局，这个交易者的通过率从 {before[1]} 变为 {now[1]}。如果连亏两笔当天就停手，则是 {stops[1]}。** '
-                  f'风险 0.9% 时，三笔全亏也刚好不到 3%：不停手是 {now[0]}，停手是 {stops[0]}。'
+                  f'- **FTMO 把部分国家 2-Step Swing 账户的每日亏损上限从 5% 降到 3%。单笔风险 1% 时，这个交易者的通过率从 {before[1]} 变为 {now[1]}；如果当天连亏两笔就停手，还有 {stops[1]}。** '
+                  f'一天三笔全亏，加上成本是 3.15%，会直接出局。风险 0.9% 时不用停手，通过率也有 {now[0]}；1.5% 时亏两笔就已经超过上限，停手也来不及，只有 {now[3]}。'
                   f'[自己试试](#连亏两笔就停手) · [全部 {len(changes) // 2} 项规则变化](rule-changes.zh-CN.md)\n\n'
                   '以上是模拟结果，不是真实通过率：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%。',
             finding='**风险不是越低越好。** Bulenox 的 Option 2（$50K）限时 30 天。'
