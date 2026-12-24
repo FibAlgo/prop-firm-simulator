@@ -1,0 +1,39 @@
+name: Update
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.py', '**.json', '.github/workflows/update.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.9', '3.14']
+    container: python:${{ matrix.python }}-slim
+    steps:
+      - uses: actions/checkout@v7
+      - run: python -m unittest -v
+
+  readme:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/update.py
+      - run: |
+          git add --all README.md README.zh-CN.md odds.svg odds-zh.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --message 'New odds in the tables and pictures'
+          git push

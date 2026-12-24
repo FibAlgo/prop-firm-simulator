@@ -1,0 +1,54 @@
+"""python -m unittest"""
+import datetime
+import unittest
+from pathlib import Path
+
+from prop_firm_simulator import DAILY_LOSS, MAX_LOSS, NO_TIME, ONE_TRADE, PASSED, Trader, ends, half_within, load, simulate
+
+TREND, COIN, BIG = (Trader(45, 1.5, 3, 5), 1), (Trader(50, 1, 3, 0), 1), (Trader(38, 2.2, 2, 4), 3)
+# How 10,000 attempts end in the code of fibalgo.com/tools/prop-firm-simulator, for every kind of rule:
+# rules, trader and risk, (passed, maximum loss, daily loss, one trade, out of time), half of the passes within so many trading days
+PAGE = [
+    (dict(targets=[10, 5], max_loss=10, daily_loss=5, min_days=4), TREND, (5938, 4062, 0, 0, 0), 29),
+    (dict(targets=[10, 5], max_loss=10, daily_loss=5, min_days=4), COIN, (3332, 6668, 0, 0, 0), 40),
+    (dict(targets=[10], max_loss=10, trailing='day', daily_loss=3, best_day=50), COIN, (1190, 44, 8766, 0, 0), 10),
+    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, best_day=55, min_days=2), TREND, (3745, 6255, 0, 0, 0), 7),
+    (dict(targets=[6], max_loss=4, trailing='trade', max_days=21), (TREND[0], 0.5), (3184, 5056, 0, 0, 1760), 12),
+    (dict(targets=[12], max_loss=12, daily_loss=2, daily_from='opening'), TREND, (765, 0, 9235, 0, 0), 7),
+    (dict(targets=[10, 5], max_loss=8, daily_loss=5, daily_from='opening', trade_loss=3, profitable_days=3), BIG, (830, 0, 204, 8966, 0), 6),
+    (dict(targets=[6, 6, 6], max_loss=5), TREND, (2081, 7919, 0, 0, 0), 23),
+    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0, daily_loss=2.2, best_day=30, max_days=42), COIN, (1174, 3684, 5096, 0, 46), 14),
+    (dict(targets=[6], max_loss=4, trailing='day', stops_at=0.2), COIN, (2965, 7035, 0, 0, 0), 6),
+]
+
+
+class Simulator(unittest.TestCase):
+    def test_same_as_the_page(self):
+        for rules, (trader, risk), result, half in PAGE:
+            with self.subTest(rules=rules, trader=trader, risk=risk):
+                [[count]] = simulate([rules], trader, [risk])
+                self.assertEqual(tuple(ends(count)[end] for end in (PASSED, MAX_LOSS, DAILY_LOSS, ONE_TRADE, NO_TIME)), result)
+                self.assertEqual(half_within(count), half)
+
+    def test_fair_coin(self):
+        """Without costs, a coin reaches +a before -b with the odds b / (a + b)."""
+        for target, limit in ((10, 10), (5, 10), (6, 4)):
+            [[count]] = simulate([dict(targets=[target], max_loss=limit)], Trader(50, 1, 3, 0), [1])
+            self.assertAlmostEqual(ends(count)[PASSED] / 10_000, limit / (target + limit), delta=0.015)
+
+    def test_rules_file(self):
+        known = {'id', 'name', 'targets', 'max_loss', 'trailing', 'stops_at', 'open_profit', 'daily_pause', 'daily_loss', 'daily_from', 'trade_loss',
+                 'best_day', 'min_days', 'profitable_days', 'max_days', 'note', 'source', 'read'}
+        challenges = load(Path(__file__).with_name('rules.json'))
+        self.assertEqual(len({c['id'] for c in challenges}), len(challenges))
+        for c in challenges:
+            with self.subTest(challenge=c['id']):
+                self.assertLessEqual(set(c), known)
+                self.assertIn(c.get('trailing'), (None, 'day', 'trade'))
+                self.assertIn(c.get('daily_from'), (None, 'opening'))
+                self.assertTrue(c['source'].startswith('https://'))
+                self.assertLessEqual(datetime.date.fromisoformat(c['read']), datetime.date.today() + datetime.timedelta(days=1))
+
+
+if __name__ == '__main__':
+    unittest.main()
