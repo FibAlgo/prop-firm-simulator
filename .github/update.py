@@ -11,13 +11,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from prop_firm_simulator import PASSED, Trader, ends, in_words, load, percent, simulate  # noqa: E402
+from prop_firm_simulator import NO_TIME, PASSED, Trader, ends, in_words, load, percent, simulate  # noqa: E402
 
 CHART = ['fpflex1b', 'fpstandard3', 'ftmo1step', 'mubitepro1', '5erspro', 'e2t25k', 'ftmo2step', 'tfselect50', 'lucidflex50',
          'topstep50k', 'cti1step', 'apex50k', 'bulenox2x50']
 BEFORE, AFTER = '#d4790b', '#0969da'
 SWING = 0.9, 1, 1.25, 1.5  # risks in the table about stopping after two losses
 DRAWDOWN = Trader(), Trader(40, 2)  # in the table about intraday and end-of-day drawdown
+CONTEST = 0.75, 1, 1.5, 2, 3  # risks in the table about contests
 
 
 def in_chinese(rules):
@@ -111,6 +112,13 @@ def main():
     kinds = [[[percent(ends(count)[PASSED], count) for count in counts] for counts in simulate(options, trader)] for trader in DRAWDOWN]
     (intraday, _), (end_of_day, _) = kinds[0]
 
+    contests = load(ROOT / 'contest.json')
+    played = simulate(contests, risks=CONTEST)
+    two_weeks, month, no_daily, challenge = ([percent(ends(count)[PASSED], count) for count in counts] for counts in played)
+    contest = [f'| {risk:g}% | ' + ' | '.join(row) + ' |' for risk, *row in zip(CONTEST, two_weeks, month, challenge)]
+    no_time = percent(ends(played[1][1])[NO_TIME], played[1][1])
+    two_trades = [percent(ends(count)[PASSED], count) for count in simulate(contests[1:2], Trader(trades=2), (2.3, 2.5))[0]]
+
     # The first result compares pass rates that the firms published with a coin. It belongs to pass_rates.json, and test_pass_rates checks it.
     languages = {
         'README.md': dict(
@@ -119,7 +127,7 @@ def main():
             short='- **At the six prop firms we could check, 9% to 36% of challenges are passed, depending on the firm. A simulated coin flip under the same rules passes 7% to 29%.** '
                   "The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip)\n"
                   f"- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex {flex} of the time at 1% risk per trade, and {flex_half} at 0.5%.** "
-                  'At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it.\n'
+                  'At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it. [Contest or challenge? The best risk is not the same](#contest-or-challenge)\n'
                   '- **Bulenox sells the same &#36;50K challenge with two kinds of drawdown: same list price, same target, same &#36;2,500 limit. '
                   f'At 1% risk per trade, that trader passes {intraday} of the time if open profit moves the limit, and {end_of_day} if it only moves at the end of the day.** '
                   'Open losses count in both. [Intraday or end-of-day?](#intraday-or-end-of-day-drawdown)\n'
@@ -137,14 +145,21 @@ def main():
             stop='| Risk per trade | All three trades | Stop after two losses |',
             drawdown='| Trader | Risk per trade | Option 1: open profit moves the limit | Option 2: it moves at the end of the day |',
             traders=('45% wins, each win 1.5 times a loss', '40% wins, each win 2 times a loss'),
-            basis=f'Open losses count in both columns. The table of all challenges shows {option} for Option 2, because it leaves them out there.'),
+            basis=f'Open losses count in both columns. The table of all challenges shows {option} for Option 2, because it leaves them out there.',
+            contest=['| Risk per trade | Two-week contest: +20% | One-month contest: +20% | 2-Step challenge: +8%, then +5% |', '|---:|---:|---:|---:|', *contest, '',
+                     'Open losses count in all three columns. A month is 22 trading days here, two weeks are 10.', '',
+                     f'- **In the one-month contest, {month[2]} of the attempts reach +20% at 1.5% risk, but only {month[3]} at 2%.** With costs, three losses in one day take 4.7% at 1.5% risk and fit under the 5% daily limit. At 2%, they take 6.3% and end the contest. The drop comes at about 1.6% risk.',
+                     f'- **In this challenge, less risk is better.** It has no deadline, so the less this trader risks, the more often they pass. In the one-month contest, {no_time} of the attempts at 1% risk run out of time.',
+                     f'- **With two trades a day, the drop comes at about 2.4%.** At 2.3% risk, {two_trades[0]} of the attempts then reach +20% within a month, at 2.5% only {two_trades[1]}.',
+                     f'- **Without a daily limit, there is no such drop.** Within a month, {no_daily[3]} of the attempts reach +20% at 2% risk, and {no_daily[4]} at 3%.',
+                     '- **20% is only an example.** Nobody knows before the end what it takes to win. For another target, other limits or another length, change [`contest.json`](contest.json).']),
         'README.zh-CN.md': dict(
             picture='odds-zh.svg', texts=('胜率 45%、盈亏比 1.5、每天 3 笔的交易者：考核通过率', '单笔风险 1%', '单笔风险 0.5%'),
             alt=f'同一个交易者在 {len(drawn)} 个 Prop Firm 考核中的通过率：单笔风险 1% 与 0.5%',
             short='- **我们找到六家公布了考核通过率、当时规则也查得到的 Prop Firm，通过率从 9% 到 36% 不等。规则相同，但每笔输赢都靠抛硬币决定，模拟通过率是 7% 到 29%。** '
                   '前一组数字来自各公司自己的页面。两组数字的范围有重叠，但这不代表交易者在瞎猜。[逐家对比](#真实通过率与抛硬币)\n'
                   f'- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 {flex}；0.5% 时为 {flex_half}。** '
-                  '风险 1% 时，只要有一天头两笔都亏，加上成本就是 2.1%，超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。\n'
+                  '风险 1% 时，只要有一天头两笔都亏，加上成本就是 2.1%，超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。[换成交易比赛，结果就不一样了](#比赛还是考核)\n'
                   '- **Bulenox 的同一个 &#36;50K 考核有两种移动回撤可选，原价、目标和 &#36;2,500 的回撤额度都一样。'
                   f'单笔风险 1% 时，如果浮动盈利也会抬高回撤线，这个交易者的通过率是 {intraday}；如果回撤线只在每日收盘后上移，是 {end_of_day}。** '
                   '两个数字都计入了浮动亏损。[实时移动回撤还是日终移动回撤？](#实时移动回撤还是日终移动回撤)\n'
@@ -160,7 +175,14 @@ def main():
             stop='| 单笔风险 | 三笔都做 | 连亏两笔就停手 |',
             drawdown='| 交易者 | 单笔风险 | Option 1：浮动盈利也抬高回撤线 | Option 2：回撤线只在每日收盘后上移 |',
             traders=('胜率 45%，盈亏比 1.5', '胜率 40%，盈亏比 2'),
-            basis=f'两列都计入了浮动亏损。在全部考核的表格里，Option 2 是 {option}，因为那里没有计入浮动亏损。'),
+            basis=f'两列都计入了浮动亏损。在全部考核的表格里，Option 2 是 {option}，因为那里没有计入浮动亏损。',
+            contest=['| 单笔风险 | 两周比赛：赚到 20% | 一个月比赛：赚到 20% | 两阶段考核：目标 8% → 5% |', '|---:|---:|---:|---:|', *contest, '',
+                     '三列都计入了浮动亏损。一个月按 22 个交易日计算，两周按 10 个。', '',
+                     f'- **在一个月的比赛里，单笔风险 1.5% 时，这个交易者有 {month[2]} 的概率赚到 20%；风险 2% 时只有 {month[3]}。** 一天三笔全亏，加上成本，风险 1.5% 时是 4.7%，还在 5% 的每日亏损上限之内；风险 2% 时是 6.3%，直接出局。分界点在 1.6% 左右。',
+                     f'- **在这个考核里，风险越低越好。** 它没有期限，所以单笔风险越低，这个交易者的通过率越高。而在一个月的比赛里，风险 1% 时有 {no_time} 的模拟还没分出结果，时间就到了。',
+                     f'- **每天只做两笔时，分界点在 2.4% 左右。** 风险 2.3% 时，一个月内赚到 20% 的概率是 {two_trades[0]}；风险 2.5% 时是 {two_trades[1]}。',
+                     f'- **没有每日亏损上限，就没有这个分界点。** 一个月内赚到 20% 的概率，风险 2% 时是 {no_daily[3]}，3% 时是 {no_daily[4]}。',
+                     '- **20% 只是举例。** 要赚多少才能获奖，比赛结束前谁也不知道。想换目标、亏损上限或天数，可以改 [`contest.json`](contest.json)。']),
     }
     for name, words in languages.items():
         text = (ROOT / name).read_text(encoding='utf-8')
@@ -176,6 +198,7 @@ def main():
         lines = [f'| {who} | {risk:g}% | {one} | {two} |' for who, pair in zip(words['traders'], kinds) for risk, one, two in zip((1, 0.5), *pair)]
         text = put(text, 'drawdown', '\n'.join([words['drawdown'], '|---|---:|---:|---:|', *lines, '', words['basis']]))
         text = put(text, 'coin', words['coin'])
+        text = put(text, 'contest', '\n'.join(words['contest']))
         (ROOT / name).write_text(text, encoding='utf-8')
 
 

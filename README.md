@@ -6,7 +6,7 @@ Type your win rate and your risk per trade, and see how often you would pass 44 
 
 <!-- short:start -->
 - **At the six prop firms we could check, 9% to 36% of challenges are passed, depending on the firm. A simulated coin flip under the same rules passes 7% to 29%.** The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip)
-- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it.
+- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it. [Contest or challenge? The best risk is not the same](#contest-or-challenge)
 - **Bulenox sells the same &#36;50K challenge with two kinds of drawdown: same list price, same target, same &#36;2,500 limit. At 1% risk per trade, that trader passes 35% of the time if open profit moves the limit, and 44% if it only moves at the end of the day.** Open losses count in both. [Intraday or end-of-day?](#intraday-or-end-of-day-drawdown)
 - **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from 59% to 6%. With a stop for the day after two losses, they stay at 58%.** With costs, three losses in one day take 3.15% and end the challenge. [When the stop helps, and when it does not](#stop-after-two-losses) · [All 19 rule changes](rule-changes.md)
 
@@ -175,6 +175,35 @@ This is a simulation, not advice on which one to buy.
 ```text
 python prop_firm_simulator.py bulenox --open-losses
 python prop_firm_simulator.py bulenox --open-losses --win 40 --rr 2
+```
+
+## Contest or challenge?
+
+Some prop firms hold free trading contests with loss limits like those of a challenge. [FundedNext's](https://fundednext.com/competition), for example, is over for you if you lose more than 5% in a day, open losses included, or more than 10% in total. A contest asks for a large profit by a fixed day, a challenge for a smaller one, often without a deadline. That changes what more risk does to your odds. We played both 10,000 times with the same made-up trader: 45% wins, each win 1.5 times a loss, 3 trades a day, costs of 5% of the risk. This is how often they reach +20% in a contest with these limits, and how often they pass a 2-Step challenge with the same ones:
+
+<!-- contest:start -->
+| Risk per trade | Two-week contest: +20% | One-month contest: +20% | 2-Step challenge: +8%, then +5% |
+|---:|---:|---:|---:|
+| 0.75% | <1% | 3% | 67% |
+| 1% | <1% | 11% | 59% |
+| 1.5% | 9% | 29% | 50% |
+| 2% | 10% | 11% | 19% |
+| 3% | 12% | 12% | 18% |
+
+Open losses count in all three columns. A month is 22 trading days here, two weeks are 10.
+
+- **In the one-month contest, 29% of the attempts reach +20% at 1.5% risk, but only 11% at 2%.** With costs, three losses in one day take 4.7% at 1.5% risk and fit under the 5% daily limit. At 2%, they take 6.3% and end the contest. The drop comes at about 1.6% risk.
+- **In this challenge, less risk is better.** It has no deadline, so the less this trader risks, the more often they pass. In the one-month contest, 71% of the attempts at 1% risk run out of time.
+- **With two trades a day, the drop comes at about 2.4%.** At 2.3% risk, 35% of the attempts then reach +20% within a month, at 2.5% only 8%.
+- **Without a daily limit, there is no such drop.** Within a month, 40% of the attempts reach +20% at 2% risk, and 41% at 3%.
+- **20% is only an example.** Nobody knows before the end what it takes to win. For another target, other limits or another length, change [`contest.json`](contest.json).
+<!-- contest:end -->
+
+This is a simulation, not advice on how much to risk.
+
+```text
+python prop_firm_simulator.py --rules contest.json --risk 0.75 1 1.5 2 3
+python prop_firm_simulator.py "contest, a month" --rules contest.json --trades 2 --risk 2.3 2.5
 ```
 
 ## When a firm changes a rule

@@ -1,0 +1,6 @@
+[
+  {"name": "Contest, two weeks", "targets": [20], "max_loss": 10, "daily_loss": 5, "max_days": 10, "open_losses": true},
+  {"name": "Contest, a month", "targets": [20], "max_loss": 10, "daily_loss": 5, "max_days": 22, "open_losses": true},
+  {"name": "Contest, a month, no daily limit", "targets": [20], "max_loss": 10, "max_days": 22, "open_losses": true},
+  {"name": "2-Step challenge, same limits", "targets": [8, 5], "max_loss": 10, "daily_loss": 5, "open_losses": true}
+]

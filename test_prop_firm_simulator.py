@@ -73,6 +73,16 @@ class Simulator(unittest.TestCase):
                 [[count]] = simulate([rules], TREND[0], [risk])
                 self.assertEqual(ends(count)[PASSED], passed)
 
+    def test_contest(self):
+        """The contests in README.md at 0.75%, 1%, 1.5%, 2% and 3% risk, counted by a second program"""
+        counted = (1, 65, 878, 999, 1154), (267, 1106, 2947, 1083, 1157), (267, 1106, 2947, 4000, 4138), (6699, 5904, 4950, 1940, 1799)
+        contests = load(Path(__file__).with_name('contest.json'))
+        self.assertEqual(len(contests), len(counted))
+        for rules, passed in zip(contests, counted):
+            with self.subTest(contest=rules['name']):
+                self.assertLessEqual(set(rules), RULES)
+                self.assertEqual(tuple(ends(count)[PASSED] for count in simulate([rules], TREND[0], (0.75, 1, 1.5, 2, 3))[0]), passed)
+
     def test_by_hand(self):
         """Three trades a day. Every trade wins 2%, or every trade loses 1%."""
         wins, loses = Trader(100, 2, 3, 0), Trader(0, 2, 3, 0)
