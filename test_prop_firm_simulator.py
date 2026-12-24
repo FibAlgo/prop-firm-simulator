@@ -49,6 +49,14 @@ class Simulator(unittest.TestCase):
                 self.assertTrue(c['source'].startswith('https://'))
                 self.assertLessEqual(datetime.date.fromisoformat(c['read']), datetime.date.today() + datetime.timedelta(days=1))
 
+    def test_rule_changes(self):
+        changes = load(Path(__file__).with_name('rule_changes.json'))
+        self.assertEqual(len(changes) % 2, 0)
+        for before, now in zip(changes[::2], changes[1::2]):
+            with self.subTest(change=now['name']):
+                self.assertEqual(before['name'].replace(', before', ', now'), now['name'])
+                self.assertLessEqual({'since', 'risks', 'what', 'what_zh', 'source', 'read'}, set(now))
+
 
 if __name__ == '__main__':
     unittest.main()

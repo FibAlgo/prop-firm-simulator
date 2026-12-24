@@ -1,0 +1,12 @@
+[
+  {"name": "FTMO 2-Step Swing, before", "targets": [10, 5], "max_loss": 10, "daily_loss": 5, "min_days": 4},
+  {"name": "FTMO 2-Step Swing, now", "targets": [10, 6], "max_loss": 10, "daily_loss": 3, "min_days": 4, "since": "2026-12-17", "risks": [1, 0.9], "what": "in some countries, the daily limit went from 5% to 3% and the second target from 5% to 6%", "what_zh": "部分国家的每日亏损上限从 5% 降到 3%，第二阶段目标从 5% 升到 6%", "source": "https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss", "read": "2026-12-24"},
+  {"name": "Propr 1-Step Max, before", "targets": [10], "max_loss": 5, "daily_loss": 3, "daily_from": "opening"},
+  {"name": "Propr 1-Step Max, now", "targets": [10], "max_loss": 5, "since": "2026-12-11", "risks": [1, 0.9], "what": "the daily limit of 3% became optional. The account without it costs more", "what_zh": "3% 的每日亏损上限改为可选，不带上限的账户价格更高", "source": "https://www.propr.xyz/rules", "read": "2026-12-24"},
+  {"name": "Earn2Trade $50K, before", "targets": [6], "max_loss": 4, "trailing": "day", "stops_at": 0, "daily_loss": 2.2, "best_day": 30},
+  {"name": "Earn2Trade $50K, now", "targets": [6], "max_loss": 4, "trailing": "day", "stops_at": 0, "daily_loss": 2.2, "best_day": 30, "max_days": 42, "since": "2026-12-22", "risks": [0.3, 1], "what": "the Gauntlet Mini and the Trader Career Path got a deadline of 60 calendar days", "what_zh": "Gauntlet Mini 和 Trader Career Path 增加了 60 个自然日的期限", "source": "https://www.earn2trade.com/blog/earn2trade-one-time-payment-model/", "read": "2026-12-24"},
+  {"name": "Atlas Funded 1-Step Pro, before", "targets": [8], "max_loss": 6},
+  {"name": "Atlas Funded 1-Step Pro, now", "targets": [8], "max_loss": 6, "daily_loss": 4, "since": "2026-12-02", "risks": [1.5, 1], "what": "there was no daily limit, now it is 4%. A paid add-on removes it", "what_zh": "原来没有每日亏损上限，现在是 4%，付费可取消", "source": "https://help.atlasfunded.com/one-step-pro", "read": "2026-12-24"},
+  {"name": "Take Profit Trader $25K Classic, before", "targets": [6], "max_loss": 6, "trailing": "day", "stops_at": 0, "best_day": 50},
+  {"name": "Take Profit Trader $25K Classic, now", "targets": [6], "max_loss": 4, "trailing": "day", "stops_at": 0, "best_day": 50, "since": "2026-11-23", "risks": [1, 0.5], "what": "the maximum loss went from $1,500 to $1,000, the target is still $1,500", "what_zh": "最大亏损从 $1,500 降到 $1,000，盈利目标仍是 $1,500", "source": "https://takeprofittrader.com/blog/plans", "read": "2026-12-24"}
+]

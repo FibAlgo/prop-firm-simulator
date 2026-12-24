@@ -82,11 +82,14 @@ def main():
     if sys.argv[1:]:
         change_rules(*sys.argv[1:])
     rules = load(ROOT / 'rules.json')
-    swing = load(ROOT / 'examples' / 'ftmo-swing-december-2026.json')
+    changes = load(ROOT / 'rule_changes.json')
     counts = {c['id']: result for c, result in zip(rules, simulate(rules))}
     odds = {name: [percent(ends(count)[PASSED], count) for count in result] for name, result in counts.items()}
     shares = {name: [ends(count)[PASSED] / sum(count.values()) * 100 for count in result] for name, result in counts.items()}
-    change = [[percent(ends(count)[PASSED], count) for count in result] for result in simulate(swing, risks=(1, 0.9, 0.5))]
+    risks = sorted({risk for now in changes[1::2] for risk in now['risks']})
+    results = [dict(zip(risks, result)) for result in simulate(changes, risks=risks)]
+    pairs = sorted(zip(changes[1::2], results[::2], results[1::2]), key=lambda pair: -abs(
+        ends(pair[1][pair[0]['risks'][0]])[PASSED] - ends(pair[2][pair[0]['risks'][0]])[PASSED]))
     by_odds = sorted(rules, key=lambda c: -shares[c['id']][0])
     names = {c['id']: c['name'] for c in rules}
     drawn = sorted(CHART, key=lambda name: shares[name][0] - shares[name][1])
@@ -101,7 +104,7 @@ def main():
                     'At 1%, a day that starts with two losses costs 2.1% with fees, and the challenge is over. At 0.5%, not even three losses reach the limit. '
                     f'Less risk is not always better: with a 30-day deadline it can take too long. At Bulenox’s Option 2 ($50K) the odds go from {option} to {option_half}.',
             head='| Challenge | 1% risk | 0.5% risk | Rules | Firm’s page, read on |', words=in_words, day=english_day,
-            swing=('| FTMO 2-Step Swing | 1% risk | 0.9% risk | 0.5% risk |', 'Before: 5% daily limit, 5% second target', 'Now: 3% daily limit, 6% second target')),
+            changes='| Since | What changed | Risk | Before | Now |', what='what', colon=': ', source='source'),
         'README.zh-CN.md': dict(
             picture='odds-zh.svg', texts=('同一个交易者的通过率', '单笔风险 1%', '单笔风险 0.5%'),
             alt=f'同一个交易者在 {len(drawn)} 个 Prop Firm 考核中的通过率：单笔风险 1% 与 0.5%',
@@ -109,7 +112,7 @@ def main():
                     '风险 1% 时，只要当天头两笔都亏，加上成本就是 2.1%，考核随即结束；风险 0.5% 时，一天三笔全亏也碰不到上限。'
                     f'但风险并不是越低越好：考核限时 30 天时，可能来不及达到盈利目标。Bulenox Option 2（$50K）的通过率就从 {option} 降到 {option_half}。',
             head='| 考核 | 风险 1% | 风险 0.5% | 规则 | 官方页面（查阅日期） |', words=in_chinese, day=str,
-            swing=('| FTMO 2-Step Swing | 风险 1% | 风险 0.9% | 风险 0.5% |', '之前：每日亏损上限 5%，第二阶段目标 5%', '现在：每日亏损上限 3%，第二阶段目标 6%')),
+            changes='| 生效日期 | 变化 | 单笔风险 | 之前 | 现在 |', what='what_zh', colon='：', source='来源'),
     }
     for name, words in languages.items():
         text = (ROOT / name).read_text(encoding='utf-8')
@@ -118,10 +121,17 @@ def main():
         (ROOT / words['picture']).write_text(chart(drawn, *words['texts']), encoding='utf-8')
         table = [words['head'], '|---|---:|---:|---|---|'] + [
             f"| {c['name'].replace('$', '&#36;')}{' \\*' if c.get('open_profit') else ''}{' †' if c.get('daily_pause') else ''} | {odds[c['id']][0]} | {odds[c['id']][1]} | {words['words'](c)} | [{words['day'](c['read'])}]({c['source']}) |" for c in by_odds]
-        head, *labels = words['swing']
+        rows = [words['changes'], '|---|---|---:|---:|---:|']
+        for now, old, new in pairs:
+            day = words['day'](now['since'])
+            what = f"**{now['name'][:-5]}**{words['colon']}{now[words['what']]} ([{words['source']}]({now['source']}))"
+            for risk in now['risks']:
+                before, after = (percent(ends(count[risk])[PASSED], count[risk]) for count in (old, new))
+                rows.append(f'| {day} | {what} | {risk:g}% | {before} | {after} |')
+                day = what = ''
         text = put(text, 'picture', f"<img src='{words['picture']}' width='860' alt='{words['alt']}'>\n\n{words['finding'].replace('$', '&#36;')}")
         text = put(text, 'table', '\n'.join(table))
-        text = put(text, 'change', '\n'.join([head, '|---|---:|---:|---:|'] + [f"| {label} | {' | '.join(row)} |" for label, row in zip(labels, change)]))
+        text = put(text, 'change', '\n'.join(rows).replace('$', '&#36;'))
         (ROOT / name).write_text(text, encoding='utf-8')
 
 

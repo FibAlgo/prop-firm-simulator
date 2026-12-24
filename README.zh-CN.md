@@ -90,25 +90,37 @@ python prop_firm_simulator.py ftmo topstep --details
 <!-- table:end -->
 
 \* 浮动盈利也会抬高这条亏损线，因此实际通过率更低。<br>
-† 另有每日亏损上限，但触及后只暂停当天交易，不会导致失败，因此没有计入。
+† 另有每日亏损上限，但触及后只暂停当天交易，不会导致失败，因此没有计入。Topstep 和 Lucid Trading 的这一上限是可选的。
 
-这不是“最佳公司”排名：价格、出金规则和公司本身都不在计算之内。fibalgo.com 的其他页面有 FundedNext 的推广链接，本页没有任何推广链接。
+Apex 的页面在我们所在的国家打不开，我们是通过搜索引擎查阅的。
+
+这不是“最佳公司”排名：价格、出金规则和公司本身都不在计算之内。fibalgo.com 的其他页面有 FundedNext 的返佣（affiliate）链接，本页没有任何返佣链接。
 
 ## 公司改了规则，通过率会变多少？
 
-从 2026 年 12 月 17 日起，FTMO 在部分国家对新购买的 2-Step Swing 账户采用更严格的规则（[FTMO 官网](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)）。同一个交易者，规则变化前后：
+同一个交易者，规则变化前后的通过率，变化最大的排在最前面：
 
 <!-- change:start -->
-| FTMO 2-Step Swing | 风险 1% | 风险 0.9% | 风险 0.5% |
-|---|---:|---:|---:|
-| 之前：每日亏损上限 5%，第二阶段目标 5% | 59% | 62% | 79% |
-| 现在：每日亏损上限 3%，第二阶段目标 6% | 6% | 61% | 79% |
+| 生效日期 | 变化 | 单笔风险 | 之前 | 现在 |
+|---|---|---:|---:|---:|
+| 2026-12-17 | **FTMO 2-Step Swing**：部分国家的每日亏损上限从 5% 降到 3%，第二阶段目标从 5% 升到 6% ([来源](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 1% | 59% | 6% |
+|  |  | 0.9% | 62% | 61% |
+| 2026-12-11 | **Propr 1-Step Max**：3% 的每日亏损上限改为可选，不带上限的账户价格更高 ([来源](https://www.propr.xyz/rules)) | 1% | 24% | 52% |
+|  |  | 0.9% | 54% | 54% |
+| 2026-12-22 | **Earn2Trade &#36;50K**：Gauntlet Mini 和 Trader Career Path 增加了 60 个自然日的期限 ([来源](https://www.earn2trade.com/blog/earn2trade-one-time-payment-model/)) | 0.3% | 58% | 33% |
+|  |  | 1% | 18% | 16% |
+| 2026-12-02 | **Atlas Funded 1-Step Pro**：原来没有每日亏损上限，现在是 4%，付费可取消 ([来源](https://help.atlasfunded.com/one-step-pro)) | 1.5% | 55% | 36% |
+|  |  | 1% | 61% | 61% |
+| 2026-11-23 | **Take Profit Trader &#36;25K Classic**：最大亏损从 &#36;1,500 降到 &#36;1,000，盈利目标仍是 &#36;1,500 ([来源](https://takeprofittrader.com/blog/plans)) | 1% | 48% | 36% |
+|  |  | 0.5% | 64% | 47% |
 <!-- change:end -->
 
-风险 1% 时，一天连亏三笔，加上成本是 3.15%，现在出现一次这样的日子考核就结束了。风险 0.9% 时是 2.84%，仍在上限之内。FTMO 标准版 2-Step 账户的规则没有变。
+风险 1% 时，一天三笔全亏，加上成本是 3.15%，超过了 FTMO 的新上限；风险 0.9% 时是 2.84%，仍在上限之内。FTMO 标准版 2-Step 账户的规则没有变。
+
+这些规则在 [`rule_changes.json`](rule_changes.json) 里。用自己的数字来算：
 
 ```text
-python prop_firm_simulator.py --rules examples/ftmo-swing-december-2026.json --risk 1 0.9 0.5
+python prop_firm_simulator.py --rules rule_changes.json --win 45 --rr 1.5 --risk 1 0.9 0.5
 ```
 
 ## 哪些算进去了，哪些没有
@@ -149,4 +161,4 @@ python prop_firm_simulator.py --rules examples/ftmo-swing-december-2026.json --r
 
 [MIT 许可证](LICENSE)。这些公司没有参与本项目，名称归各公司所有。仅供学习，不构成投资建议。
 
-注册免费的 FibAlgo 账户，即可使用 [29 个免费 TradingView 指标](https://fibalgo.com/zh/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-zh)（订单块、公允价值缺口、流动性、威科夫）。
+注册[免费的 FibAlgo 账户](https://fibalgo.com/zh/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-zh-signup)，即可使用 [35 个免费的 TradingView 指标](https://fibalgo.com/zh/library?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-zh)（订单块、公允价值缺口、流动性、威科夫）。

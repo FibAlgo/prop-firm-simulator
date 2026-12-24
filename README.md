@@ -99,25 +99,37 @@ The trader is made up: 45% of the trades win, a win makes 1.5 times the risk, th
 <!-- table:end -->
 
 \* Open profit raises this limit too, so the real odds are lower.<br>
-† There is also a daily limit, but it only stops trading until the next day. It is not counted here.
+† There is also a daily limit, but it only stops trading until the next day. It is not counted here. At Topstep and Lucid Trading it is optional.
+
+Apex's page does not open in our country, so we read it through a search engine.
 
 This is not a list of the best firms: prices, payouts and the firms themselves are not in the numbers. Other pages of fibalgo.com have an affiliate link to FundedNext. There are no affiliate links here.
 
 ## When a firm changes a rule
 
-Since 17 December 2026, FTMO sells its 2-Step Swing account with stricter rules in some countries ([FTMO](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)). The same trader, before and after:
+What does a new rule do to the odds? The same trader before and after, largest change first:
 
 <!-- change:start -->
-| FTMO 2-Step Swing | 1% risk | 0.9% risk | 0.5% risk |
-|---|---:|---:|---:|
-| Before: 5% daily limit, 5% second target | 59% | 62% | 79% |
-| Now: 3% daily limit, 6% second target | 6% | 61% | 79% |
+| Since | What changed | Risk | Before | Now |
+|---|---|---:|---:|---:|
+| 17 Dec 2026 | **FTMO 2-Step Swing**: in some countries, the daily limit went from 5% to 3% and the second target from 5% to 6% ([source](https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss)) | 1% | 59% | 6% |
+|  |  | 0.9% | 62% | 61% |
+| 11 Dec 2026 | **Propr 1-Step Max**: the daily limit of 3% became optional. The account without it costs more ([source](https://www.propr.xyz/rules)) | 1% | 24% | 52% |
+|  |  | 0.9% | 54% | 54% |
+| 22 Dec 2026 | **Earn2Trade &#36;50K**: the Gauntlet Mini and the Trader Career Path got a deadline of 60 calendar days ([source](https://www.earn2trade.com/blog/earn2trade-one-time-payment-model/)) | 0.3% | 58% | 33% |
+|  |  | 1% | 18% | 16% |
+| 2 Dec 2026 | **Atlas Funded 1-Step Pro**: there was no daily limit, now it is 4%. A paid add-on removes it ([source](https://help.atlasfunded.com/one-step-pro)) | 1.5% | 55% | 36% |
+|  |  | 1% | 61% | 61% |
+| 23 Nov 2026 | **Take Profit Trader &#36;25K Classic**: the maximum loss went from &#36;1,500 to &#36;1,000, the target is still &#36;1,500 ([source](https://takeprofittrader.com/blog/plans)) | 1% | 48% | 36% |
+|  |  | 0.5% | 64% | 47% |
 <!-- change:end -->
 
-At 1% risk, three losses in one day are 3.15% with costs. One such day now ends the challenge. At 0.9% they are 2.84%, still inside the limit. FTMO's standard 2-Step account keeps the old rules.
+At 1% risk, three losses in one day are 3.15% with costs, over FTMO's new limit. At 0.9% they are 2.84%, still inside it. FTMO's standard 2-Step account keeps the old rules.
+
+The rules are in [`rule_changes.json`](rule_changes.json). To play them with your own numbers:
 
 ```text
-python prop_firm_simulator.py --rules examples/ftmo-swing-december-2026.json --risk 1 0.9 0.5
+python prop_firm_simulator.py --rules rule_changes.json --win 45 --rr 1.5 --risk 1 0.9 0.5
 ```
 
 ## What is counted, and what is not
@@ -158,4 +170,4 @@ Write it into a file of your own and name the file with `--rules`. All numbers a
 
 [MIT license](LICENSE). The firms have no part in this project, and their names belong to them. For education, not investment advice.
 
-[29 free TradingView indicators](https://fibalgo.com/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme) (order blocks, fair value gaps, liquidity, Wyckoff) open with a free FibAlgo account.
+[35 free TradingView indicators](https://fibalgo.com/library?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme) (order blocks, fair value gaps, liquidity, Wyckoff) open with a [free FibAlgo account](https://fibalgo.com/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-signup).

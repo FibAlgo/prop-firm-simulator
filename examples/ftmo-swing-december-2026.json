@@ -1,4 +1,0 @@
-[
-  {"name": "5% daily limit, 5% second target", "targets": [10, 5], "max_loss": 10, "daily_loss": 5, "min_days": 4, "source": "https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss", "read": "2026-12-24"},
-  {"name": "3% daily limit, 6% second target", "targets": [10, 6], "max_loss": 10, "daily_loss": 3, "min_days": 4, "source": "https://ftmo.com/en/trading-objectives/#2-step-max-daily-loss", "read": "2026-12-24"}
-]
