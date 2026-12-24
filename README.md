@@ -5,10 +5,10 @@
 Type your win rate and your risk per trade, and see how often you would pass 44 prop firm challenges: FTMO, Topstep, Apex, The5ers, FundingPips and seven more firms. One Python file, nothing to install. No Python? [Try one challenge at a time in your browser](https://fibalgo.com/tools/prop-firm-simulator?utm_source=github&utm_medium=referral&utm_campaign=prop-firm-simulator&utm_content=readme-top).
 
 <!-- short:start -->
-- **At the six prop firms we could check, 9% to 36% of challenges are passed, depending on the firm. A simulated coin flip under the same rules passes 7% to 29%.** The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip)
+- **At the six prop firms we could check, 9% to 36% of challenges are passed, depending on the firm. A simulated coin flip under the same rules passes 7% to 29%.** The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip) · [What if a whole contest flipped a coin?](#what-if-everyone-flipped-a-coin)
 - **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex 8% of the time at 1% risk per trade, and 91% at 0.5%.** At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it. [Contest or challenge? The best risk is not the same](#contest-or-challenge)
 - **Bulenox sells the same &#36;50K challenge with two kinds of drawdown: same list price, same target, same &#36;2,500 limit. At 1% risk per trade, that trader passes 35% of the time if open profit moves the limit, and 44% if it only moves at the end of the day.** Open losses count in both. [Intraday or end-of-day?](#intraday-or-end-of-day-drawdown)
-- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from 59% to 6%. With a stop for the day after two losses, they stay at 58%.** With costs, three losses in one day take 3.15% and end the challenge. [When the stop helps, and when it does not](#stop-after-two-losses) · [All 19 rule changes](rule-changes.md)
+- **On FTMO's 1-Step, a stop for the day after two losses takes that trader's odds of passing from 17% to 61% at 1% risk per trade.** With costs, three losses in one day take 3.15% and break the 3% daily limit. At 0.9% risk, they fit under it, and the stop makes no difference. [When the stop helps, and when it does not](#stop-after-two-losses) · [All 19 rule changes](rule-changes.md)
 
 Apart from the firms' own pass rates, all odds here are simulated: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. Only closed trades count, except where it says that open losses do. The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1% (0.5% at Earn2Trade).
 <!-- short:end -->
@@ -206,6 +206,38 @@ python prop_firm_simulator.py --rules contest.json --risk 0.75 1 1.5 2 3
 python prop_firm_simulator.py "contest, a month" --rules contest.json --trades 2 --risk 2.3 2.5
 ```
 
+### What if everyone flipped a coin?
+
+**438 traders entered a free prop firm competition in October, and +0.5% was enough for tenth place. If all 438 had flipped a coin for every trade instead, tenth place would have taken about +13%.**
+
+The firm holds one every month on demo accounts and publishes the top ten. A loss of 4% in a day or 10% in total ends an account. Our coin wins half of its trades, a win is as large as a loss, and it takes 3 trades a day at 1% risk each, with costs of 5% of the risk. Open losses count. We played it under the same rules in all six contests from June to November 2026:
+
+| 2026 | Entered | Real tenth place | Tenth place if everyone flipped a coin |
+|---|---:|---:|---:|
+| June | 414 | +21.0% | +12.7% |
+| July | 351 | +9.1% | +11.6% |
+| August | 476 | +1.8% | +13.8% |
+| September | 392 | +1.9% | +12.7% |
+| October | 438 | +0.5% | +12.7% |
+| November | 551 | +5.6% | +13.8% |
+
+The last column is the middle outcome. In October, tenth place is between +10.7% and +14.7% in 9 of 10 such contests.
+
+- **This doesn't mean that traders are worse than a coin.** Everyone who entered is counted, and some may never have placed a trade. One coin in three does better than October's tenth place, so about 30 coins would have been enough to match it.
+- **The winners were out of the coin's reach.** First place ended between +44% and +121%. With these settings, a coin gets that far in fewer than 1 of 1,000 contests. So the table doesn't show that the winners were lucky.
+- **The risk matters.** At 2% risk per trade, two losses with costs take 4.2% and break the daily limit. Then 99 of 100 coins are out before the month ends.
+
+We leave out the firm's name, because this is about contests, not about one firm. If you want to check the results, write to partners@fibalgo.com and we'll send you the links.
+
+`coin_contest.py` counts every possible number of wins and losses with its exact chance. Try another risk, your own win rate, or a contest of your own:
+
+```text
+python coin_contest.py
+python coin_contest.py --risk 2
+python coin_contest.py --win 45 --rr 1.5
+python coin_contest.py --entered 1000 --days 10 --daily-loss 5
+```
+
 ## When a firm changes a rule
 
 <!-- change:start -->
@@ -214,23 +246,23 @@ Since November 2026, twelve firms have changed the rules of 19 challenges: twelv
 
 **[Did prop firm challenges get harder?](rule-changes.md)** shows every change before and after, with the firms' own pages. The old and the new rules are in [`rule_changes.json`](rule_changes.json).
 
-### Stop after two losses
+## Stop after two losses
 
-How often the trader above passes FTMO's 2-Step Swing with the new rules, taking all three trades of a day or stopping after two losses in a row:
+How often our example trader (45% wins, each win 1.5 times a loss, 3 trades a day) passes FTMO's 1-Step, taking all three trades of a day or stopping after two losses in a row:
 
 <!-- stop:start -->
 | Risk per trade | All three trades | Stop after two losses |
 |---:|---:|---:|
-| 0.9% | 61% | 61% |
-| 1% | 6% | 58% |
-| 1.25% | 10% | 52% |
-| 1.5% | 5% | 5% |
+| 0.9% | 63% | 63% |
+| 1% | 17% | 61% |
+| 1.25% | 21% | 56% |
+| 1.5% | 12% | 12% |
 <!-- stop:end -->
 
 With fees, three losses cost 2.84% at 0.9% risk, still inside the 3% daily limit, and 3.15% at 1%. At 1.5% risk, two losses are already too many.
 
 ```text
-python prop_firm_simulator.py "swing, now" --rules rule_changes.json --risk 0.9 1 1.25 1.5 --stop-after 2
+python prop_firm_simulator.py "ftmo 1" --risk 0.9 1 1.25 1.5 --stop-after 2
 ```
 
 ## What is counted, and what is not

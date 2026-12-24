@@ -16,7 +16,7 @@ from prop_firm_simulator import NO_TIME, PASSED, Trader, ends, in_words, load, p
 CHART = ['fpflex1b', 'fpstandard3', 'ftmo1step', 'mubitepro1', '5erspro', 'e2t25k', 'ftmo2step', 'tfselect50', 'lucidflex50',
          'topstep50k', 'cti1step', 'apex50k', 'bulenox2x50']
 BEFORE, AFTER = '#d4790b', '#0969da'
-SWING = 0.9, 1, 1.25, 1.5  # risks in the table about stopping after two losses
+STOP = 0.9, 1, 1.25, 1.5  # risks in the table about stopping after two losses
 DRAWDOWN = Trader(), Trader(40, 2)  # in the table about intraday and end-of-day drawdown
 CONTEST = 0.75, 1, 1.5, 2, 3  # risks in the table about contests
 
@@ -103,10 +103,10 @@ def main():
     ftmo = [c for c in rules if c['id'] == 'ftmo2step']
     coin, free = (round(10_000 / ends(simulate(ftmo, Trader(50, 1, costs=costs), [1])[0][0])[PASSED]) for costs in (5, 0))
     changes = load(ROOT / 'rule_changes.json')
-    old, new = (c for c in changes if c['name'].startswith('FTMO 2-Step Swing,'))
-    before, now, stops = ([percent(ends(count)[PASSED], count) for count in simulate([swing], Trader(stop=stop), SWING)[0]] for swing, stop in ((old, 0), (new, 0), (new, 2)))
+    one_step = [c for c in rules if c['id'] == 'ftmo1step']
+    now, stops = ([percent(ends(count)[PASSED], count) for count in simulate(one_step, Trader(stop=stop), STOP)[0]] for stop in (0, 2))
     if now[0] != stops[0] or now[3] != stops[3]:
-        sys.exit('On FTMO Swing, the stop now changes the odds at 0.9% or 1.5% risk too. Write the sentences about it again')
+        sys.exit('On FTMO 1-Step, the stop now changes the odds at 0.9% or 1.5% risk too. Write the sentences about it again')
 
     options = [{**c, 'open_losses': True} for c in rules if c['id'] in ('bulenox1x50', 'bulenox2x50')]
     kinds = [[[percent(ends(count)[PASSED], count) for count in counts] for counts in simulate(options, trader)] for trader in DRAWDOWN]
@@ -125,14 +125,14 @@ def main():
             picture='odds.svg', texts=('Odds of passing: 45% wins, each win 1.5 times a loss, 3 trades a day', '1% risk per trade', '0.5% risk per trade'),
             alt=f'The same trader at 1% and at 0.5% risk per trade in {len(drawn)} prop firm challenges',
             short='- **At the six prop firms we could check, 9% to 36% of challenges are passed, depending on the firm. A simulated coin flip under the same rules passes 7% to 29%.** '
-                  "The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip)\n"
+                  "The first range comes from the firms' own pages. The overlap doesn't mean that traders are guessing. [Firm by firm](#traders-and-a-coin-flip) · [What if a whole contest flipped a coin?](#what-if-everyone-flipped-a-coin)\n"
                   f"- **A trader who makes money on average (45% wins, each win 1.5 times a loss, 3 trades a day) passes FundingPips' 1 Step Flex {flex} of the time at 1% risk per trade, and {flex_half} at 0.5%.** "
                   'At 1% risk, two losses at the start of a day, with costs, already break its 2% daily limit. At 0.5%, even three losses in a day stay within it. [Contest or challenge? The best risk is not the same](#contest-or-challenge)\n'
                   '- **Bulenox sells the same &#36;50K challenge with two kinds of drawdown: same list price, same target, same &#36;2,500 limit. '
                   f'At 1% risk per trade, that trader passes {intraday} of the time if open profit moves the limit, and {end_of_day} if it only moves at the end of the day.** '
                   'Open losses count in both. [Intraday or end-of-day?](#intraday-or-end-of-day-drawdown)\n'
-                  f"- **FTMO cut the daily loss limit of its 2-Step Swing account from 5% to 3% in some countries. At 1% risk per trade, that trader's odds of passing go from {before[1]} to {now[1]}. "
-                  f'With a stop for the day after two losses, they stay at {stops[1]}.** With costs, three losses in one day take 3.15% and end the challenge. '
+                  f"- **On FTMO's 1-Step, a stop for the day after two losses takes that trader's odds of passing from {now[1]} to {stops[1]} at 1% risk per trade.** "
+                  'With costs, three losses in one day take 3.15% and break the 3% daily limit. At 0.9% risk, they fit under it, and the stop makes no difference. '
                   f'[When the stop helps, and when it does not](#stop-after-two-losses) · [All {len(changes) // 2} rule changes](rule-changes.md)\n\n'
                   "Apart from the firms' own pass rates, all odds here are simulated: 10,000 attempts each, 3 trades a day, costs of 5% of the risk. Only closed trades count, except where it says that open losses do. "
                   'The trader is made up. The coin wins half of its trades, a win is as large as a loss, and it risks 1% (0.5% at Earn2Trade).',
@@ -157,14 +157,14 @@ def main():
             picture='odds-zh.svg', texts=('胜率 45%、盈亏比 1.5、每天 3 笔的交易者：考核通过率', '单笔风险 1%', '单笔风险 0.5%'),
             alt=f'同一个交易者在 {len(drawn)} 个 Prop Firm 考核中的通过率：单笔风险 1% 与 0.5%',
             short='- **我们找到六家公布了考核通过率、当时规则也查得到的 Prop Firm，通过率从 9% 到 36% 不等。规则相同，但每笔输赢都靠抛硬币决定，模拟通过率是 7% 到 29%。** '
-                  '前一组数字来自各公司自己的页面。两组数字的范围有重叠，但这不代表交易者在瞎猜。[逐家对比](#真实通过率与抛硬币)\n'
+                  '前一组数字来自各公司自己的页面。两组数字的范围有重叠，但这不代表交易者在瞎猜。[逐家对比](#真实通过率与抛硬币) · [如果整场比赛的人都抛硬币呢？](#如果所有人都抛硬币)\n'
                   f'- **一个平均下来能赚钱的交易者（胜率 45%，盈亏比 1.5，每天 3 笔）参加 FundingPips 1 Step Flex：单笔风险 1% 时，模拟通过率为 {flex}；0.5% 时为 {flex_half}。** '
                   '风险 1% 时，只要有一天头两笔都亏，加上成本就是 2.1%，超过 2% 的每日亏损上限；风险 0.5% 时，一天三笔全亏也碰不到。[换成交易比赛，结果就不一样了](#比赛还是考核)\n'
                   '- **Bulenox 的同一个 &#36;50K 考核有两种移动回撤可选，原价、目标和 &#36;2,500 的回撤额度都一样。'
                   f'单笔风险 1% 时，如果浮动盈利也会抬高回撤线，这个交易者的通过率是 {intraday}；如果回撤线只在每日收盘后上移，是 {end_of_day}。** '
                   '两个数字都计入了浮动亏损。[实时移动回撤还是日终移动回撤？](#实时移动回撤还是日终移动回撤)\n'
-                  f'- **FTMO 把部分国家 2-Step Swing 账户的每日亏损上限从 5% 降到 3%。单笔风险 1% 时，这个交易者的通过率从 {before[1]} 变为 {now[1]}；如果当天连亏两笔就停手，还有 {stops[1]}。** '
-                  f'一天三笔全亏，加上成本是 3.15%，会直接出局。'
+                  f'- **考 FTMO 1-Step，单笔风险 1% 时，这个交易者只要连亏两笔当天就停手，通过率就从 {now[1]} 升到 {stops[1]}。** '
+                  '一天三笔全亏，加上成本是 3.15%，超过 3% 的每日亏损上限，会直接出局。风险 0.9% 时还在上限之内，停不停手没有差别。'
                   f'[什么时候停手有用，什么时候没用](#连亏两笔就停手) · [全部 {len(changes) // 2} 项规则变化](rule-changes.zh-CN.md)\n\n'
                   '除各公司自己公布的通过率外，这里都是模拟结果：各模拟 10,000 次，每天 3 笔，成本为单笔风险的 5%。除注明计入浮动亏损的地方外，只按已平仓的盈亏计算。交易者是虚构的；抛硬币为胜率 50%，盈亏比 1，单笔风险 1%（Earn2Trade 为 0.5%）。',
             coin=f'同样靠抛硬币，考 {coin} 次现在的 FTMO 2-Step，大约能过 1 次（两个阶段都过）。如果没有交易成本，大约 {free} 次能过 1 次：第一阶段要赚 10%，平均要做约 100 笔，光是成本就占账户的 5%。',
@@ -194,7 +194,7 @@ def main():
         text = put(text, 'short', words['short'])
         text = put(text, 'picture', f"<img src='{words['picture']}' width='860' alt='{words['alt']}'>\n\n{words['finding'].replace('$', '&#36;')}")
         text = put(text, 'table', '\n'.join(table))
-        text = put(text, 'stop', '\n'.join([words['stop'], '|---:|---:|---:|'] + [f'| {risk:g}% | {all_three} | {two} |' for risk, all_three, two in zip(SWING, now, stops)]))
+        text = put(text, 'stop', '\n'.join([words['stop'], '|---:|---:|---:|'] + [f'| {risk:g}% | {all_three} | {two} |' for risk, all_three, two in zip(STOP, now, stops)]))
         lines = [f'| {who} | {risk:g}% | {one} | {two} |' for who, pair in zip(words['traders'], kinds) for risk, one, two in zip((1, 0.5), *pair)]
         text = put(text, 'drawdown', '\n'.join([words['drawdown'], '|---|---:|---:|---:|', *lines, '', words['basis']]))
         text = put(text, 'coin', words['coin'])

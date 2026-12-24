@@ -1,9 +1,11 @@
 """python -m unittest"""
 import datetime
 import math
+import random
 import unittest
 from pathlib import Path
 
+from coin_contest import CONTESTS, play, tenth_place
 from prop_firm_simulator import DAILY_LOSS, MAX_LOSS, NO_TIME, ONE_TRADE, PASSED, Trader, ends, half_within, load, rounded, simulate
 
 TREND, COIN, BIG = (Trader(45, 1.5, 3, 5), 1), (Trader(50, 1, 3, 0), 1), (Trader(38, 2.2, 2, 4), 3)
@@ -82,6 +84,33 @@ class Simulator(unittest.TestCase):
             with self.subTest(contest=rules['name']):
                 self.assertLessEqual(set(rules), RULES)
                 self.assertEqual(tuple(ends(count)[PASSED] for count in simulate([rules], TREND[0], (0.75, 1, 1.5, 2, 3))[0]), passed)
+
+    def test_coin_contest(self):
+        """Contests full of coins: both README files say what coin_contest.py gives, and a second program and random coins agree."""
+        coin = Trader(50, 1)
+        texts = [Path(__file__).with_name(name).read_text(encoding='utf-8') for name in ('README.md', 'README.zh-CN.md')]
+        for (month, entered, days, real), tenth in zip(CONTESTS, (12.7, 11.6, 13.8, 12.7, 12.7, 13.8)):
+            coins = play(coin, 1, days)
+            with self.subTest(month=month):
+                self.assertEqual(round(tenth_place(coins, entered), 1), tenth)
+                self.assertLess(sum(chance for profit, chance in coins.items() if profit >= 44), 0.001)
+                for text in texts:
+                    self.assertIn(f'| {entered} | {real:+.1f}% | {tenth:+.1f}% |', text)
+        coins = play(coin, 1, 22)
+        low, high = (f'{tenth_place(coins, 438, chance):+.1f}%' for chance in (0.95, 0.05))
+        self.assertIn(f'between {low} and {high}', texts[0])
+        self.assertIn(f'{low} 到 {high}', texts[1])
+        self.assertAlmostEqual(sum(chance for profit, chance in coins.items() if profit > 0.505), 0.35, delta=0.001)
+        self.assertAlmostEqual(sum(play(coin, 2, 22).values()), 0.006, delta=0.001)
+        luck, good = random.Random(438), 0
+        for _ in range(20_000):
+            balance = 0
+            for _ in range(66):
+                balance += 0.95 if luck.random() < 0.5 else -1.05
+                if balance < -9.999:
+                    break
+            good += balance > 10.6
+        self.assertAlmostEqual(good / 20_000, sum(chance for profit, chance in coins.items() if profit > 10.6), delta=0.006)
 
     def test_by_hand(self):
         """Three trades a day. Every trade wins 2%, or every trade loses 1%."""
